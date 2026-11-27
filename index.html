@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": "", "pro": "", "note": ""}, "pay": {"gcashName": "", "gcashNumber": "", "contact": "", "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "", "gcashNumber": "", "contact": "", "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -4003,18 +4003,20 @@ async function applyLicense(key, quiet){
 }
 function renderBuy(){
   const P = REL.prices || {}, pay = REL.pay || {}, has = pay.gcashNumber && pay.gcashName;
-  const price = t => P[t] ? `₱${esc(P[t])}` : "price to be announced";
+  // prices: {basic:{month, year}, pro:{month, year}} (a plain number/string is read as the annual price)
+  const pr = (t, k) => { const v = P[t]; const x = v && typeof v==="object" ? v[k] : (k==="year" ? v : ""); return x ? `₱${esc(x)}` : "—"; };
+  const save = t => { const v = P[t]; if(!v || typeof v!=="object" || !(+v.month>0) || !(+v.year>0)) return ""; const pct = Math.round((1 - v.year/(v.month*12))*100); return pct>0 ? `<br><span class="src">save ${pct}%</span>` : ""; };
   $("buyBody").innerHTML = `
-    <table style="margin-top:8px"><thead><tr><th>Plan</th><th>What you get</th><th class="n">Price</th></tr></thead><tbody>
-      <tr><td><b>Free</b></td><td>Calculator: footings, columns, beams, slabs, stairs, slab on grade, CHB, plaster</td><td class="n">₱0</td></tr>
-      <tr><td><b>Basic</b></td><td>All scopes, Summary, Excel and PDF export (BOQ, Summary, DUPA, BOM)</td><td class="n">${price("basic")}</td></tr>
-      <tr><td><b>Pro</b></td><td>Basic + Rates and comparison, Schedule, S-curve, progress tracker, billing, government (ABC) jobs</td><td class="n">${price("pro")}</td></tr>
+    <table style="margin-top:8px"><thead><tr><th>Plan</th><th>What you get</th><th class="n">Monthly</th><th class="n">Annual</th></tr></thead><tbody>
+      <tr><td><b>Free</b></td><td>Calculator: footings, columns, beams, slabs, stairs, slab on grade, CHB, plaster</td><td class="n">₱0</td><td class="n">₱0</td></tr>
+      <tr><td><b>Basic</b></td><td>All scopes, Summary, Excel and PDF export (BOQ, Summary, DUPA, BOM)</td><td class="n">${pr("basic","month")}</td><td class="n"><b>${pr("basic","year")}</b>${save("basic")}</td></tr>
+      <tr><td><b>Pro</b></td><td>Basic + Rates and comparison, Schedule, S-curve, progress tracker, billing, government (ABC) jobs</td><td class="n">${pr("pro","month")}</td><td class="n"><b>${pr("pro","year")}</b>${save("pro")}</td></tr>
     </tbody></table>
     ${P.note ? `<p class="hint">${esc(P.note)}</p>` : ""}
     <h3>How to pay (GCash)</h3>
     ${has ? `<ol class="notes">
       <li>Send the amount by GCash to <b>${esc(pay.gcashName)}</b>, <b>${esc(pay.gcashNumber)}</b>.</li>
-      <li>Send us your <b>full name</b>, <b>email</b>, the <b>plan</b> and the <b>GCash reference number</b>${pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}` : ""}.</li>
+      <li>Send us your <b>full name</b>, <b>email</b>, the <b>plan</b> (Basic or Pro, monthly or annual) and the <b>GCash reference number</b>${pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}` : ""}.</li>
       <li>You'll receive your license key${pay.turnaround ? ` ${esc(pay.turnaround)}` : ""}. Paste it in Settings → License → Activate.</li></ol>`
     : `<p class="hint">Payment details will be posted here soon.</p>`}
     <p class="hint">The key works on this device's browser; you can activate it on your other devices too. Your projects never leave your device.</p>`;
