@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.2.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.2.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "29 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -396,7 +396,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.2.0 (29 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.2.1 (29 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -505,6 +505,11 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   </div>
   <p class="hint" id="setMsg"></p>
   <div id="relLinks" hidden>
+    <h3>App version</h3>
+    <p class="hint" style="margin-top:0" id="verNow"></p>
+    <div class="actions"><button type="button" class="btn small" id="updBtn">Check for updates</button><button type="button" class="btn small primary" id="updGo" hidden>Update now</button></div>
+    <p class="hint" id="updMsg" role="status"></p>
+    <ul class="hint" id="updNotes" hidden></ul>
     <h3>Feedback and help</h3>
     <p class="hint" style="margin-top:0">Tell us what works, what's missing, or what went wrong. Only the app version and your plan are sent with the form; your projects never leave your device.</p>
     <div class="actions"><button type="button" class="btn small primary" id="fbBtn">Give feedback</button></div>
@@ -4313,6 +4318,45 @@ if(STANDALONE){
   });
   // locked panels offer the license
   document.addEventListener("click", e => { if(e.target.closest(".winlock, .lockcard")) buyOpen(true); });
+  // ---- version check: compares with version.json on the site, then lets the service worker install the new files ----
+  const vParts = v => String(v||"0").split(/[^\d]+/).filter(Boolean).map(Number);
+  const vNewer = (a, b) => { const x = vParts(a), y = vParts(b); for(let i = 0; i < Math.max(x.length, y.length); i++){ if((x[i]||0) !== (y[i]||0)) return (x[i]||0) > (y[i]||0); } return false; };
+  $("verNow").innerHTML = `You have version <b>${esc(REL.version||"")}</b>${REL.date ? ` (${esc(REL.date)})` : ""}.`;
+  let updWaiting = null;
+  const updShow = (msg, ready) => { $("updMsg").textContent = msg; $("updGo").hidden = !ready; };
+  const updNotes = list => { const ul = $("updNotes"); ul.innerHTML = (list||[]).map(s => `<li>${esc(s)}</li>`).join(""); ul.hidden = !(list && list.length); };
+  async function updWait(reg){
+    if(reg.waiting) return reg.waiting;
+    const nw = reg.installing; if(!nw) return null;
+    return new Promise(ok => { const t = setTimeout(() => ok(reg.waiting || null), 60000);
+      nw.addEventListener("statechange", () => { if(nw.state==="installed"){ clearTimeout(t); ok(reg.waiting || nw); } if(nw.state==="redundant"){ clearTimeout(t); ok(null); } }); });
+  }
+  async function updCheck(){
+    const b = $("updBtn"); b.disabled = true; updShow("Checking…", false);
+    try {
+      if(navigator.onLine === false) throw {code:"offline"};
+      const res = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if(!res.ok) throw {code:"http"};
+      const v = await res.json();
+      if(!vNewer(v.version, REL.version)){ updNotes(null); updShow(`You're on the latest version (${REL.version}). Checked ${new Date().toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"})}.`, false); return; }
+      updNotes(v.whats_new);
+      const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+      if(!reg){ updWaiting = null; updShow(`Version ${v.version}${v.date ? ` (${v.date})` : ""} is available. Save your project, then press Update now.`, true); return; }
+      updShow(`Version ${v.version} is available. Downloading it…`, false);
+      await reg.update().catch(() => {});
+      updWaiting = await updWait(reg);
+      updShow(`Version ${v.version}${v.date ? ` (${v.date})` : ""} is ready. Save your project, then press Update now.`, true);
+    } catch(e){
+      updShow(e && e.code==="offline" ? "You're offline. Connect to the internet and check again; the app keeps working offline meanwhile." : "Couldn't reach the update server. Check your connection and try again.", false);
+    } finally { b.disabled = false; }
+  }
+  $("updBtn").addEventListener("click", updCheck);
+  $("updGo").addEventListener("click", () => {
+    if(isDirty() && !$("updGo").dataset.arm){ $("updGo").dataset.arm = "1"; $("updGo").textContent = "Unsaved changes: press again to update anyway";
+      setTimeout(() => { delete $("updGo").dataset.arm; $("updGo").textContent = "Update now"; }, 5000); return; }
+    let done = false; const go = () => { if(!done){ done = true; location.reload(); } };
+    if(updWaiting && navigator.serviceWorker){ navigator.serviceWorker.addEventListener("controllerchange", go); updWaiting.postMessage("skip"); setTimeout(go, 3000); }
+    else go();
+  });
 }
 /* ======================= START ======================= */
 if(!scState(state.active)) state.active = "ftg";
