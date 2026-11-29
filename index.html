@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.5.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.6.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -479,6 +479,25 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 .histtoast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--sheet);padding:7px 14px;border-radius:99px;font:600 13px var(--body);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .histtoast[hidden]{display:none}
 @media (max-width:700px){ .btn.icon{min-width:40px;padding:0 8px} }
+
+/* r21 */
+.cobar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--sel);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}
+.cobar[hidden]{display:none}
+.teamT{width:100%}
+.teamT input,.teamT select{width:100%}
+.teamT td.c{text-align:center;width:60px}
+.teampick{display:flex;flex-wrap:wrap;gap:6px}
+.teamprev{border:1px solid var(--accent);border-radius:10px;padding:10px 12px;margin-top:10px;background:var(--sheet)}
+.teamprev table{width:100%;margin:6px 0}
+.teamlog{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px}
+#teamPanel textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--input);color:inherit}
+#credPop{z-index:75}
+.cred p{margin:6px 0}
+.credmade span{color:var(--muted);font-size:13px}
+.credstar{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--accent);border-radius:12px;padding:12px;margin:12px 0;background:var(--sel)}
+.credbadge{flex:0 0 44px;height:44px;border-radius:50%;background:var(--accent);color:#1d1600;display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+.credk{margin:0!important;font:700 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.credn{margin:2px 0 0!important;font:700 18px var(--display,var(--body))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -486,7 +505,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.5.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.6.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -503,6 +522,20 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
     <span class="tag" id="tierBadge">Pro</span>
   </div>
 </header>
+<div class="projpop" id="credPop" role="dialog" aria-labelledby="credTitle" hidden>
+  <div class="sethead"><h2 id="credTitle" style="margin:0">Credits and thanks</h2><button type="button" class="btn small" id="credClose">Close</button></div>
+  <div class="cred">
+    <p class="credmade"><b>Building Estimator</b><br><span>Made in the Philippines by Engr. Dean Brendan P. Balcarse, Civil Engineer</span></p>
+    <div class="credstar" role="group" aria-label="Top beta tester">
+      <div class="credbadge" aria-hidden="true">★</div>
+      <div><p class="credk">Top beta tester</p><p class="credn">Arch. Vicheecko Ortega</p>
+      <p class="hint" style="margin:4px 0 0">Thank you for the honest, detailed feedback that shaped this app: the step-by-step mode, the start screen and templates, plain labels without acronyms, the tooltips, the highlighted missing inputs, search, specialty works, the building picture and the phone layout. Salamat, Arch!</p></div>
+    </div>
+    <p class="hint">Thanks also to every tester who sends feedback through Settings → Give feedback.</p>
+    <h3>Built with</h3>
+    <p class="hint" style="margin-top:0">SheetJS and ExcelJS (Excel), jsPDF and jsPDF-AutoTable (PDF): open-source libraries. Prices are public references (DPWH, PSA CMWPI, supplier listings); check them against your own quotations.</p>
+  </div>
+</div>
 <div class="projpop" id="buyPop" role="dialog" aria-labelledby="buyTitle" hidden>
   <div class="sethead"><h2 id="buyTitle" style="margin:0">Get a license</h2><button type="button" class="btn small" id="buyClose">Close</button></div>
   <div id="buyBody"></div>
@@ -545,6 +578,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
     <button type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" title="Step-by-step estimate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><circle cx="4" cy="18" r="1.5"/></svg><span class="lbl">Step by step</span></button>
     <button type="button" role="tab" id="tab-scope" data-tab="scope" aria-selected="true" title="Scope of works"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M17 15l2 2 3-4"/></svg><span class="lbl">Scope of works</span></button>
     <button type="button" role="tab" id="tab-setup" data-tab="setup" aria-selected="false" title="Project setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Project setup</span></button>
+    <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false" title="Team cowork: send each discipline their part"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg><span class="lbl">Team cowork</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-dupa" data-tab="dupa" aria-selected="false" title="Unit cost breakdown (DUPA): materials, labor and equipment for one unit of work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">Unit cost breakdown</span></button>
     <p class="navgrp">Documents</p>
     <button type="button" role="tab" id="tab-sum" data-tab="sum" aria-selected="false" title="Summary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="lbl">Summary</span> <span class="tag">Basic</span></button>
@@ -596,6 +630,8 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
     <button type="button" class="btn small" id="setClear">Clear my rate edits and line overrides</button>
   </div>
   <p class="hint" id="setMsg"></p>
+  <h3>Credits</h3>
+  <div class="actions"><button type="button" class="btn small" id="credBtn">Credits and thanks</button></div>
   <div id="relLinks" hidden>
     <h3>App version</h3>
     <p class="hint" style="margin-top:0" id="verNow"></p>
@@ -613,6 +649,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 </div>
 
 <main>
+  <div class="cobar" id="coBar" hidden></div>
   <div class="tiles statusstrip" id="tiles"></div>
   <div class="win" id="win-guide" data-win="guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
     <section class="wizard" aria-label="Step-by-step estimate">
@@ -948,6 +985,11 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
         <p class="hint">Each scope's materials, spread over its scheduled working days. Order ahead by the supplier's lead time.</p>
       </div>
     </div>
+    </section>
+  </div>
+  <div class="win" id="win-team" data-win="team" data-need="pro" role="tabpanel" aria-labelledby="tab-team" hidden>
+    <div class="winlock panel">Team cowork (sending each discipline their part) is in Pro.</div><section class="stack wincontent" aria-label="Team cowork">
+    <div class="panel" id="teamPanel"></div>
     </section>
   </div>
   <div class="win" id="win-fee" data-win="fee" data-need="pro" role="tabpanel" aria-labelledby="tab-fee" hidden>
@@ -4613,6 +4655,8 @@ $("projUp").addEventListener("click", () => $("projFile").click());
 $("projFile").addEventListener("change", async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return;
   let o = null; try { o = JSON.parse(await f.text()); } catch(err){}
+  if(o && o.app==="building-estimator" && o.kind==="part") return coOpenPart(o);
+  if(o && o.app==="building-estimator" && o.kind==="return") return teamMergePreview(o);
   const s = o && o.state ? o.state : o;
   if(s && !s.proj) s.proj = {name:(o && o.name) || f.name.replace(/\.estimate\.json$|\.json$/i,"")};
   projOpenState(s, s ? `Opened ${f.name}. Press Save to keep it in your projects.` : "");
@@ -4718,12 +4762,14 @@ function wizParkEditor(){ const e = $("editor"); if(e && e.parentNode!==edHome) 
 function wizSteps(){
   const on = SCOPES.filter(d => state.scopes[d.id].on && (tier!=="free" || FREE_SCOPES.has(d.id))).map(d => ({k:"sc", id:d.id, n:d.name}));
   const cx = tier==="free" ? [] : (state.custom||[]).filter(c => c.on).map(c => ({k:"sc", id:c.id, n:c.name||"Specialty works"}));
+  if(state.cowork){ const mine = new Set(state.cowork.scopes||[]); return [{k:"info", n:"Project details"}, ...on.filter(s => mine.has(s.id)), ...cx.filter(s => mine.has(s.id)), {k:"rev", n:"Review and send back"}]; }
   return [{k:"info", n:"Project details"}, {k:"pick", n:"Choose the work"}, ...on, ...cx, {k:"rev", n:"Review, save and print"}];
 }
 function wizRender(){
   const steps = wizSteps(); wiz.i = Math.max(0, Math.min(wiz.i, steps.length-1)); const st = steps[wiz.i];
   wizParkEditor();
-  const S = wizStatus(steps), pct = S.pct, nUn = (last && last.r) ? last.r.unpriced.length : 0;
+  const S = wizStatus(steps), pct = S.pct, mineN = state.cowork ? new Set((state.cowork.scopes||[]).map(scName)) : null,
+    nUn = (last && last.r) ? last.r.unpriced.filter(u => !mineN || mineN.has(u.scope)).length : 0;
   const mark = j => S.st[j]==="done" ? " ✓" : S.st[j]==="need" ? ` · ${S.n[j]} to price` : "";
   $("wizHead").innerHTML = `<div class="wprog" role="progressbar" aria-label="Fully priced" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
     <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${S.done} of ${S.tot} parts fully priced${nUn ? ` · <span class="needtxt">${nUn} item${nUn>1?"s":""} still need a price</span>` : " · all priced"}</p>
@@ -4745,7 +4791,7 @@ function wizStatus(steps){
     if(s.k==="info"){ const i = state.info || {}; v = ((state.proj && state.proj.name) || i.title || i.owner || i.loc) ? "done" : ""; }
     else if(s.k==="pick") v = steps.some(x => x.k==="sc") ? "done" : "";
     else if(s.k==="sc"){ const k = un[names[s.id] || s.n] || 0; n[j] = k; v = k ? "need" : "done"; }
-    else if(s.k==="rev") v = allPriced && steps.every((x, q) => q===j || st[q]==="done") ? "done" : "";
+    else if(s.k==="rev") v = (allPriced || state.cowork) && steps.every((x, q) => q===j || st[q]==="done") ? "done" : "";
     st[j] = v; tot++; if(v==="done") done++; });
   return {st, n, done, tot, pct: tot ? Math.round(done/tot*100) : 0};
 }
@@ -5453,6 +5499,154 @@ document.addEventListener("keydown", e => {
   e.preventDefault(); if(k==="y" || (k==="z" && e.shiftKey)) redo(); else undo();
 });
 histReset();
+
+/* ======================= r21: TEAM COWORK =======================
+   Files only, nothing is uploaded: the lead sends a "part" file (the whole project, with the works that person fills in),
+   the team member fills those works in their own app and sends a "return" file; the lead merges only those works. */
+const TEAM_KEY = "est_team_v1";
+const DISC = [["arch","Architectural",["chb","pl","dry","ceil","paint","flr","wall","wp","dw","roof","acp","wood","cab","ffe","site"]],
+  ["str","Structural",["ftg","wftg","col","beam","slab","stair","sog","steel","demo"]],["elec","Electrical",["elec","elv"]],
+  ["mech","Mechanical / fire protection",["mech","fpro"]],["plmb","Plumbing and sanitary",["plmb","sdr"]],["other","Other / specialty",[]]];
+const discName = k => (DISC.find(d => d[0]===k) || [0,"Other"])[1];
+const APP_URL = window.EST_RELEASE ? location.origin + location.pathname : "https://bbalcarse01.github.io/building-estimator/";
+function teamMe(){ try { return localStorage.getItem("est_team_me") || ""; } catch(e){ return ""; } }
+function teamGet(){ try { return JSON.parse(localStorage.getItem(TEAM_KEY) || "[]") || []; } catch(e){ return []; } }
+function teamPut(a){ try { localStorage.setItem(TEAM_KEY, JSON.stringify(a)); } catch(e){} }
+const scName = id => isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : (SCOPE_BY[id] ? SCOPE_BY[id].name : id);
+const projTitle = () => infoOf(state).title;
+let teamSel = {m:"", scopes:null}, teamPending = null;
+function teamDefaultScopes(disc){ const ids = (DISC.find(d => d[0]===disc) || [0,0,[]])[2]; const on = ids.filter(id => state.scopes[id] && state.scopes[id].on); return on.length ? on : ids.slice(); }
+function teamMsg(m, ids){
+  const who = m ? m.name : "there";
+  return `Hi ${who}! Please fill in the ${m ? discName(m.disc).toLowerCase() : ""} part of "${projTitle()}" in Building Estimator.\n1. Open ${APP_URL}\n2. Projects → Open project file → choose the file I sent.\n3. Fill in your works: ${ids.map(scName).join(", ")}.\n4. Press "Send back my part" and send me the file it saves.\nThank you!`;
+}
+function teamRender(){
+  const P = $("teamPanel"); if(!P) return;
+  const team = teamGet(), m = team.find(x => x.id===teamSel.m) || null;
+  if(m && !teamSel.scopes) teamSel.scopes = teamDefaultScopes(m.disc);
+  const sel = new Set(teamSel.scopes || []), T = state.team || {}, sent = T.sent || [], merged = T.merged || [];
+  const pick = id => `<label class="pick${sel.has(id)?" on":""}"><input type="checkbox" data-tsc="${esc(id)}"${sel.has(id)?" checked":""}> ${esc(scName(id))}${state.scopes[id] && !state.scopes[id].on ? ' <span class="hint" style="margin:0">(not in project yet)</span>' : ""}</label>`;
+  P.innerHTML = `<h2>Team cowork <span class="tag pro">Pro</span></h2>
+    <p class="hint" style="margin-top:0">Send each discipline their part of this project as a file (Messenger, Viber, email). They fill in their works in their own Building Estimator and send a file back; you merge it here. Only their works are replaced, and you can undo a merge. Nothing is uploaded anywhere.</p>
+    <h3>1. Your team</h3>
+    <div class="grid2"><label>Your name (shown to your team)<input id="tmMe" value="${esc(teamMe())}" placeholder="e.g. Engr. Juan dela Cruz"></label></div>
+    <p class="hint">Saved in this browser and used for all your projects.</p>
+    <div class="tablewrap"><table class="teamT"><thead><tr><th>Name</th><th>Discipline</th><th>Contact (optional)</th><th></th></tr></thead><tbody>
+      ${team.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(discName(x.disc))}</td><td>${esc(x.contact||"")}</td><td class="c"><button type="button" class="btn small ghost" data-tdel="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">×</button></td></tr>`).join("") || `<tr><td colspan="4" class="hint">No team members yet. Add the engineers and architects you usually work with.</td></tr>`}
+      <tr class="addrow"><td><input id="tmName" placeholder="e.g. Engr. Juan dela Cruz" aria-label="Name"></td><td><select id="tmDisc" aria-label="Discipline">${DISC.map(([k,l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></td><td><input id="tmContact" placeholder="Messenger, Viber or email" aria-label="Contact"></td><td class="c"><button type="button" class="btn small" id="tmAdd">Add</button></td></tr>
+    </tbody></table></div>
+    <h3>2. Send a part of this project</h3>
+    <div class="grid2"><label>Send to<select id="tsMember"><option value="">Choose a team member…</option>${team.map(x => `<option value="${esc(x.id)}"${x.id===teamSel.m?" selected":""}>${esc(x.name)} · ${esc(discName(x.disc))}</option>`).join("")}</select></label></div>
+    ${m ? `<p class="hint">Works ${esc(m.name)} will fill in (ticked from the ${esc(discName(m.disc).toLowerCase())} discipline; change as needed):</p>
+      <div class="teampick">${[...SCOPES.map(d => d.id), ...(state.custom||[]).map(c => c.id)].map(pick).join("")}</div>
+      <label style="display:block;margin-top:10px">Message to send with the file<textarea id="tsMsg" rows="6">${esc(teamMsg(m, [...sel]))}</textarea></label>
+      <div class="actions" style="margin-top:8px"><button type="button" class="btn primary" id="tsMake"${sel.size?"":" disabled"}>Save the part file</button><button type="button" class="btn" id="tsCopy">Copy message</button><span id="tsInfo" role="status"></span></div>` : `<p class="hint">${team.length ? "Choose who to send a part to." : "Add a team member first."}</p>`}
+    <h3>3. Merge a part sent back to you</h3>
+    <div class="actions"><button type="button" class="btn" id="tmOpen">Open a returned file…</button><input type="file" id="tmFile" accept=".json,application/json" hidden></div>
+    <div id="tmPreview">${teamPending ? teamPreviewHTML(teamPending) : ""}</div>
+    <h3>Contributions to this project</h3>
+    ${sent.length || merged.length ? `<ul class="teamlog">${[...merged.map(x => `<li><b>Merged</b> · ${esc(x.who)} (${esc(discName(x.disc))}) · ${esc(x.scopes.map(scName).join(", "))} · ${esc(new Date(x.date).toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"}))}${x.note ? `<span class="hint" style="display:block;margin:0">“${esc(x.note)}”</span>` : ""}</li>`),
+      ...sent.filter(s => !merged.some(x => x.partId===s.partId)).map(x => `<li><span class="tag">Waiting</span> sent to ${esc(x.to)} · ${esc(x.scopes.map(scName).join(", "))} · ${esc(new Date(x.date).toLocaleDateString("en-PH",{dateStyle:"medium"}))}</li>`)].join("")}</ul>` : `<p class="hint">None yet.</p>`}`;
+}
+function teamPreviewHTML(p){
+  return `<div class="teamprev"><p><b>From ${esc(p.o.from.name)}</b> (${esc(discName(p.o.from.disc))}) · ${esc(p.o.scopes.map(scName).join(", "))}</p>
+    ${p.o.note ? `<p class="hint" style="margin:0 0 6px">Note: “${esc(p.o.note)}”</p>` : ""}
+    <table><tbody>${p.rows.map(r => `<tr><td>${esc(r.n)}</td><td class="n">₱${fx(r.before)}</td><td>→</td><td class="n"><b>₱${fx(r.after)}</b></td></tr>`).join("")}
+    <tr class="total"><td>Project total</td><td class="n">₱${fx(p.before)}</td><td>→</td><td class="n"><b>₱${fx(p.after)}</b></td></tr></tbody></table>
+    ${p.o.title && p.o.title !== projTitle() ? `<p class="flag">This file was made for “${esc(p.o.title)}”, but the project open now is “${esc(projTitle())}”.</p>` : ""}
+    <div class="actions"><button type="button" class="btn primary" id="tmMerge">Merge into this project</button><button type="button" class="btn" id="tmCancel">Cancel</button></div></div>`;
+}
+/* the part file: the project as it is now (without billing, fee, logo), plus which works the member fills in */
+function teamMakePart(m, ids){
+  const s = JSON.parse(JSON.stringify(state)); for(const k of ["fee","cm","track","proj","demo","cowork","team","win","edLines"]) delete s[k];
+  if(s.info){ delete s.info.logo; delete s.info.logoW; delete s.info.logoH; }
+  ids.forEach(id => { if(s.scopes[id]) s.scopes[id].on = true; const c = (s.custom||[]).find(x => x.id===id); if(c) c.on = true; });
+  const me = teamMe() || (lhGet().sig && lhGet().sig.name) || (state.info && state.info.prep) || "Project lead";
+  return {app:"building-estimator", kind:"part", v:1, partId:"p" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), created:new Date().toISOString(),
+    from:{name:me}, to:{name:m.name, disc:m.disc}, title:projTitle(), scopes:ids, state:s};
+}
+function coOpenPart(o){
+  const s = o.state; if(!s || !s.scopes){ $("projMsg").textContent = "That cowork file is damaged."; return; }
+  s.cowork = {partId:o.partId, from:o.from, to:o.to, scopes:o.scopes, title:o.title, received:new Date().toISOString()};
+  s.proj = {name:`${o.title} · ${discName(o.to.disc)} part`};
+  projOpenState(s, ""); state.proj.saved = null; projSnap = null; projUi(); save();
+  if(typeof startClose==="function" && !$("startScr").hidden) startClose();
+  setMode("guided"); wiz.i = 0; wizRender(); coUi();
+}
+function coUi(){
+  const b = $("coBar"), c = state.cowork; if(!b) return; b.hidden = !c; if(!c) return;
+  if(b.contains(document.activeElement)) return;
+  const keepN = ($("coNote")||{}).value || "";
+  const r = last && last.r, amt = r ? r.scopes.filter(S => c.scopes.includes(S.id)).reduce((a, S) => a + S.edc*r.factor, 0) : 0;
+  b.innerHTML = `<div><b>Cowork:</b> your ${esc(discName(c.to.disc).toLowerCase())} part of “${esc(c.title)}” from ${esc(c.from.name)}.
+    <span class="hint" style="margin:0">Your works: ${esc(c.scopes.map(scName).join(", "))} · ₱${fx(amt)}. Only these are sent back.</span></div>
+    <div class="actions" style="margin:0"><input id="coNote" placeholder="Note for ${esc(c.from.name)} (optional)" aria-label="Note to send back" style="width:auto;min-width:200px"><button type="button" class="btn primary" id="coSend">Send back my part</button></div>`; if(keepN) $("coNote").value = keepN;
+}
+function coReturn(note){
+  const c = state.cowork, d = {scopes:{}, ovr:{}, custom:[]}, r = last && last.r;
+  for(const id of c.scopes){ if(state.scopes[id]) d.scopes[id] = clone(state.scopes[id]); if(state.ovr && state.ovr[id]) d.ovr[id] = clone(state.ovr[id]);
+    const cx = (state.custom||[]).find(x => x.id===id); if(cx) d.custom.push(clone(cx)); }
+  const amounts = {}; if(r) r.scopes.forEach(S => { if(c.scopes.includes(S.id)) amounts[S.id] = S.edc*r.factor; });
+  return {app:"building-estimator", kind:"return", v:1, partId:c.partId, created:new Date().toISOString(), from:{name:c.to.name, disc:c.to.disc}, title:c.title, scopes:c.scopes, note:note||"", data:d, amounts};
+}
+function teamMergePreview(o){
+  if(!o.data || !Array.isArray(o.scopes)){ return; }
+  const merged = teamApplyTo(clone(state), o), r0 = last.r, r1 = compute(tier==="free" ? freeState(merged) : merged);
+  const amt = (r, id) => { const S = r.scopes.find(s => s.id===id); return S ? S.edc*r.factor : 0; };
+  teamPending = {o, rows:o.scopes.map(id => ({n:scName(id), before:amt(r0, id), after:amt(r1, id)})), before:r0.total, after:r1.total};
+  setMode("expert"); showWin("team"); teamRender(); const el = $("tmPreview"); if(el) el.scrollIntoView({block:"center"});
+}
+function teamApplyTo(st, o){
+  st.ovr = st.ovr || {}; st.custom = st.custom || [];
+  for(const id of o.scopes){
+    if(o.data.scopes[id] && st.scopes[id]) st.scopes[id] = clone(o.data.scopes[id]);
+    if(o.data.ovr[id]) st.ovr[id] = clone(o.data.ovr[id]); else delete st.ovr[id];
+    const cx = (o.data.custom||[]).find(x => x.id===id); if(cx){ const i = st.custom.findIndex(x => x.id===id); if(i >= 0) st.custom[i] = clone(cx); else st.custom.push(clone(cx)); }
+  }
+  return st;
+}
+function teamMerge(){
+  const p = teamPending; if(!p) return; teamApplyTo(state, p.o);
+  state.team = state.team || {}; (state.team.merged = state.team.merged || []).push({partId:p.o.partId, who:p.o.from.name, disc:p.o.from.disc, scopes:p.o.scopes, date:new Date().toISOString(), note:p.o.note||""});
+  teamPending = null; renderEditor(); calc(); teamRender(); histMsg && histMsg("Merged. Press Undo to take it back.");
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="credBtn"){ setOpen(false); $("credPop").hidden = false; $("credClose").focus({preventScroll:true}); return; }
+  if(b.id==="credClose"){ $("credPop").hidden = true; return; }
+  if(b.id==="coSend"){ const o = coReturn(($("coNote")||{}).value || ""); const nm = `${fileBase(state)}_${discName(o.from.disc).split(" ")[0]}_return.json`;
+    try { await saveFile(nm, new TextEncoder().encode(JSON.stringify(o)), "application/json"); histMsg(`Saved ${nm}. Send this file back to ${state.cowork.from.name}.`); } catch(err){ if(!(err && err.code==="declined")) histMsg("Could not save the file. Try again."); } return; }
+  if(!b.closest("#teamPanel")) return;
+  const team = teamGet();
+  if(b.id==="tmAdd"){ const name = $("tmName").value.trim(); if(!name){ $("tmName").focus(); return; }
+    team.push({id:"m" + Date.now().toString(36), name, disc:$("tmDisc").value, contact:$("tmContact").value.trim()}); teamPut(team); teamRender(); setTimeout(() => $("tmName") && $("tmName").focus(), 0); return; }
+  if(b.dataset.tdel){ teamPut(team.filter(x => x.id!==b.dataset.tdel)); if(teamSel.m===b.dataset.tdel) teamSel = {m:"", scopes:null}; teamRender(); return; }
+  if(b.id==="tsCopy"){ try { await navigator.clipboard.writeText($("tsMsg").value); $("tsInfo").textContent = "Message copied."; } catch(err){ $("tsMsg").select(); $("tsInfo").textContent = "Select the message and copy it."; } return; }
+  if(b.id==="tsMake"){ const m = team.find(x => x.id===teamSel.m); if(!m) return; const ids = [...(teamSel.scopes||[])]; const o = teamMakePart(m, ids);
+    const nm = `${fileBase(state)}_${discName(m.disc).split(" ")[0]}_part_for_${m.name.replace(/[^\w]+/g,"_").slice(0,30)}.json`;
+    try { await saveFile(nm, new TextEncoder().encode(JSON.stringify(o)), "application/json");
+      state.team = state.team || {}; (state.team.sent = state.team.sent || []).push({partId:o.partId, to:m.name, disc:m.disc, scopes:ids, date:o.created}); save();
+      teamRender(); $("tsInfo").textContent = `Saved ${nm}. Send it to ${m.name} with the message.`; } catch(err){ if(!(err && err.code==="declined")) $("tsInfo").textContent = "Could not save the file. Try again."; } return; }
+  if(b.id==="tmOpen"){ $("tmFile").click(); return; }
+  if(b.id==="tmMerge") return teamMerge();
+  if(b.id==="tmCancel"){ teamPending = null; teamRender(); return; }
+});
+document.addEventListener("change", async e => {
+  const el = e.target; if(!el.closest || !el.closest("#teamPanel")) return;
+  if(el.id==="tmMe"){ try { localStorage.setItem("est_team_me", el.value.trim()); } catch(err){} return; }
+  if(el.id==="tsMember"){ teamSel = {m:el.value, scopes:null}; teamRender(); return; }
+  if(el.dataset.tsc){ const s = new Set(teamSel.scopes||[]); el.checked ? s.add(el.dataset.tsc) : s.delete(el.dataset.tsc); teamSel.scopes = [...s];
+    el.closest("label").classList.toggle("on", el.checked); const m = teamGet().find(x => x.id===teamSel.m); if(m && $("tsMsg")) $("tsMsg").value = teamMsg(m, teamSel.scopes); $("tsMake").disabled = !teamSel.scopes.length; return; }
+  if(el.id==="tmFile"){ const f = el.files && el.files[0]; el.value = ""; if(!f) return; let o = null; try { o = JSON.parse(await f.text()); } catch(err){}
+    if(!o || o.app!=="building-estimator" || o.kind!=="return"){ teamPending = null; teamRender(); $("tmPreview").innerHTML = `<p class="flag">That is not a returned part from Building Estimator.</p>`; return; }
+    teamMergePreview(o); }
+});
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("credPop").hidden) $("credPop").hidden = true; });
+{ const _w = showWin; showWin = function(w){ _w(w); if(state.win==="team") teamRender(); }; }
+{ const _c = calc; calc = function(){ _c(); coUi(); }; }
+{ const _op = projOpenState; projOpenState = function(s, msg){ _op(s, msg); teamPending = null; teamSel = {m:"", scopes:null}; coUi(); }; }
+coUi();
+if(state.win==="team") teamRender();
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
