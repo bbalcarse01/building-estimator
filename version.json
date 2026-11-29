@@ -1,10 +1,11 @@
 {
- "version": "1.2.1",
- "date": "29 Nov 2026",
- "build": "1.2.1-d002575c",
+ "version": "1.3.0",
+ "date": "30 Nov 2026",
+ "build": "1.3.0-6f888164",
  "whats_new": [
-  "Settings: Check for updates button",
-  "Professional fee proposal for architects and engineers (Pro)",
-  "Firm logo on PDF and Excel letterheads"
+  "The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then",
+  "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo",
+  "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad",
+  "First visit is labeled “Sample house (demo)”"
  ]
 }

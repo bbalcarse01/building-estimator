@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.2.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "29 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.3.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -389,6 +389,64 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   .feeT.pay tr:not(.sub)>td:nth-child(3)::before{content:"%"}
   .feeT.pay tr:not(.sub)>td:nth-child(4)::before{content:"Amount ₱"}
 }
+
+/* r18 */
+.incb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--warn);color:#1d1600;font:700 10.5px var(--body);letter-spacing:0;text-transform:none;vertical-align:1px;white-space:nowrap}
+.pstat.demo{color:var(--accent-ink,var(--accent))}
+#projSave.unsaved{position:relative}
+#projSave.unsaved::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--warn);border:2px solid var(--sheet)}
+.wcrumbs button.need{border-color:var(--warn);color:var(--warn)}
+.wcrumbs button.cur.need{background:var(--warn);border-color:var(--warn);color:#1d1600}
+.needtxt{color:var(--warn);font-weight:600}
+.wstbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wsum{display:none}
+.undobar{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--sheet);padding:8px 10px 8px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13.5px;max-width:calc(100vw - 24px)}
+.undobar[hidden]{display:none}
+.undobar .btn{border-color:var(--sheet)}
+.undobar .btn.ghost{color:var(--sheet);border-color:transparent}
+#hdrMore{display:none}
+.botbar{display:none}
+@media (max-width:700px){
+  /* one-bar header */
+  .brand{display:none}
+  header.top,body.guided header.top{padding:8px 12px;gap:8px;align-items:center}
+  header.top .proj{order:1;flex:1 1 100%;display:flex;gap:6px;align-items:center}
+  header.top .proj #projName{flex:1;min-width:0}
+  header.top .proj #projBtn,header.top .proj .pstat,header.top .proj #tierBadge{display:none}
+  #hdrMore{display:inline-block;font-size:18px;line-height:1;padding:0 12px}
+  header.top .hdrtools{order:2;display:none;flex-wrap:wrap}
+  body.hdrOpen header.top .hdrtools{display:flex}
+  body.hdrOpen header.top .proj #projBtn,body.hdrOpen header.top .proj .pstat{display:inline-block}
+  body.hdrOpen header.top .proj{flex-wrap:wrap}
+  .hdrtools .srch{flex:1 1 100%}
+  /* one column */
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  /* tap targets */
+  .btn{min-height:44px}
+  .btn.small{min-height:40px;padding:6px 12px;font-size:13px}
+  input,select{min-height:44px;font-size:16px}
+  input[type=checkbox],input[type=radio]{min-height:0;width:22px;height:22px}
+  .tip{width:24px;height:24px;font-size:13px;margin-left:4px}
+  .tip::before{content:"";position:absolute;inset:-10px}
+  /* step by step: pinned totals above Back / Next */
+  .wsum{display:block;flex:1 1 100%;font-size:12.5px;color:var(--muted);text-align:center}
+  .wsum b{color:var(--ink);font-family:var(--mono)}
+  .wiznav{flex-wrap:wrap}
+  /* expert view: bottom tab bar; the full list opens from More */
+  body:not(.guided) nav.tabs{display:none}
+  body:not(.guided).navOpen nav.tabs{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;position:fixed;left:8px;right:8px;bottom:68px;top:auto;height:auto;max-height:70vh;overflow:auto;z-index:55;border:1px solid var(--rule);border-radius:12px;box-shadow:0 -10px 40px rgba(0,0,0,.35);background:var(--sheet);padding:8px}
+  body.navOpen nav.tabs .tablist,body.navOpen nav.tabs .navfoot{flex-direction:column;flex-wrap:nowrap}
+  body.navOpen nav.tabs button{width:100%;min-height:44px}
+  body.navOpen .navgrp{display:block}
+  body:not(.guided) .botbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--sheet);border-top:1px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .botbar button{all:unset;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font:600 11.5px var(--body);color:var(--muted);border-radius:8px;cursor:pointer}
+  .botbar button[aria-current="true"]{color:var(--ink);background:var(--sel)}
+  .botbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  body:not(.guided) main{padding-bottom:76px}
+  body:not(.guided) footer{padding-bottom:76px}
+  body.guided .undobar{bottom:110px}
+  body:not(.guided) .settings{bottom:72px;z-index:57;max-height:calc(100vh - 150px)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -396,7 +454,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.2.1 (29 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.3.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -536,7 +594,6 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
       <div class="scopes" id="scopeList"></div>
       <div class="actions" style="margin-top:10px">
         <button type="button" class="btn small" id="presetAll">Load sample building</button>
-        <button type="button" class="btn small" id="presetFtg">Footings only (r1 check)</button>
         <button type="button" class="btn small basic-only" id="addCustom">+ Add specialty / miscellaneous works</button>
       </div>
       <p class="hint">Tick a scope to include it; click its name to edit. Plaster can take both faces of the CHB walls, and paint can take the plastered area, automatically.</p>
@@ -2784,7 +2841,7 @@ let state = defaultState();
 const OLDV={"cement": [265, 245.0], "sand": [1600, 1200.0], "gravel": [1500, 1300.0], "base": [1150, 828.5], "rb10": [47.3, 47.27], "rb12": [40.9159, 40.92], "rb16": [37.5, 37.49], "rb20": [38.1184, 38.12], "rb25": [40], "ply": [950, 875.0], "coco": [50, 46.6], "nails": [150, 145.12], "chb4": [25.0, 20.0], "chb6": [24, 29.5], "neutral": [484.45, 456], "patch": [584.32, 550], "primer": [714.19, 685], "paint": [792.52, 845], "tileG": [800.26, 768], "tileU": [913.83, 877], "grout": [250, 110.0], "adhes": [250, 355.5, 390.0], "glue": [128.14, 132.15], "fcb45": [560.0, 550], "gyp9": [410], "furr": [133.32, 130], "cchan": [133.32, 150], "hanger": [66.11, 80], "clip": [21.25, 20], "wangle": [78.86, 100], "rivet": [1.58, 1.5], "mscrew": [3.15, 3], "wpcem": [240.18, 220.37], "wpliq": [771.16], "wpprim": [1100, 1173.37], "roofR": [408, 600.0, 511.72], "roofC": [475], "roofG": [420], "tek": [3], "ridge": [352.66, 230], "flash": [352.66, 220], "gutter": [355, 453.42], "strap": [120, 123.46], "insul": [90.27, 135], "dAlG": [6905.6, 6500], "wAl": [5500, 6500.0, 6205.6], "wJal": [690.56, 650], "dFl": [616.25, 890, 560.96], "dSt": [3500], "jamb": [2124.8, 2000], "hinge": [69.06, 65], "lock": [1470, 758.0], "ltS": [1383.55, 1395.45], "ltR": [2311.1, 2336.53], "pin": [272.8, 275.15], "ufo": [3568, 3598.66], "sw1": [126.5, 79.0], "sw2": [211.25, 213.57], "sw3": [296, 298.55], "co1": [146.5, 148.11], "co2": [186.5, 166.0], "gfci": [1199.75, 1210.07], "acu": [480, 519.55], "pnl": [12000, 15532.3, 15532.33], "cond20": [97.75, 81.0], "conn": [6.5, 6.58], "ubox": [25, 25.28], "w35": [32, 53.71], "w55": [38.33, 62.73, 56.61], "w80": [86.25, 110.94], "wc": [5700, 5715.16, 4590.0], "ur": [4050, 4060.77, 2590.0], "lav": [1350, 2340.0], "ksink": [8000, 8021.28], "fd": [450, 451.2, 289.0], "shw": [300, 301.03], "fct": [210, 210.73], "bid": [350, 351.21], "mir": [960, 1203.6], "ppr20": [595, 596.58, 351.54], "ppr15": [390, 391.04, 228.56], "smkC": [1300, 1407.12], "smkB": [610.2, 850], "heatC": [1275, 1285.97], "pull": [1721.25, 1736.05], "bell": [1037, 1045.92], "facpC": [13890], "fdw": [42.5, 42.87], "ext": [2500, 2800.0], "eml": [1599.75, 1613.5], "acW10": [32994, 33396.5, 33396.53], "acW15": [37994, 38457.5, 38457.53], "acW20": [47994, 48579.5, 48579.53], "acS10": [45991, 46552.09, 46552.1], "acS15": [45993, 46554.1, 46554.11], "acS20": [58998, 59717.78, 59717.8], "acS25": [76998, 77937.38, 77937.4], "refp": [3500, 3542.7], "exf": [1299, 1330.83], "pumpT": [89000, 99546.5], "cam": [5312.5, 5358.19], "nvr16": [41226.15, 41226.2, 39500], "hdd": [6800, 6829.24], "mon": [5000, 5021.5], "dout": [346.5, 349.48], "rack9": [17832.8], "cat6": [22.3, 22.49], "pvc150": [1348], "siam": [4500, 4612.05], "fpump": [3599880], "cp23": [850, 858.42, 499.0], "cp24": [700.0, 712, 650.0], "ang2": [700, 706.93, 678.0], "ang25": [950, 1040.63], "tub11": [340.0], "tub22": [569.52], "flat": [280, 420.0, 404.0], "ss2": [1320, 1333.07], "rnd12": [198, 199.96], "anch": [450, 492.93], "sagr": [303, 331.91], "turnb": [350, 383.39], "tier": [544, 595.9], "wrod": [100, 100.17], "roxp": [622.67, 950], "qde": [650, 763.27], "thin": [94, 95.41], "acpP": [2500, 2530.5], "acpF": [4814.4], "wclip": [12.65, 12.67], "rivbx": [228.09, 239.09], "flagp": [15000, 15183.0], "ffWS": [5600, 5668.32], "ffCC": [4400, 4453.68], "ffEC": [10500, 10628.1], "ffOT": [5500, 6151.75], "ffCT": [4500, 5033.25], "ffDB": [3500, 3542.7], "ffSB": [2000, 2237.0], "ffMT": [3000, 3355.5], "ffDS": [7500, 8388.75], "ffRK": [7500, 7591.5], "dPn": [4500], "exit": [1500], "bi50": [2268], "bi100": [7219], "cabBL": [10000], "cabBH": [15000]};
 function loadSaved(){ try { return fromRaw(JSON.parse(localStorage.getItem(STORE_KEY)||"null")); } catch(e){ return null; } }
 function fromRaw(s){ let state = null; try { if(s && s.v===2 && s.scopes && s.g){ const d=defaultState(); state={...d,...s,g:{...d.g,...Object.fromEntries(Object.entries(s.g).filter(([k,v])=>!(({trip:[3500],weld:[1500],mixer:[1600,null],vib:[1200],bhoe:[3500,null],comp:[300,null],jhm:[1450],mobP:[1]})[k]||[]).includes(v)))},rates:{...d.rates,...Object.fromEntries(Object.entries(s.rates||{}).filter(([k,v])=>!({chb4:16,chb6:22,primer:750,paint:850,vinyl:450,glue:250,wpliq:1200,wpprim:685,tek:6,strap:15,dSt:6500,smkA:2800,facpA:85000,exf:1800,hdd:5500,poe:6500,mon:8000,sign:450,spk:1200,amp:15000,spkw:25,acpF:3500,cabT:18000,sod:180,gsoil:1500,shrub:150,tree:1500,apTV:25000,apWD:7000,apMW:6000}[k]===v)&&!((OLDV[k]||[]).includes(v))))},scopes:{...d.scopes,...s.scopes},sched:{...d.sched,...(s.sched||{})},ovr:(s.ovr&&typeof s.ovr==="object")?s.ovr:{},custom:Array.isArray(s.custom)?s.custom:[],cm:{...d.cm,...(s.cm||{})},gr:(s.gr&&Array.isArray(s.gr.items)&&s.gr.items.every(i=>"scale" in i)&&!s.gr.items.some(i=>[70439.63,14205.68,7530.04,32385.88,13921.56].includes(+i.r)))?s.gr:d.gr}; } } catch(e){} return state; }
-{ const s0 = loadSaved(); if(s0) state = s0; }
+{ const s0 = loadSaved(); if(s0) state = s0; else state.demo = true; }
 function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} if(typeof projUi==="function" && document.getElementById("projStat")) try { projUi(); } catch(e){} }
 
 const $ = id => document.getElementById(id);
@@ -3169,6 +3226,7 @@ $("grAddB").addEventListener("click", () => { state.gr.items.push({part:"B", no:
 
 /* ======================= RENDER ======================= */
 let last = null;
+const incBadge = n => n ? ` <span class="incb" title="${n} line${n>1?"s":""} still have no price, so this total is not final">Incomplete · ${n} unpriced</span>` : "";
 const tile = (k,v,s,main) => `<div class="tile${main?" main":""}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 const arow = (c,d,v,t) => `<tr><td>${c}</td><td>${d}</td><td class="n">${fx(v)}</td><td class="n">${t?fx(v/t*100,1):"0.0"}%</td></tr>`;
 const srcCell = x => `<span class="src${x.nc?" ph":""}">${x.nc?"Needs canvass: enter a price":x.s||""}</span>`;
@@ -3183,7 +3241,7 @@ function calc(){
   const npx = r.unpriced.length;
   const npxList = [...new Set(r.unpriced.map(u=>u.d))];
   $("tiles").innerHTML = (npx ? `<div class="flag jump" style="grid-column:1/-1" role="button" tabindex="0" data-jump="unpriced" title="Click to go to the first one. ${esc(npxList.join("; "))}">⚠ ${npx} line${npx>1?"s":""} still need a price (click to go there): ${esc(npxList.slice(0,6).join("; "))}${npxList.length>6?" …":""}</div>` : "") + [
-    tile(pro?"Contract price":"Materials cost", peso(head), pro?`incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`:"Free tier: quantities and materials", true),
+    tile((pro?"Contract price":"Materials cost") + incBadge(npx), peso(head), pro?`incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`:"Free tier: quantities and materials", true),
     tile(pro?"Estimated direct cost":"Scopes included", pro?peso(r.edc):String(r.scopes.length), pro?"materials + labor + equipment":`of ${SCOPES.length}`),
     tile("Concrete, all scopes", fx(r.conc)+" m³", "excl. lean concrete"),
     tile("Rebar purchased", fx(r.buyKg,0)+" kg", `${r.stock} m commercial bars`)
@@ -3191,7 +3249,7 @@ function calc(){
 
   // Summary window: headline figures and consolidated equipment
   $("sumTiles").innerHTML = [
-    tile("Contract price", peso(r.total), `incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`, true),
+    tile("Contract price" + incBadge(npx), peso(r.total), `incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`, true),
     tile("Materials", peso(r.matTotal), "all scopes"), tile("Labor", peso(r.labTotal), "all scopes"), tile("Equipment", peso(r.eqTotal), "incl. minor tools")].join("");
   { const eqs = {}; for(const S of r.scopes) for(const x of S.eq){ const k = x.rk || x.d.replace(/[\d.,]+ m³ loose/,"").trim(); const e = eqs[k] = eqs[k] || {d:x.rk==="minor"?"Minor tools (% of labor)":x.d.replace(/, [\d.,]+ m³ loose/,""), u:x.u, q:0, a:0, n:0, nc:false, sc:new Set()};
       e.q += x.u==="lot" ? 0 : x.q; e.a += x.a; e.n++; e.nc = e.nc || !!x.nc; e.sc.add(S.name); }
@@ -3639,7 +3697,7 @@ function loadPreset(onlyFtg){
   syncSchedInputs(); applyJob(); renderRates(); renderEditor(); setTier(keepTier); renderGR(); syncInfo();
 }
 $("presetAll").addEventListener("click", () => loadPreset(false));
-$("presetFtg").addEventListener("click", () => loadPreset(true));
+
 
 /* ======================= CONSTRUCTION MANAGEMENT (render) ======================= */
 const isoAdd = (iso, days) => { const d = new Date(iso+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+days); return isoDay(d); };
@@ -3769,7 +3827,7 @@ const PARTS = [
   ["MECHANICAL WORKS", ["mech"]],
   ["SITE DEVELOPMENT", ["site"]],
   ["FURNITURE, FIXTURES AND EQUIPMENT", ["ffe"]]];
-const infoOf = st => { const i = st.info || {}; return {...i, title:i.title || (st.proj && st.proj.name) || "Untitled project"}; };
+const infoOf = st => { const i = st.info || {}; return {...i, title:i.title || (st.proj && st.proj.name) || (st.demo ? "Sample house (demo)" : "Untitled project")}; };
 const fileBase = st => (infoOf(st).title.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"_").slice(0,60) || "Building_Estimate");
 const dateTxt = st => { const d = infoOf(st).date ? new Date(infoOf(st).date+"T00:00:00") : new Date(); return d.toLocaleDateString("en-PH",{day:"numeric",month:"long",year:"numeric"}); };
 function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
@@ -3778,10 +3836,11 @@ function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
     if(I.firm || I.logo){ rows.push([I.firm||""]); roles.push("letter"); }
     if(I.firm2){ rows.push([I.firm2]); roles.push("letter2"); }
     if(I.firm || I.firm2 || I.logo){ rows.push([]); roles.push("blank"); }
-    rows.push([title]); roles.push("title");
+    rows.push([r.unpriced.length ? title + " (DRAFT)" : title]); roles.push("title");
     rows.push(["PROJECT:", I.title]); roles.push("info");
     rows.push(["OWNER:", I.owner||""]); roles.push("info");
     rows.push(["LOCATION:", I.loc||""]); roles.push("info");
+    if(r.unpriced.length){ rows.push(["STATUS:", `DRAFT: ${r.unpriced.length} line${r.unpriced.length>1?"s":""} still need a price. Not final; not for submission.`]); roles.push("info"); }
     rows.push([]); roles.push("blank");
   };
   const sign = (rows, roles) => {
@@ -3983,8 +4042,11 @@ async function buildPdf(wb, st){
       doc.line(xs[k], y2+30, xs[k]+200, y2+30); doc.setFont("helvetica","bold"); doc.text(T(names[k]||""), xs[k], y2+42); doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.text(T(titles[k]||""), xs[k], y2+53); });
   };
   page(wb.Sheets["Summary"], 7, 6); doc.addPage(); page(wb.Sheets["BOQ"], 12, null);
-  const n = doc.getNumberOfPages();
-  for(let p=1; p<=n; p++){ doc.setPage(p); doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(110);
+  const n = doc.getNumberOfPages(), draft = last && last.r && last.r.unpriced.length;
+  for(let p=1; p<=n; p++){ doc.setPage(p);
+    if(draft){ try { doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.09})); doc.setFont("helvetica","bold"); doc.setFontSize(150); doc.setTextColor(190,30,30);
+      doc.text("DRAFT", W/2 - 230, 612/2 + 120, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
+    doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(110);
     doc.text(T(I.title).slice(0,90), M, 612-22); doc.text(`Page ${p} of ${n}`, W/2, 612-22, {align:"center"}); doc.text(T(dateTxt(st)), W-M, 612-22, {align:"right"}); doc.setTextColor(0); }
   return doc.output("arraybuffer");
 }
@@ -4385,9 +4447,11 @@ const when = iso => { try { return new Date(iso).toLocaleString("en-PH",{day:"nu
 function projUi(){
   const p = state.proj || {}, dirty = isDirty();
   if(document.activeElement!==$("projName")) $("projName").value = p.name || "";
+  $("projName").placeholder = state.demo && !p.name ? "Sample house (demo)" : "Project name";
   const st = $("projStat");
-  st.textContent = !p.saved ? "Not saved yet" : dirty ? "Unsaved changes" : `Saved ${when(p.saved)}`;
-  st.classList.toggle("dirty", !p.saved || dirty);
+  st.textContent = state.demo && !p.saved ? "Demo: a sample to explore" : !p.saved ? "Not saved yet" : dirty ? "Unsaved changes" : `Saved ${when(p.saved)}`;
+  st.classList.toggle("dirty", !state.demo && (!p.saved || dirty)); st.classList.toggle("demo", !!state.demo && !p.saved);
+  $("projSave").classList.toggle("unsaved", !state.demo && (!p.saved || dirty));
 }
 async function projList(){
   const out = {};
@@ -4545,20 +4609,34 @@ function wizSteps(){
 function wizRender(){
   const steps = wizSteps(); wiz.i = Math.max(0, Math.min(wiz.i, steps.length-1)); const st = steps[wiz.i];
   wizParkEditor();
-  const pct = steps.length>1 ? Math.round(wiz.i/(steps.length-1)*100) : 0;
-  $("wizHead").innerHTML = `<div class="wprog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
-    <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${pct}% done</p>
-    <label class="wjump"><span class="sr">Go to step</span><select id="wizJump">${steps.map((s,j) => `<option value="${j}"${j===wiz.i?" selected":""}>${j+1}. ${esc(s.n)}${j<wiz.i?" ✓":""}</option>`).join("")}</select></label>
-    <ol class="wcrumbs">${steps.map((s,j) => `<li><button type="button" data-wgo="${j}" class="${j===wiz.i?"cur":j<wiz.i?"done":""}" title="${esc(s.n)}" aria-label="Step ${j+1}: ${esc(s.n)}">${j+1}</button></li>`).join("")}</ol>`;
+  const S = wizStatus(steps), pct = S.pct, nUn = (last && last.r) ? last.r.unpriced.length : 0;
+  const mark = j => S.st[j]==="done" ? " ✓" : S.st[j]==="need" ? ` · ${S.n[j]} to price` : "";
+  $("wizHead").innerHTML = `<div class="wprog" role="progressbar" aria-label="Fully priced" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+    <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${S.done} of ${S.tot} parts fully priced${nUn ? ` · <span class="needtxt">${nUn} item${nUn>1?"s":""} still need a price</span>` : " · all priced"}</p>
+    <label class="wjump"><span class="sr">Go to step</span><select id="wizJump">${steps.map((s,j) => `<option value="${j}"${j===wiz.i?" selected":""}>${j+1}. ${esc(s.n)}${mark(j)}</option>`).join("")}</select></label>
+    <ol class="wcrumbs">${steps.map((s,j) => `<li><button type="button" data-wgo="${j}" class="${j===wiz.i?"cur ":""}${S.st[j]||""}" title="${esc(s.n)}${mark(j)}" aria-label="Step ${j+1}: ${esc(s.n)}${mark(j)}">${j+1}</button></li>`).join("")}</ol>`;
   $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : wizScope(st);
-  if(st.k==="sc"){ state.active = st.id; renderEditor(); $("wizEd").appendChild($("editor")); wizLive(last && last.r); save(); }
+  if(st.k==="sc"){ state.active = st.id; renderEditor(); $("wizEd").appendChild($("editor")); save(); }
   const next = steps[wiz.i+1];
-  $("wizNav").innerHTML = `<button type="button" class="btn" id="wizBack"${wiz.i===0?" disabled":""}>← Back</button>
-    ${st.k==="sc" ? `<button type="button" class="btn" id="wizSkip" title="Take this work out of the project and go to the next step"><span class="lg">Not in this project: remove it</span><span class="sm">Remove</span></button>` : ""}
+  $("wizNav").innerHTML = `<div class="wsum" id="wizSum"></div><button type="button" class="btn" id="wizBack"${wiz.i===0?" disabled":""}>← Back</button>
     <button type="button" class="btn primary" id="wizNext">${!next ? "Full report" : `Next<span class="lg">: ${esc(next.n)}</span> →`}</button>`;
+  wizLive(last && last.r);
+}
+/* A step counts as done only when it is complete: project details named, work chosen, and each work with every line priced. */
+function wizStatus(steps){
+  const r = last && last.r, un = {}; if(r) for(const u of r.unpriced) un[u.scope] = (un[u.scope]||0) + 1;
+  const names = {}; if(r) for(const S of r.scopes) names[S.id] = S.name;
+  const st = [], n = []; let done = 0, tot = 0, allPriced = !!r && !r.unpriced.length;
+  steps.forEach((s, j) => { let v = "";
+    if(s.k==="info"){ const i = state.info || {}; v = ((state.proj && state.proj.name) || i.title || i.owner || i.loc) ? "done" : ""; }
+    else if(s.k==="pick") v = steps.some(x => x.k==="sc") ? "done" : "";
+    else if(s.k==="sc"){ const k = un[names[s.id] || s.n] || 0; n[j] = k; v = k ? "need" : "done"; }
+    else if(s.k==="rev") v = allPriced && steps.every((x, q) => q===j || st[q]==="done") ? "done" : "";
+    st[j] = v; tot++; if(v==="done") done++; });
+  return {st, n, done, tot, pct: tot ? Math.round(done/tot*100) : 0};
 }
 function wizScope(st){
-  return `<div class="wscope"><div class="wdia">${diagramSVG(st.id)}<div id="wizLive" class="wlive"></div></div><div id="wizEd"></div></div>`;
+  return `<div class="wstbar"><span class="hint" style="margin:0">Fill in this work from your plans. Not part of this project?</span><button type="button" class="btn small ghost" id="wizSkip" title="Take this work out of the project. You can undo right after.">Remove it from the project</button></div><div class="wscope"><div class="wdia">${diagramSVG(st.id)}<div id="wizLive" class="wlive"></div></div><div id="wizEd"></div></div>`;
 }
 function wizLive(r){
   const el = $("wizLive"); if(!el || !r) return;
@@ -4570,11 +4648,12 @@ function wizLive(r){
     ${nz ? `<span class="flag" style="margin:0">⚠ ${nz} input${nz>1?"s are":" is"} empty or zero (outlined)</span>` : ""}
     ${need ? `<span class="flag" style="margin:0">⚠ ${need} item${need>1?"s":""} still need a price</span>` : ""}
     <span>Project total so far: <b>₱${fx(pro ? r.total : r.matTotal)}</b></span>` : `<span class="hint">Tick "Include in this estimate" to count this work.</span>`;
+  const ws = $("wizSum"); if(ws) ws.innerHTML = S ? `This work <b>₱${fx(pro ? S.edc*r.factor : S.matTotal)}</b> · Total <b>₱${fx(pro ? r.total : r.matTotal)}</b>${r.unpriced.length ? ` <span class="incb">${r.unpriced.length} unpriced</span>` : ""}` : "";
 }
 function wizOnCalc(r){
   if(!document.body.classList.contains("guided")) return;
   const steps = wizSteps(), st = steps[wiz.i]; if(!st) return;
-  if(st.k==="sc") wizLive(r); else if(st.k==="rev") $("wizBody").innerHTML = wizReview();
+  if(st.k==="sc") wizLive(r); else if(st.k==="rev"){ wizParkEditor(); $("wizBody").innerHTML = wizReview(); }
 }
 function wizInfo(){
   const i = state.info || {}, f = (k,l,ph,type) => `<label><span class="lt">${l}</span><input data-winfo="${k}" value="${esc(i[k]||"")}"${ph?` placeholder="${esc(ph)}"`:""}${type?` type="${type}"`:""}></label>`;
@@ -4602,7 +4681,7 @@ function wizReview(){
   const pro = tier!=="free", need = r.unpriced.length;
   const rows = r.scopes.map(S => `<tr><td>${esc(S.name)}</td><td class="n">${fx(S.payQty)} ${esc(S.unit)}</td><td class="n">${fx(pro ? S.edc*r.factor : S.matTotal)}</td></tr>`).join("");
   return `<div class="panel"><h2>Your estimate</h2>
-    <div class="tiles">${tile(pro?"Total contract price":"Materials cost", peso(pro?r.total:r.matTotal), pro?`includes overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}% and VAT ${fx(r.vatP,0)}%`:"Free: quantities and materials", true)}${pro ? tile("Direct cost", peso(r.edc), "materials + labor + equipment") : ""}</div>
+    <div class="tiles">${tile((pro?"Total contract price":"Materials cost") + incBadge(need), peso(pro?r.total:r.matTotal), pro?`includes overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}% and VAT ${fx(r.vatP,0)}%`:"Free: quantities and materials", true)}${pro ? tile("Direct cost", peso(r.edc), "materials + labor + equipment") : ""}</div>
     ${need ? `<p class="flag">⚠ ${need} item${need>1?"s":""} still need a price, so the total is not complete yet. <button type="button" class="btn small" id="wizFix">Show me the first one</button></p>` : `<p class="hint">Every item has a price.</p>`}
     ${r.scopes.length ? `<div class="tablewrap"><table><thead><tr><th>Work</th><th class="n">Quantity</th><th class="n">${pro?"Amount (₱)":"Materials (₱)"}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="hint">No work chosen yet. Go back to step 2.</p>`}
     <h3>Save and print</h3><div class="actions">
@@ -4620,7 +4699,6 @@ $("wizNav").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return; const steps = wizSteps(), st = steps[wiz.i];
   if(b.id==="wizBack") return wizGo(wiz.i-1);
   if(b.id==="wizNext"){ if(wiz.i >= steps.length-1){ setMode("expert"); showWin(tier==="free" ? "boq" : "sum"); return; } return wizGo(wiz.i+1); }
-  if(b.id==="wizSkip" && st && st.k==="sc"){ const sc = scState(st.id); if(sc) sc.on = false; calc(); wizRender(); window.scrollTo(0,0); }
 });
 $("wizBody").addEventListener("input", e => {
   const el = e.target;
@@ -4639,6 +4717,9 @@ $("wizBody").addEventListener("click", e => {
   if(b.id==="wizAddCx"){ $("addCustom").click(); wizRender(); return; }
   if(b.id==="wizAll" || b.id==="wizNone"){ const on = b.id==="wizAll"; SCOPES.forEach(d => { if(tier!=="free" || FREE_SCOPES.has(d.id)) state.scopes[d.id].on = on; }); (state.custom||[]).forEach(c => c.on = on); renderEditor(); calc(); wizRender(); return; }
   if(b.id==="wizFix") return jumpUnpriced();
+  if(b.id==="wizSkip"){ const steps = wizSteps(), st = steps[wiz.i]; if(!st || st.k!=="sc") return; const sc = scState(st.id); if(!sc) return;
+    wizParkEditor(); sc.on = false; calc(); wizRender(); window.scrollTo(0,0);
+    undoShow(`Removed “${st.n}” from the project.`, () => { wizParkEditor(); sc.on = true; calc(); const i = wizSteps().findIndex(s => s.id===st.id); wizGo(i >= 0 ? i : wiz.i); }); return; }
   if(b.id==="wizSave"){ projSave(false).then(ok => { if($("wizMsg")) $("wizMsg").textContent = ok ? "Saved. Find it again under Home or Projects." : "Could not save here; use Projects → Download project file."; }); return; }
   if(b.id==="wizXls"){ if(tier==="free"){ $("wizMsg").textContent = "Excel export is in Basic and Pro."; return; } $("exportBtn").click(); $("wizMsg").textContent = "Preparing the Excel file…"; return; }
   if(b.id==="wizPdf"){ $("pdfBtn").click(); $("wizMsg").textContent = "Preparing the PDF…"; return; }
@@ -4672,7 +4753,7 @@ async function startOpen(){
   document.querySelectorAll('input[name="smode"]').forEach(r => r.checked = r.value===(ui.mode || "guided"));
   $("startShow").checked = ui.start!==false; $("startMsg").textContent = "";
   const p = state.proj || {}, anyOn = SCOPES.some(d => state.scopes[d.id].on) || (state.custom||[]).some(c => c.on);
-  $("startCont").innerHTML = (p.name || anyOn) ? `<div class="contbox"><span><b>Continue: ${esc(p.name || "Untitled project")}</b><span class="hint" style="display:block;margin:0">${p.saved ? "Last saved " + esc(when(p.saved)) : "Not saved yet"}${last && last.r ? " · ₱" + fx(last.r.total) : ""}</span></span><button type="button" class="btn primary" id="startCont1">Continue where I left off</button></div>` : "";
+  $("startCont").innerHTML = (p.name || anyOn) ? `<div class="contbox"><span><b>Continue: ${esc(p.name || (state.demo ? "Sample house (demo)" : "Untitled project"))}</b><span class="hint" style="display:block;margin:0">${p.saved ? "Last saved " + esc(when(p.saved)) : state.demo ? "A sample to explore, not your own project" : "Not saved yet"}${last && last.r ? " · ₱" + fx(last.r.total) : ""}</span></span><button type="button" class="btn primary" id="startCont1">Continue where I left off</button></div>` : "";
   $("tplGrid").innerHTML = TEMPLATES.map(t => `<button type="button" class="tpl" data-tpl="${t.k}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join("");
   $("startScr").hidden = false; ($("startCont1") || document.querySelector(".tpl")).focus({preventScroll:true});
   const list = await projList();
@@ -5132,6 +5213,45 @@ async function feeXlsx(){
   return X.xlsx.writeBuffer();
 }
 window.__fee = true;
+
+/* ======================= r18: UNDO BAR, PHONE HEADER + BOTTOM TABS, DECIMAL KEYPAD ======================= */
+let undoT = 0, undoFn = null;
+function undoShow(msg, fn){
+  let b = $("undoBar"); if(!b){ b = document.createElement("div"); b.id = "undoBar"; b.className = "undobar"; b.setAttribute("role","status"); document.body.appendChild(b);
+    b.addEventListener("click", e => { if(e.target.closest("[data-undo]") && undoFn){ const f = undoFn; undoFn = null; b.hidden = true; f(); } if(e.target.closest("[data-undox]")) b.hidden = true; }); }
+  undoFn = fn; b.innerHTML = `<span>${esc(msg)}</span><button type="button" class="btn small" data-undo>Undo</button><button type="button" class="btn small ghost" data-undox aria-label="Dismiss">×</button>`; b.hidden = false;
+  clearTimeout(undoT); undoT = setTimeout(() => { b.hidden = true; undoFn = null; }, 10000);
+}
+/* the demo flag goes once the project is saved under its own name */
+{ const _ps = projSave; projSave = async function(asCopy){ const had = !!state.demo; delete state.demo; const ok = await _ps(asCopy); if(!ok && had) state.demo = true; projUi(); return ok; }; }
+{ const _sp = startProject; startProject = function(k){ _sp(k); if(startArm===0){ if(k==="house") state.demo = true; else delete state.demo; save(); projUi(); } }; }
+/* phone header: one bar with name, Save and a ⋯ menu */
+{ const m = document.createElement("button"); m.type = "button"; m.className = "btn"; m.id = "hdrMore"; m.setAttribute("aria-expanded","false"); m.setAttribute("aria-label","More: search, home, mode, projects"); m.textContent = "⋯";
+  $("projBtn").after(m);
+  m.addEventListener("click", () => { const on = document.body.classList.toggle("hdrOpen"); m.setAttribute("aria-expanded", String(on)); });
+  document.addEventListener("click", e => { if(document.body.classList.contains("hdrOpen") && !e.target.closest("header.top")){ document.body.classList.remove("hdrOpen"); m.setAttribute("aria-expanded","false"); } });
+  ["homeBtn","modeBtn","projBtn"].forEach(id => $(id).addEventListener("click", () => { document.body.classList.remove("hdrOpen"); m.setAttribute("aria-expanded","false"); })); }
+/* phone, expert view: bottom tab bar (Scope · Summary · BOQ · More); More opens the full window list */
+{ const bar = document.createElement("nav"); bar.className = "botbar"; bar.id = "botBar"; bar.setAttribute("aria-label","Main windows");
+  const B = [["scope","Scope",'<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/>'],["sum","Summary",'<path d="M12 3a9 9 0 1 0 9 9h-9z"/>'],["boq","BOQ",'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>'],["more","More",'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']];
+  bar.innerHTML = B.map(([k, l, ic]) => `<button type="button" data-bt="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join("");
+  document.body.appendChild(bar);
+  const navClose = () => document.body.classList.remove("navOpen");
+  bar.addEventListener("click", e => { const b = e.target.closest("[data-bt]"); if(!b) return; const k = b.dataset.bt;
+    if(k==="more"){ document.body.classList.toggle("navOpen"); botSync(); return; }
+    navClose(); showWin(k); save(); window.scrollTo(0,0); });
+  document.querySelector("nav.tabs").addEventListener("click", e => { if(e.target.closest("[data-tab]")) navClose(); });
+  document.addEventListener("click", e => { if(document.body.classList.contains("navOpen") && !e.target.closest("nav.tabs") && !e.target.closest("#botBar")) { navClose(); botSync(); } });
+  document.addEventListener("keydown", e => { if(e.key==="Escape" && document.body.classList.contains("navOpen")){ navClose(); botSync(); } }); }
+function botSync(){ const w = state.win, open = document.body.classList.contains("navOpen");
+  document.querySelectorAll("#botBar [data-bt]").forEach(b => { const k = b.dataset.bt; b.setAttribute("aria-current", String(open ? k==="more" : (k===w || (k==="more" && !["scope","sum","boq"].includes(w))))); }); }
+{ const _w = showWin; showWin = function(w){ _w(w); botSync(); }; }
+botSync();
+/* numbers open the decimal keypad on phones */
+function numPad(root){ (root.querySelectorAll ? root : document).querySelectorAll('input[type="number"]:not([inputmode])').forEach(el => el.setAttribute("inputmode", el.step==="1" ? "numeric" : "decimal")); }
+numPad(document);
+new MutationObserver(ms => { for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.matches && n.matches('input[type="number"]') && !n.hasAttribute("inputmode")) n.setAttribute("inputmode","decimal"); else if(n.querySelector) numPad(n); } })
+  .observe(document.body, {childList:true, subtree:true});
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
