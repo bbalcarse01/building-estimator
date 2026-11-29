@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.1.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -235,14 +235,87 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
 .projlist li.cur{border-color:var(--accent);background:var(--sel)}
 .projlist .pn{font-weight:600}
 .projlist .pm{display:block;font-size:12px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* r16: tips, missing inputs, search, start screen, step-by-step */
+.lt{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.tip{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font:italic 700 10px/1 Georgia,serif;cursor:help;position:relative;vertical-align:middle;text-transform:none;letter-spacing:0;flex:0 0 auto}
+.tip:hover,.tip:focus{border-color:var(--accent);color:var(--accent-ink);outline:none}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:-8px;bottom:calc(100% + 6px);width:max-content;max-width:min(280px,80vw);white-space:normal;background:var(--ink);color:var(--sheet);font:500 12px/1.45 var(--body);padding:7px 9px;border-radius:6px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:left}
+input.need,select.need{border:2px solid var(--warn);background:color-mix(in srgb, var(--warn) 12%, var(--input))}
+tr.need td{background:color-mix(in srgb, var(--warn) 12%, transparent)}
+tr.need td:first-child{box-shadow:inset 3px 0 var(--warn)}
+.tag.need{color:var(--warn)}
+.flag.jump{cursor:pointer;text-decoration:underline dotted}
+.flash{animation:r16flash 1.6s}
+@keyframes r16flash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:none}}
+.hdrtools{display:flex;gap:8px;align-items:center;flex:1 1 320px;max-width:600px}
+.srch{position:relative;flex:1;min-width:160px}
+.srch input{font-family:var(--body)}
+.qres{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.25);z-index:45;max-height:60vh;overflow:auto;padding:4px}
+.qres[hidden]{display:none}
+.qres button{all:unset;display:block;box-sizing:border-box;width:100%;padding:7px 10px;border-radius:6px;cursor:pointer;font:500 13.5px var(--body);color:var(--ink)}
+.qres button:hover,.qres button:focus,.qres button.on{background:var(--sel)}
+.qres .qs{display:block;font-size:11.5px;color:var(--muted)}
+.qres p{margin:6px 10px;font-size:13px;color:var(--muted)}
+body.guided{grid-template-columns:minmax(0,1fr)}
+body.guided nav.tabs,body.guided #tiles{display:none}
+body.guided main,body.guided footer{grid-column:1 / -1}
+.wizard{max-width:1120px;margin:0 auto;display:grid;gap:14px}
+.wprog{height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
+.wprog span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.wstep{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.wcrumbs{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;padding:0}
+.wcrumbs button{font:600 11px var(--body);width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:var(--sheet);color:var(--muted);cursor:pointer;padding:0}
+.wcrumbs button.done{background:var(--sel);border-color:var(--accent);color:var(--ink)}
+.wcrumbs button.cur{background:var(--accent);border-color:var(--accent);color:#1d1600}
+.wiznav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;z-index:6;background:var(--paper);padding:10px 0;border-top:1px solid var(--rule)}
+.wiznav #wizNext{margin-left:auto}
+.wscope{display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.wscope{grid-template-columns:minmax(0,1fr)}.wdia{position:static}}
+.wdia{position:sticky;top:12px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.wdia svg{width:100%;height:auto;display:block}
+.diacap{font-size:12px;color:var(--muted);margin:6px 0 0}
+.wlive{margin-top:10px;font-size:13px;display:grid;gap:4px}
+.wlive b{font-family:var(--mono)}
+.dia .pt{fill:var(--rule);stroke:var(--muted);stroke-width:1;opacity:.65}
+.dia .ln{fill:none}
+.dia .gnd{stroke:var(--ink);stroke-width:1.5;fill:none}
+.dia .hl{fill:var(--accent);stroke:var(--accent-ink);opacity:1}
+.dia .ln.hl{fill:none;stroke:var(--accent);stroke-width:3}
+.pickgrp{border:1px solid var(--rule);border-radius:8px;padding:8px 12px 10px;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.pickgrp legend{font:700 12px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 4px}
+label.pick{display:inline-flex;align-items:center;gap:6px;font:600 13.5px var(--body);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer;background:var(--sheet)}
+label.pick.on{background:var(--sel);border-color:var(--accent)}
+label.pick.lock{opacity:.5;cursor:not-allowed}
+.startscr{position:fixed;inset:0;z-index:50;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px}
+.startscr[hidden]{display:none}
+.startbox{width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--sheet);color:var(--ink);border-radius:12px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.startbox h2{font-size:18px}
+.startmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.startmode label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:10px;font-size:13px;color:var(--ink);cursor:pointer}
+.startmode label:has(input:checked){border-color:var(--accent);background:var(--sel)}
+.startmode label span{display:block;color:var(--muted);font-size:12px}
+.startmode input{width:auto;margin-top:3px}
+@media (max-width:600px){.startmode{grid-template-columns:1fr}}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.tpl{all:unset;box-sizing:border-box;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;cursor:pointer;background:var(--paper)}
+.tpl:hover,.tpl:focus-visible{border-color:var(--accent);background:var(--sel)}
+.tpl b{display:block;font:700 14px var(--body);color:var(--ink)}
+.tpl span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.contbox{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--accent);border-radius:8px;padding:10px 12px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Footings to MEPF, site works and FF&amp;E · quantities → DUPA → BOQ → markups → schedule, S-curve and progress billing · prices are public references (DPWH CMPD for government, dated listings and market scoping for canvass), escalated by PSA CMWPI; blank items need a supplier quotation · <b>Version 1.0.0 (27 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.1.0 (29 Nov 2026)</b></p>
+  </div>
+  <div class="hdrtools">
+    <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
+    <button type="button" class="btn" id="homeBtn" title="Start screen: new, saved and template projects">Home</button>
+    <button type="button" class="btn" id="modeBtn"></button>
   </div>
   <div class="proj">
     <label for="projName" class="sr">Project name</label><input id="projName" placeholder="Project name" aria-label="Project name">
@@ -269,18 +342,37 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
   </div>
   <p class="hint" id="projMsg"></p>
 </div>
+<div class="startscr" id="startScr" role="dialog" aria-modal="true" aria-labelledby="startTitle" hidden>
+  <div class="startbox">
+    <div class="sethead"><h2 id="startTitle" style="margin:0">Welcome to Building Estimator</h2><button type="button" class="btn small" id="startClose">Close</button></div>
+    <p class="hint">Start a new estimate, open one you saved, or continue where you left off.</p>
+    <div class="startmode" role="radiogroup" aria-label="How do you want to work?">
+      <label><input type="radio" name="smode" value="guided"><span><b>Step by step</b><span>One part of the building at a time, with pictures and a progress bar. Best if you're new.</span></span></label>
+      <label><input type="radio" name="smode" value="expert"><span><b>Expert view</b><span>Everything on one screen, for experienced estimators.</span></span></label>
+    </div>
+    <div id="startCont"></div>
+    <h3>Start a new project</h3>
+    <div class="tplgrid" id="tplGrid"></div>
+    <h3>Your saved projects</h3>
+    <ul class="projlist" id="startList"></ul>
+    <div class="actions"><button type="button" class="btn small" id="startFile">Open a project file…</button></div>
+    <p class="hint" id="startMsg" aria-live="polite"></p>
+    <label class="toggle"><input type="checkbox" id="startShow"> Show this screen when the app opens</label>
+  </div>
+</div>
 <datalist id="matList"></datalist><datalist id="unitList"></datalist><datalist id="labList"></datalist><datalist id="eqList"></datalist>
 <nav class="tabs" aria-label="Windows">
   <div class="tablist" role="tablist" aria-orientation="vertical">
     <p class="navgrp" id="grpEst">Estimate</p>
+    <button type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" title="Step-by-step estimate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><circle cx="4" cy="18" r="1.5"/></svg><span class="lbl">Step by step</span></button>
     <button type="button" role="tab" id="tab-scope" data-tab="scope" aria-selected="true" title="Scope of works"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M17 15l2 2 3-4"/></svg><span class="lbl">Scope of works</span></button>
     <button type="button" role="tab" id="tab-setup" data-tab="setup" aria-selected="false" title="Project setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Project setup</span></button>
-    <button type="button" role="tab" id="tab-dupa" data-tab="dupa" aria-selected="false" title="DUPA"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">DUPA</span></button>
+    <button type="button" role="tab" id="tab-dupa" data-tab="dupa" aria-selected="false" title="Unit cost breakdown (DUPA): materials, labor and equipment for one unit of work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">Unit cost breakdown</span></button>
     <p class="navgrp">Documents</p>
     <button type="button" role="tab" id="tab-sum" data-tab="sum" aria-selected="false" title="Summary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="lbl">Summary</span> <span class="tag">Basic</span></button>
-    <button type="button" role="tab" id="tab-boq" data-tab="boq" aria-selected="false" title="BOQ"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="lbl">BOQ</span></button>
-    <button type="button" role="tab" id="tab-bom" data-tab="bom" aria-selected="false" title="BOM"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span class="lbl">BOM</span></button>
-    <button type="button" role="tab" id="tab-res" data-tab="res" aria-selected="false" title="Resources"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2-2 3 3-2 2zM14 13l2 2"/></svg><span class="lbl">Resources</span> <span class="tag">Basic</span></button>
+    <button type="button" role="tab" id="tab-boq" data-tab="boq" aria-selected="false" title="Bill of quantities (BOQ)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="lbl">Bill of quantities</span></button>
+    <button type="button" role="tab" id="tab-bom" data-tab="bom" aria-selected="false" title="Materials list (bill of materials, BOM)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span class="lbl">Materials list</span></button>
+    <button type="button" role="tab" id="tab-res" data-tab="res" aria-selected="false" title="Labor and equipment needed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2-2 3 3-2 2zM14 13l2 2"/></svg><span class="lbl">Labor and equipment</span> <span class="tag">Basic</span></button>
     <p class="navgrp">Rates</p>
     <button type="button" role="tab" id="tab-rates" data-tab="rates" aria-selected="false" title="Rates and comparison"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="lbl">Rates and comparison</span> <span class="tag pro">Pro</span></button>
     <p class="navgrp">Construction</p>
@@ -332,11 +424,18 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
     <div class="actions" id="fbContacts" hidden></div>
     <div class="actions" style="margin-top:10px"><a class="btn small" href="terms.html" target="_blank" rel="noopener">Terms of use</a><a class="btn small" href="privacy.html" target="_blank" rel="noopener">Privacy</a></div>
   </div>
-  <p class="hint">Project and schedule defaults (job type, markups, bar length, waste, pace, work week, holidays, weather allowance) stay on the Estimate and Schedule windows, where each job is set. Settings are saved in this browser.</p>
+  <p class="hint">Project and schedule defaults (job type, overhead and profit, bar length, waste, pace, work week, holidays, weather allowance) stay on the Estimate and Schedule windows, where each job is set. Settings are saved in this browser.</p>
 </div>
 
 <main>
   <div class="tiles statusstrip" id="tiles"></div>
+  <div class="win" id="win-guide" data-win="guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <section class="wizard" aria-label="Step-by-step estimate">
+      <div id="wizHead"></div>
+      <div id="wizBody"></div>
+      <div id="wizNav" class="wiznav"></div>
+    </section>
+  </div>
   <div class="win" id="win-scope" data-win="scope" role="tabpanel" aria-labelledby="tab-scope" hidden>
     <section class="wingrid scopegrid wincontent" aria-label="Scope of works">
     <div class="panel">
@@ -345,7 +444,7 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
       <div class="actions" style="margin-top:10px">
         <button type="button" class="btn small" id="presetAll">Load sample building</button>
         <button type="button" class="btn small" id="presetFtg">Footings only (r1 check)</button>
-        <button type="button" class="btn small basic-only" id="addCustom">Add custom scope</button>
+        <button type="button" class="btn small basic-only" id="addCustom">+ Add specialty / miscellaneous works</button>
       </div>
       <p class="hint">Tick a scope to include it; click its name to edit. Plaster can take both faces of the CHB walls, and paint can take the plastered area, automatically.</p>
     </div>
@@ -384,8 +483,8 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
       </div>
     </div>
     <div class="panel basic-only">
-      <h2>Methods and markups <span class="tag">Basic</span></h2>
-      <div class="lockcard">Labor methods, markups, mobilization and the contract price are in Basic. Free shows quantities and materials.</div>
+      <h2>Methods, overhead and profit <span class="tag">Basic</span></h2>
+      <div class="lockcard">Labor methods, overhead and profit, mobilization and the contract price are in Basic. Free shows quantities and materials.</div>
       <div class="content">
         <div class="grid2">
           <label for="g_pace">Productivity pace
@@ -408,8 +507,8 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
             </select>
           </label>
           <label for="g_vat">VAT (%)<input id="g_vat" data-g="vat" type="number" step="1"></label>
-          <label for="g_ocm">OCM (% of EDC)<input id="g_ocm" data-g="ocm" type="number" step="0.5"></label>
-          <label for="g_cp">Contractor's profit (% of EDC)<input id="g_cp" data-g="cp" type="number" step="0.5"></label>
+          <label for="g_ocm">Overhead and contingencies (% of direct cost)<input id="g_ocm" data-g="ocm" type="number" step="0.5"></label>
+          <label for="g_cp">Contractor's profit (% of direct cost)<input id="g_cp" data-g="cp" type="number" step="0.5"></label>
           <label for="g_mobOn">Mobilization and demobilization
             <select id="g_mobOn" data-g="mobOn"><option value="1">Include, lump sum</option><option value="0">Leave out</option></select>
           </label>
@@ -447,7 +546,7 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
       <h3>Quantities</h3>
       <div class="tablewrap"><table id="qtyTable"></table></div>
       <div id="detailFlags"></div>
-      <h3>Detailed unit price analysis</h3>
+      <h3>Unit cost breakdown <span style="text-transform:none;font-weight:500">(materials, labor and equipment; DUPA)</span></h3>
       <div class="actions" id="dupaTools" style="margin-bottom:8px"></div>
       <div class="tablewrap"><table id="dupaTable"></table></div>
     </div>
@@ -458,7 +557,7 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
     <div class="tiles" id="sumTiles"></div>
     <div class="panel">
       <h2>Breakdown of expenditures <span class="tag">Basic</span> <span class="tag pro" id="annexTag">Annex C form in Pro</span></h2>
-      <div class="lockcard">Markups (OCM, profit, VAT) and the contract price are in Basic. The D.O. 030 government preset is in Pro.</div>
+      <div class="lockcard">Overhead, profit, VAT and the contract price are in Basic. The D.O. 030 government preset is in Pro.</div>
       <div class="content">
         <div class="tablewrap"><table id="annexTable"></table></div>
         <div class="actions" style="margin-top:12px">
@@ -466,7 +565,7 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
           <button type="button" class="btn" id="pdfBtn">Export to PDF</button>
           <span id="exportMsg"></span>
         </div>
-        <p class="hint">The workbook has a Rates sheet holding every material rate, wage and equipment rate. The DUPA, BOM, BOQ, Pay items and Schedule are formulas on it, so editing a rate in Excel updates every sheet. GR unit costs are in Markups column H. Lines you edited in the app keep their own value, and DUPA column G shows the reason.</p>
+        <p class="hint">The workbook has a Rates sheet holding every material rate, wage and equipment rate. The DUPA, BOM, BOQ, Pay items and Schedule are formulas on it, so editing a rate in Excel updates every sheet. General requirement unit costs are in the Overhead sheet, column H. Lines you edited in the app keep their own value, and DUPA column G shows the reason.</p>
       </div>
     </div>
     </section>
@@ -599,7 +698,7 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
         <div class="chartwrap" id="scurveWrap"></div>
         <h3>Activities</h3>
         <div class="tablewrap"><table id="schedTable"></table></div>
-        <p class="hint">Duration = scope crew-days ÷ crews × (1 + weather allowance), rounded up. A scope starts once its predecessor has reached (100 − overlap)% of its duration, and never finishes before it. Weight = scope amount incl. markups ÷ contract price. Slab curing days hold the duration but carry no weight.</p>
+        <p class="hint">Duration = scope labor days (one team) ÷ teams × (1 + weather allowance), rounded up. A scope starts once its predecessor has reached (100 − overlap)% of its duration, and never finishes before it. Weight = scope amount incl. overhead and profit ÷ contract price. Slab curing days hold the duration but carry no weight.</p>
         <p class="flag">Mobilization and demobilization carry weight only when the mobilization lump sum is included (Pro panel); the rest goes to the demobilization bar. Movable holidays (Holy Week, Eid) are not skipped. Check the logic against the actual pour sequence and floor count before issuing.</p>
         <h3 id="cashHead">Accomplishment and cash flow</h3>
         <div class="tablewrap"><table id="cashTable"></table></div>
@@ -2595,32 +2694,72 @@ const isCustom = id => /^cx/.test(id||"");
 const customOf = id => (state.custom||[]).find(c=>c.id===id);
 const scState = id => isCustom(id) ? customOf(id) : state.scopes[id];
 function renderScopeList(r){
-  const by = r ? Object.fromEntries(r.scopes.map(s=>[s.id,s])) : {};
+  const by = r ? Object.fromEntries(r.scopes.map(s=>[s.id,s])) : {}, need = {};
+  if(r) r.unpriced.forEach(u => need[u.scope] = (need[u.scope]||0) + 1);
   const row = (id,name,unit,on,cust) => { const S = by[id];
     return `<div class="srow${state.active===id?" active":""}${on?"":" off"}">
       <input type="checkbox" data-on="${id}" ${on?"checked":""} aria-label="Include ${esc(name)}">
-      <button type="button" data-act="${id}" aria-pressed="${state.active===id}">${esc(name)}${cust?' <span class="tag">custom</span>':""}${S&&S.nOv?` <span class="tag ph">${S.nOv} edited</span>`:""}</button>
+      <button type="button" data-act="${id}" aria-pressed="${state.active===id}">${esc(name)}${cust?' <span class="tag">specialty</span>':""}${S&&S.nOv?` <span class="tag ph">${S.nOv} edited</span>`:""}${S&&need[S.name]?` <span class="tag need" title="Items with no price yet">${need[S.name]} to price</span>`:""}</button>
       <span class="mini">${S?fx(S.payQty)+" "+esc(unit):"—"}</span></div>`; };
   $("scopeList").innerHTML = SCOPES.filter(d => tier!=="free" || FREE_SCOPES.has(d.id)).map(d => row(d.id,d.name,d.unit,state.scopes[d.id].on,false)).join("")
-    + (tier==="free" ? "" : (state.custom||[]).map(c => row(c.id,c.name||"Custom scope",c.unit||"lot",c.on,true)).join(""));
+    + (tier==="free" ? "" : (state.custom||[]).map(c => row(c.id,c.name||"Specialty works",c.unit||"lot",c.on,true)).join(""));
 }
 $("scopeList").addEventListener("change", e => { const id=e.target.dataset.on; if(!id) return; const sc=scState(id); if(!sc) return; sc.on=e.target.checked; renderEditor(); calc(); });
 $("scopeList").addEventListener("click", e => { const b=e.target.closest && e.target.closest("[data-act]"); if(!b) return; state.active=b.dataset.act; renderEditor(); calc(); $("detailSel").value=state.active; });
 $("addCustom").addEventListener("click", () => {
   state.custom = state.custom || []; let n = 1; while(customOf("cx"+n)) n++;
-  state.custom.push({id:"cx"+n, name:"Custom scope "+n, unit:"m²", qty:0, no:"", on:true, after:"chb", ov:0, dur:0,
+  state.custom.push({id:"cx"+n, name:"Specialty works "+n, unit:"m²", qty:0, no:"", on:true, after:"chb", ov:0, dur:0,
     lines:[{cat:"mat", d:"", key:"", q:1, u:"m²", r:0}, {cat:"lab", d:"Install", mh:1, cf:1, cs:2, cu:1}]});
   state.active = "cx"+n; renderEditor(); calc();
 });
 
+/* r16: plain explanations shown on hover (ⓘ), and the missing-input / missing-price highlight */
+const ZERO_OK = new Set(["t","wallT","Ld"]);
+const TIPS = {
+  mark:"Your label for this item, as on the plans (e.g. F1, C1, B1).", qty:"How many pieces of this exact type.",
+  L:"Length of one piece.", W:"Width of one piece.", D:"Thickness (depth) of the concrete.",
+  dia:"Bar diameter in millimetres, e.g. 16 mm.", sp:"Distance between bars, centre to centre.",
+  df:"How deep you dig: from natural ground to the bottom of the footing.", ws:"Extra digging space on each side so workers can set the forms and bars.",
+  gb:"Layer of compacted gravel under the footing.", lc:"Thin plain-concrete layer poured first so the bars stay clean (lean concrete).",
+  colb:"Width of the column that sits on the footing.", colh:"Depth of the column that sits on the footing.",
+  swell:"Dug soil takes up more space than in the ground. 1.25 means 25% more volume to haul.", truck:"How much loose soil one truck carries per trip.",
+  cls:"Concrete mix class, AA (strongest) to C. Class A is the usual mix for footings, columns, beams and slabs.",
+  cover:"Concrete between the bars and the outside face; it protects the steel.", hook:"The bent end of a bar, measured in bar diameters (12 × d is common).",
+  formOn:"Formed: plywood forms on the sides. Cast against earth: no forms.", B:"Width of the wall footing.", depth:"How deep you dig for this footing.",
+  wallT:"Thickness of the wall that sits on the footing below ground.", nLong:"Number of bars running along the footing.",
+  longDia:"Size of the bars running along the footing.", trDia:"Size of the bars running across the footing.", trSp:"Spacing of the bars running across the footing.",
+  dowel:"Length of the column bars embedded into the footing.", b:"Width of the cross-section.", h:"Depth of the cross-section.",
+  H:"Height of one column: top of footing to top of the beam it carries.", lvl:"Which floor it is on; upper floors need scaffolding and shoring.",
+  nBar:"Number of main (vertical) bars.", tieDia:"Size of the ties that wrap around the main bars.", tieSp:"Spacing of the ties.",
+  kind:"Tie beam on grade sits on the ground. A suspended beam is above ground and needs shoring.",
+  nTop:"Number of bars at the top.", topDia:"Size of the top bars.", nBot:"Number of bars at the bottom.", botDia:"Size of the bottom bars.",
+  stDia:"Size of the stirrups (the loops around the beam bars).", stSp:"Spacing of the stirrups.", dev:"Extra bar length anchored into the supports, in bar diameters.",
+  Lx:"Short side of the slab panel.", Ly:"Long side of the slab panel.", t:"Thickness.", top:"Top bars: only over the supports, a full top layer, or none.",
+  n:"Number of steps (risers).", R:"Height of one step.", T:"Depth of one step, where you put your foot.", wst:"Thickness of the sloping stair slab (waist).",
+  Ld:"Length of the flat landing. 0 if there is none.", ddia:"Size of the bars running across the stair.", dsp:"Spacing of the bars running across the stair.",
+  area:"Surface area in square metres.", item:"Choose the kind of work.", truckcap:"How much one truck carries."
+};
+const GTIPS = {
+  g_cwaste:"Extra material for spillage and cutting. Government estimates cap it at 5%.", g_stock:"Length of the steel bars you buy. 6 m is the most common.",
+  g_reuse:"How many times the plywood forms are used before they are thrown away.", g_pace:"How fast the workers are: slow, average or fast.",
+  g_prod:"Which output rates to use for painting labor.", g_exc:"Dig with a backhoe (DPWH method) or by hand.",
+  g_job:"Sets overhead, profit and VAT. Government uses the DPWH table; private jobs use your own percentages.",
+  g_vat:"Value added tax added on top of the price.", g_ocm:"Office costs, contingencies and miscellaneous expenses, as a % of the direct cost (OCM).",
+  g_cp:"The contractor's profit, as a % of the direct cost.", g_mobOn:"Cost of bringing equipment, workers and temporary facilities to the site and taking them away.",
+  g_mobP:"Mobilization as a % of the direct cost of the works.", g_lpct:"For items with no standard labor rate, labor is taken as this % of the material cost."
+};
+function tipHTML(t){ return t ? ` <span class="tip" tabindex="0" role="note" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>` : ""; }
+function markNeed(h, x){ return x && x.nc ? h.replace(/^<tr(?: class="([^"]*)")?/, (m, c) => `<tr class="${c ? c + " " : ""}need"`) : h; }
+
 function fieldHTML(part,i,f,val){
-  const id=`f_${part}_${i}_${f.k}`, da=`data-p="${part}" data-i="${i}" data-k="${f.k}"`;
-  if(f.t==="s") return `<label for="${id}">${f.l}<input id="${id}" ${da} value="${esc(val)}"></label>`;
+  const id=`f_${part}_${i}_${f.k}`, da=`data-p="${part}" data-i="${i}" data-k="${f.k}"`, lt = `<span class="lt">${f.l}${tipHTML(TIPS[f.k])}</span>`;
+  if(f.t==="s") return `<label for="${id}">${lt}<input id="${id}" ${da} value="${esc(val)}"></label>`;
   if(f.t==="sel" || f.t==="dia"){
     const opts = f.t==="dia" ? [...(f.none?[[0,"none"]]:[]), ...DIAS.map(d=>[d,d+" mm"])] : f.o;
-    return `<label for="${id}">${f.l}<select id="${id}" ${da}>${opts.map(([v,l])=>`<option value="${v}"${String(v)===String(val)?" selected":""}>${l}</option>`).join("")}</select></label>`;
+    return `<label for="${id}">${lt}<select id="${id}" ${da}>${opts.map(([v,l])=>`<option value="${v}"${String(v)===String(val)?" selected":""}>${l}</option>`).join("")}</select></label>`;
   }
-  return `<label for="${id}">${f.l}<input id="${id}" type="number" min="0" step="${f.st||"any"}" ${da} value="${val}"></label>`;
+  const nz = part==="t" && !ZERO_OK.has(f.k), need = nz && !(parseFloat(val)>0);
+  return `<label for="${id}">${lt}<input id="${id}" type="number" min="0" step="${f.st||"any"}" ${da}${nz?' data-nz="1"':""}${need?' class="need"':""} value="${val}"></label>`;
 }
 /* Added lines (built-in scopes: total quantities) and recipe lines (custom scopes: per scope unit) share one card layout. */
 const CATS = [["mat","Material"],["lab","Labor"],["eq","Equipment"],["quote","Quoted / subcontract"]];
@@ -2674,7 +2813,7 @@ function renderCustomEditor(){
   const c = customOf(state.active), opt = (v,l) => `<option value="${v}"${(c.after||"mob")===v?" selected":""}>${esc(l)}</option>`;
   const preds = [["mob","Mobilization"], ...SCOPES.map(s=>[s.id,s.name]), ...(state.custom||[]).filter(x=>x.id!==c.id).map(x=>[x.id,x.name||x.id])];
   const f = (k,l,v,t,st) => `<label for="cx_${k}">${l}<input id="cx_${k}" data-ck="${k}"${t?` type="number" min="0" step="${st}"`:""} value="${esc(v==null?"":v)}"></label>`;
-  $("editor").innerHTML = `<h2>${esc(c.name||"Custom scope")} <span class="tag">custom</span> <span class="tag">Basic</span></h2>
+  $("editor").innerHTML = `<h2>${esc(c.name||"Specialty works")} <span class="tag">specialty</span> <span class="tag">Basic</span></h2>
     <label class="toggle"><input type="checkbox" id="cxOn" ${c.on?"checked":""}> Include in this estimate</label>
     <p class="hint">Build the scope as a recipe for one unit: what one ${esc(c.unit||"unit")} needs in materials, man-hours and equipment. The app multiplies it by the quantity. Include waste in the material quantities.</p>
     <div class="grid3" style="margin-top:10px">
@@ -2938,8 +3077,8 @@ function calc(){
   const head = pro ? r.total : r.matTotal;
   const npx = r.unpriced.length;
   const npxList = [...new Set(r.unpriced.map(u=>u.d))];
-  $("tiles").innerHTML = (npx ? `<div class="flag" style="grid-column:1/-1" title="${esc(npxList.join("; "))}">⚠ ${npx} line${npx>1?"s":""} still need a price, so the total is incomplete: ${esc(npxList.slice(0,6).join("; "))}${npxList.length>6?" …":""}</div>` : "") + [
-    tile(pro?"Contract price":"Materials cost", peso(head), pro?`incl. OCM ${fx(r.ocmP,1)}%, CP ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`:"Free tier: quantities and materials", true),
+  $("tiles").innerHTML = (npx ? `<div class="flag jump" style="grid-column:1/-1" role="button" tabindex="0" data-jump="unpriced" title="Click to go to the first one. ${esc(npxList.join("; "))}">⚠ ${npx} line${npx>1?"s":""} still need a price (click to go there): ${esc(npxList.slice(0,6).join("; "))}${npxList.length>6?" …":""}</div>` : "") + [
+    tile(pro?"Contract price":"Materials cost", peso(head), pro?`incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`:"Free tier: quantities and materials", true),
     tile(pro?"Estimated direct cost":"Scopes included", pro?peso(r.edc):String(r.scopes.length), pro?"materials + labor + equipment":`of ${SCOPES.length}`),
     tile("Concrete, all scopes", fx(r.conc)+" m³", "excl. lean concrete"),
     tile("Rebar purchased", fx(r.buyKg,0)+" kg", `${r.stock} m commercial bars`)
@@ -2947,7 +3086,7 @@ function calc(){
 
   // Summary window: headline figures and consolidated equipment
   $("sumTiles").innerHTML = [
-    tile("Contract price", peso(r.total), `incl. OCM ${fx(r.ocmP,1)}%, CP ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`, true),
+    tile("Contract price", peso(r.total), `incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`, true),
     tile("Materials", peso(r.matTotal), "all scopes"), tile("Labor", peso(r.labTotal), "all scopes"), tile("Equipment", peso(r.eqTotal), "incl. minor tools")].join("");
   { const eqs = {}; for(const S of r.scopes) for(const x of S.eq){ const k = x.rk || x.d.replace(/[\d.,]+ m³ loose/,"").trim(); const e = eqs[k] = eqs[k] || {d:x.rk==="minor"?"Minor tools (% of labor)":x.d.replace(/, [\d.,]+ m³ loose/,""), u:x.u, q:0, a:0, n:0, nc:false, sc:new Set()};
       e.q += x.u==="lot" ? 0 : x.q; e.a += x.a; e.n++; e.nc = e.nc || !!x.nc; e.sc.add(S.name); }
@@ -2977,12 +3116,12 @@ function calc(){
     : `<tr class="total"><td colspan="4">Total, materials</td><td class="n">${fx(r.matTotal)}</td><td></td></tr>`;
   $("boqTable").innerHTML = h + "</tbody>";
   $("boqHint").textContent = pro
-    ? "Unit price = direct cost × (1 + OCM + profit) × (1 + VAT) ÷ quantity. Concrete scopes are priced per m³ of element concrete, with rebar, formwork and earthworks folded in."
-    : "Labor, equipment and markups are in Basic.";
+    ? "Unit price = direct cost × (1 + overhead + profit) × (1 + VAT) ÷ quantity. Concrete scopes are priced per m³ of element concrete, with rebar, formwork and earthworks folded in."
+    : "Labor, equipment, overhead and profit are in Basic.";
   { const nOv = r.scopes.reduce((a,S)=>a+S.nOv,0); if(pro && nOv) $("boqHint").textContent += ` ${nOv} line${nOv===1?" is":"s are"} edited by you; they're marked in the scope detail and the Excel DUPA.`; }
 
   // Pay items
-  $("payTable").innerHTML = `<thead><tr><th>Item no.</th><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n">Direct cost</th><th class="n">Unit cost, direct</th><th class="n">Amount incl. markups</th></tr></thead><tbody>${
+  $("payTable").innerHTML = `<thead><tr><th>Item no.</th><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n">Direct cost</th><th class="n">Unit cost, direct</th><th class="n">Amount incl. overhead, profit and VAT</th></tr></thead><tbody>${
     r.payRows.map(p=>`<tr><td>${p.no}</td><td>${p.d}</td><td class="n">${fx(p.q)}</td><td>${p.u}</td><td class="n">${fx(p.a)}</td><td class="n">${fx(p.q?p.a/p.q:0)}</td><td class="n">${fx(p.a*r.factor)}</td></tr>`).join("")}
     <tr class="total"><td colspan="4">Total</td><td class="n">${fx(r.payRows.reduce((a,p)=>a+p.a,0))}</td><td></td><td class="n">${fx(r.payRows.reduce((a,p)=>a+p.a,0)*r.factor)}</td></tr></tbody>`;
 
@@ -2994,7 +3133,7 @@ function calc(){
     $("qtyTable").innerHTML = `<thead><tr><th>Item</th><th class="n">Quantity</th><th>Unit</th></tr></thead><tbody>${S.q.map(([d,v,u,dp])=>`<tr><td>${esc(d)}</td><td class="n">${fx(v,dp)}</td><td>${u}</td></tr>`).join("")}</tbody>`;
     const ed = pro && !!state.edLines, gov = state.g.job==="gov";
     const lines = [...S.mat,...S.act,...S.eq].filter(x=>x.ov), noWhy = lines.filter(x=>!(x.why||"").trim()).length;
-    $("dupaTools").innerHTML = pro ? `<label class="toggle"><input type="checkbox" id="edLines" ${ed?"checked":""}> Edit lines in this table (description, quantity, unit, unit cost, crews and output)</label>
+    $("dupaTools").innerHTML = pro ? `<button type="button" class="btn ${ed?"":"primary"}" id="edLinesBtn" aria-pressed="${ed}">${ed?"✓ Done editing":"✎ Edit this breakdown: names, quantities, units, prices and labor"}</button>
       <span class="hint" style="margin:0">+ inserts a row below, − removes one (materials, labor and equipment)</span>
       ${S.nOv?`<span class="tag ph">${S.nOv} line${S.nOv===1?"":"s"} edited</span> <button type="button" class="btn small" id="ovResetAll">Reset all edits in this scope</button>`:""}` : "";
     $("detailFlags").innerHTML = S.flags.map(f=>`<p class="flag">${esc(f)}</p>`).join("")
@@ -3011,7 +3150,7 @@ function calc(){
     const addBtn = kind => pro ? ` <button type="button" class="btn small" data-kind="${kind}" data-mins="" style="margin-left:8px">+ Add ${KN[kind]} row</button>` : "";
     const per = S.custom ? Math.max(0,+S.payQty||0) : 1;
     const gIn = (x,k,v,dv,cls,lab,type,kind) => `<input class="${cls}"${type?` type="${type}" min="0" step="any"`:""} data-ovk="${k}" data-oid="${esc(x.id)}" data-dv="${esc(dv)}" value="${esc(v)}"${k==="d"?` list="${LIST[kind||"m"]}"`:k==="un"?' list="unitList"':""} aria-label="${lab} for ${esc(x.dfltD||x.d||x.name||"")}">`;
-    const uIn = (x,k,v,cls,lab,type,kind) => `<input class="${cls}"${type?` type="${type}" min="0" step="any"`:""} data-uk="${k}" data-li="${x.li}" value="${esc(v)}"${k==="d"?` list="${LIST[kind||"m"]}"`:k==="u"?' list="unitList"':""} aria-label="${lab} for ${esc(x.d||x.name||"")}">`;
+    const uIn = (x,k,v,cls,lab,type,kind) => `<input class="${cls}${k==="d"&&!String(v??"").trim()?" need":""}"${k==="d"?' placeholder="Type or pick a name…"':""}${type?` type="${type}" min="0" step="any"`:""} data-uk="${k}" data-li="${x.li}" value="${esc(v)}"${k==="d"?` list="${LIST[kind||"m"]}"`:k==="u"?' list="unitList"':""} aria-label="${lab} for ${esc(x.d||x.name||"")}">`;
     const matRow = x => {
       const note = x.ov ? why(x) + (x.uWas ? `<span class="src ph">Unit changed from ${esc(x.uWas)}; check the unit cost</span>` : "")
         : x.user ? `<span class="src">${RATES[x.key] ? "Inserted from the rates list · "+esc(x.s) : "Added line · "+esc(x.s)}</span>` : srcCell(x);
@@ -3020,7 +3159,7 @@ function calc(){
       return `<tr${x.ov?' class="ovr"':x.user?' class="ins"':""}><td>${rowBtns(x)}${esc(x.d)}${note}${tools(x)}</td><td class="n">${fx(x.q)}</td><td>${esc(x.u)}</td><td class="n">${fx(x.r)}</td><td class="n">${fx(x.a)}</td></tr>`;
     };
     let d = `<thead><tr><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n">Unit cost</th><th class="n">Amount</th></tr></thead><tbody><tr class="grp"><td colspan="5">A. Materials${addBtn("m")}</td></tr>`;
-    d += S.mat.map(matRow).join("");
+    d += S.mat.map(x => markNeed(matRow(x), x)).join("");
     d += removedRow("m");
     d += `<tr class="sub"><td colspan="4">Subtotal, materials</td><td class="n">${fx(S.mat.reduce((a,x)=>a+x.a,0))}</td></tr>`;
     $("dupaTable").dataset.per = per;
@@ -3029,12 +3168,12 @@ function calc(){
       const ovS = ((state.ovr||{})[S.id]||{});
       const labRow = a => {
         const o = ovS[a.id]||{}, v = k => o[k]==null?"":o[k];
-        const edit = canEd(a) && a.crew ? `<div class="ovgrid">${lIn(a,"f",v("f"),a.crew0.f,"Foreman","1")}${lIn(a,"s",v("s"),a.crew0.s,"Skilled","1")}${lIn(a,"u",v("u"),a.crew0.u,"Laborers","1")}${lIn(a,"out",v("out"),fx(a.out0),a.unit+"/day","any")}${lIn(a,"cc",v("cc"),fx(a.ccW),"₱/crew-day","0.01")}</div>` : "";
-        const info = a.crew ? `${a.crewTxt} · ${fx(a.out)} ${a.unit}/day · crew ₱${fx(a.crewCost)}/day${a.ccOv?" (entered)":""}` : a.pctLab ? a.crewTxt : `Added line, ${fx(a.dq)} ${esc(a.du)}`;
+        const edit = canEd(a) && a.crew ? `<div class="ovgrid">${lIn(a,"f",v("f"),a.crew0.f,"Foreman","1")}${lIn(a,"s",v("s"),a.crew0.s,"Skilled","1")}${lIn(a,"u",v("u"),a.crew0.u,"Laborers","1")}${lIn(a,"out",v("out"),fx(a.out0),a.unit+"/day","any")}${lIn(a,"cc",v("cc"),fx(a.ccW),"₱ per team-day","0.01")}</div>` : "";
+        const info = a.crew ? `${a.crewTxt} · ${fx(a.out)} ${a.unit}/day · team ₱${fx(a.crewCost)}/day${a.ccOv?" (entered)":""}` : a.pctLab ? a.crewTxt : `Added line, ${fx(a.dq)} ${esc(a.du)}`;
         if(ed && a.user && !a.crew) return `<tr class="ins"><td>${rowBtns(a,"l")}${uIn(a,"d",a.name,"celltxt","Description","","l")}<span class="src">Added line</span></td><td class="n">${uIn(a,"q",+(+a.dq).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(a,"u",a.du,"cellu","Unit")}</td><td class="n">${uIn(a,"r",a.crewCost,"cell","Unit cost","number")}</td><td class="n">${fx(a.a)}</td></tr>`;
         const nm = ed && a.user ? uIn(a,"d",a.name,"celltxt","Description","","l") : canEd(a) ? gIn(a,"d",a.name,a.nameWas||a.name,"celltxt","Description","","l") : esc(a.name);
         const was = a.nameWas ? `<span class="src ph">Renamed from: ${esc(a.nameWas)}</span>` : "";
-        return `<tr${a.ov?' class="ovr"':a.user?' class="ins"':""}><td>${rowBtns(a,"l")}${nm}<span class="src">${info}</span>${was}${why(a)}${edit}${tools(a)}</td><td class="n">${fx(a.crew?a.days:a.dq)}</td><td>${a.crew?"crew-day":esc(a.du)}</td><td class="n">${fx(a.crewCost)}</td><td class="n">${fx(a.a)}</td></tr>`;
+        return `<tr${a.ov?' class="ovr"':a.user?' class="ins"':""}><td>${rowBtns(a,"l")}${nm}<span class="src">${info}</span>${was}${why(a)}${edit}${tools(a)}</td><td class="n">${fx(a.crew?a.days:a.dq)}</td><td>${a.crew?"labor days":esc(a.du)}</td><td class="n">${fx(a.crewCost)}</td><td class="n">${fx(a.a)}</td></tr>`;
       };
       d += `<tr class="grp"><td colspan="5">B. Labor${addBtn("l")}</td></tr>` + S.act.map(labRow).join("") + removedRow("l");
       d += `<tr class="sub"><td colspan="4">Subtotal, labor</td><td class="n">${fx(S.act.reduce((a,x)=>a+x.a,0))}</td></tr><tr class="grp"><td colspan="5">C. Equipment${addBtn("e")}</td></tr>`;
@@ -3044,7 +3183,7 @@ function calc(){
         if(canEd(x) && x.rk!=="minor") return `<tr${x.ov?' class="ovr"':""}><td>${rowBtns(x,"e")}${gIn(x,"d",x.d,x.dfltD,"celltxt","Description","","e")}${note}${tools(x)}</td><td class="n">${gIn(x,"q",+(+x.q).toFixed(4),+(+x.dfltQ).toFixed(4),"cell","Quantity","number")}</td><td>${gIn(x,"un",x.u,x.dfltU,"cellu","Unit")}</td><td class="n">${rIn(x)}</td><td class="n">${fx(x.a)}</td></tr>`;
         return `<tr${x.ov?' class="ovr"':x.user?' class="ins"':""}><td>${rowBtns(x,"e")}${esc(x.d)}${note}${tools(x)}</td><td class="n">${fx(x.q)}</td><td>${esc(x.u)}</td><td class="n">${canEd(x)?rIn(x):fx(x.r)}</td><td class="n">${fx(x.a)}</td></tr>`;
       };
-      d += S.eq.map(eqRow).join("") + removedRow("e");
+      d += S.eq.map(x => markNeed(eqRow(x), x)).join("") + removedRow("e");
       d += `<tr class="sub"><td colspan="4">Subtotal, equipment</td><td class="n">${fx(S.eqTotal)}</td></tr>`;
       if(S.quo.length){
         d += `<tr class="grp"><td colspan="5">D. Quoted / subcontract</td></tr>` + S.quo.map(x=>`<tr><td>${esc(x.d)}<span class="src">${esc(x.s)} · labor share ${fx(x.ls,0)}% (counted under labor in the breakdown)</span></td><td class="n">${fx(x.q)}</td><td>${esc(x.u)}</td><td class="n">${fx(x.r)}</td><td class="n">${fx(x.a)}</td></tr>`).join("");
@@ -3081,7 +3220,7 @@ function calc(){
   // Labor
   const acts = r.scopes.flatMap(S=>S.act.map(a=>({...a, sc:S.name})));
   const totDays = acts.reduce((a,x)=>a+Math.ceil(x.days-1e-9),0);
-  $("laborTable").innerHTML = `<thead><tr><th>Scope</th><th>Activity</th><th>Crew</th><th class="n">Output/day</th><th class="n">Crew-days</th><th class="n">Man-days</th><th class="n">Days (1 crew)</th></tr></thead><tbody>${
+  $("laborTable").innerHTML = `<thead><tr><th>Scope</th><th>Activity</th><th>Crew</th><th class="n">Output/day</th><th class="n">Labor days (one team)</th><th class="n">Man-days</th><th class="n">Days (1 crew)</th></tr></thead><tbody>${
     acts.map(a=>`<tr><td>${a.sc}</td><td>${a.name}</td><td>${a.crewTxt}</td><td class="n">${fx(a.out)} ${a.unit}</td><td class="n">${fx(a.days)}</td><td class="n">${fx(a.md)}</td><td class="n">${Math.ceil(a.days-1e-9)}</td></tr>`).join("")}
     <tr class="total"><td colspan="5">Total, one crew per activity in sequence</td><td class="n">${fx(acts.reduce((a,x)=>a+x.md,0))}</td><td class="n">${totDays}</td></tr></tbody>`;
   if(pro){ renderSched(r); renderCM(r); renderTrack(r); }
@@ -3092,6 +3231,7 @@ function calc(){
   document.querySelectorAll(".grMonths").forEach(el => el.value = r.months);
   const grP = r.worksEdc ? (r.grA+r.grB)/r.worksEdc*100 : 0;
   $("grSum").innerHTML = `General requirements ₱${fx(r.grA+r.grB)} = <b>${fx(grP,1)}%</b> of works direct cost (Part A ₱${fx(r.grA)}, Part B ₱${fx(r.grB)}). "Scale with works cost" multiplies a unit cost by ${fx(r.grScale,2)} (works ÷ ₱1,000,000).` + (grP>15 ? ` <span class="flag" style="display:inline">Above 15% of works; check each item.</span>` : "");
+  if(window.__r16) wizOnCalc(r);
 }
 $("detailSel").addEventListener("change", e => { state.active=e.target.value; renderEditor(); calc(); });
 
@@ -3151,7 +3291,7 @@ $("dupaTable").addEventListener("click", e => {
   calc();
 });
 $("dupaTools").addEventListener("change", e => { if(e.target.id==="edLines"){ state.edLines = e.target.checked; calc(); } });
-$("dupaTools").addEventListener("click", e => { if(e.target.id==="ovResetAll" && state.ovr){ delete state.ovr[$("dupaTable").dataset.sid||state.active]; calc(); } });
+$("dupaTools").addEventListener("click", e => { if(e.target.id==="edLinesBtn"){ state.edLines = !state.edLines; calc(); return; } if(e.target.id==="ovResetAll" && state.ovr){ delete state.ovr[$("dupaTable").dataset.sid||state.active]; calc(); } });
 
 /* ======================= SCHEDULE + S-CURVE (render) ======================= */
 const fdate = d => d ? d.toLocaleDateString("en-PH",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}) : "—";
@@ -3233,7 +3373,7 @@ function renderSched(r){
   $("scurveWrap").innerHTML = c + "</svg>";
 
   // Activities table with editable crews and overlap
-  $("schedTable").innerHTML = `<thead><tr><th>Activity</th><th>After</th><th class="n">Overlap %</th><th class="n">Crew-days</th><th class="n">Crews</th><th class="n">Duration</th><th>Start</th><th>Finish</th><th class="n">Weight</th></tr></thead><tbody>${
+  $("schedTable").innerHTML = `<thead><tr><th>Activity</th><th>After</th><th class="n">Overlap %</th><th class="n">Labor days (one team)</th><th class="n">Crews</th><th class="n">Duration</th><th>Start</th><th>Finish</th><th class="n">Weight</th></tr></thead><tbody>${
     s.tasks.map(t => { const ed = !["mob","demob","gr"].includes(t.id);
       return `<tr><td>${esc(t.name)}</td><td>${esc(t.predTxt)}</td>
       <td class="n">${ed?`<input class="mini" type="number" min="0" max="90" step="5" data-sov="${t.base||t.id}" value="${t.ov}" aria-label="Overlap for ${esc(t.name)}">`:"—"}</td>
@@ -3565,9 +3705,9 @@ function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
       partRows.push({letter, title, ri});
     };
     const grA = r.gr.filter(i => i.part==="A"), grB = r.gr.filter(i => i.part!=="A");
-    const grItem = i => ({d:i.d, q:round(i.q,3), u:i.u, gr:`Markups!H${grRow.get(i)}`});
+    const grItem = i => ({d:i.d, q:round(i.q,3), u:i.u, gr:`Overhead!H${grRow.get(i)}`});
     part("A", "FACILITIES FOR THE ENGINEER", grA.map(grItem));
-    const bItems = []; if(r.mob.on && mobRow) bItems.push({d:"Mobilization and demobilization", q:1, u:"l.s.", gr:`Markups!E${mobRow}`});
+    const bItems = []; if(r.mob.on && mobRow) bItems.push({d:"Mobilization and demobilization", q:1, u:"l.s.", gr:`Overhead!E${mobRow}`});
     part("B", "OTHER GENERAL REQUIREMENTS", [...bItems, ...grB.map(grItem)]);
     const scopeItem = S => { const s = subRows[S.id]; if(!s) return null;
       const qm = S.quo.reduce((a,x)=>a+x.a*(1-x.ls/100),0), ql = S.quo.reduce((a,x)=>a+x.a*x.ls/100,0), lit = v => v ? `+${round(v,2)}` : "";
@@ -3582,9 +3722,9 @@ function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
     } else {
       const tot = c => ({f: partRows.map(p => `${c}${p.ri}`).join("+") || "0"});
       B.push(["", "TOTAL DIRECT COST", "", "", "", tot("F"), "", tot("H"), "", tot("J"), "", tot("L")]); R.push("grand");
-      B.push(["", `Overhead, contingencies and miscellaneous (OCM), ${round(r.ocmP,2)}%`, "", "", "", "", "", "", "", "", "", {f:`L${sumRow}*Markups!$B$4/100`}]); R.push("mk");
-      B.push(["", `Contractor's profit (CP), ${round(r.cpP,2)}%`, "", "", "", "", "", "", "", "", "", {f:`L${sumRow}*Markups!$B$5/100`}]); R.push("mk");
-      B.push(["", `Value added tax (VAT), ${round(r.vatP,2)}%`, "", "", "", "", "", "", "", "", "", {f:`(L${sumRow}+L${sumRow+1}+L${sumRow+2})*Markups!$B$6/100`}]); R.push("mk");
+      B.push(["", `Overhead, contingencies and miscellaneous (OCM), ${round(r.ocmP,2)}%`, "", "", "", "", "", "", "", "", "", {f:`L${sumRow}*Overhead!$B$4/100`}]); R.push("mk");
+      B.push(["", `Contractor's profit (CP), ${round(r.cpP,2)}%`, "", "", "", "", "", "", "", "", "", {f:`L${sumRow}*Overhead!$B$5/100`}]); R.push("mk");
+      B.push(["", `Value added tax (VAT), ${round(r.vatP,2)}%`, "", "", "", "", "", "", "", "", "", {f:`(L${sumRow}+L${sumRow+1}+L${sumRow+2})*Overhead!$B$6/100`}]); R.push("mk");
       B.push(["", gov ? "APPROVED BUDGET FOR THE CONTRACT (ABC)" : "TOTAL CONTRACT PRICE", "", "", "", "", "", "", "", "", "", {f:`SUM(L${sumRow}:L${sumRow+3})`}]); R.push("grand");
     }
     B.push([]); R.push("blank");
@@ -3610,9 +3750,9 @@ function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
   S.push(["", "BREAKDOWN OF COST", "", "", "", "AMOUNT (PHP)", "% OF TOTAL"]); SR.push("head");
   const b0 = S.length+1, gRow = b0+4;
   S.push(["A", "Estimated direct cost (EDC)", "", "", "", {f:`F${tRow}`}, {f:`IF($F$${gRow}>0,F${b0}/$F$${gRow},0)`}]); SR.push("item");
-  S.push(["B", `OCM, ${round(r.ocmP,2)}% of EDC`, "", "", "", {f:`F${b0}*Markups!$B$4/100`}, {f:`IF($F$${gRow}>0,F${b0+1}/$F$${gRow},0)`}]); SR.push("item");
-  S.push(["C", `Contractor's profit, ${round(r.cpP,2)}% of EDC`, "", "", "", {f:`F${b0}*Markups!$B$5/100`}, {f:`IF($F$${gRow}>0,F${b0+2}/$F$${gRow},0)`}]); SR.push("item");
-  S.push(["D", `VAT, ${round(r.vatP,2)}% of (EDC + OCM + profit)`, "", "", "", {f:`(F${b0}+F${b0+1}+F${b0+2})*Markups!$B$6/100`}, {f:`IF($F$${gRow}>0,F${b0+3}/$F$${gRow},0)`}]); SR.push("item");
+  S.push(["B", `Overhead, contingencies and miscellaneous, ${round(r.ocmP,2)}% of direct cost`, "", "", "", {f:`F${b0}*Overhead!$B$4/100`}, {f:`IF($F$${gRow}>0,F${b0+1}/$F$${gRow},0)`}]); SR.push("item");
+  S.push(["C", `Contractor's profit, ${round(r.cpP,2)}% of direct cost`, "", "", "", {f:`F${b0}*Overhead!$B$5/100`}, {f:`IF($F$${gRow}>0,F${b0+2}/$F$${gRow},0)`}]); SR.push("item");
+  S.push(["D", `VAT, ${round(r.vatP,2)}% of (direct cost + overhead + profit)`, "", "", "", {f:`(F${b0}+F${b0+1}+F${b0+2})*Overhead!$B$6/100`}, {f:`IF($F$${gRow}>0,F${b0+3}/$F$${gRow},0)`}]); SR.push("item");
   S.push(["", gov ? "APPROVED BUDGET FOR THE CONTRACT (ABC)" : "TOTAL CONTRACT PRICE", "", "", "", {f:`SUM(F${b0}:F${b0+3})`}, {f:`IF(F${gRow}>0,1,0)`}]); SR.push("grand");
   S.push([]); SR.push("blank");
   S.push(["", "KEY QUANTITIES"]); SR.push("kqh");
@@ -3815,7 +3955,7 @@ function buildWorkbook(test){
   B.push(["Contractor's profit (% of EDC)", r.cpP, gov?"D.O. 030 s.2025":"User input"]);
   B.push(["VAT (% of EDC + OCM + CP)", r.vatP, ""]);
   B.push(["Mobilization (% of works direct cost)", r.mob.p, "User input; check the D.O. 030 s.2025 cap"]); B.push([]);
-  B.push(["No.","Scope of work","Qty","Unit","Direct cost (PHP)","Unit price incl. markups (PHP)","Amount (PHP)","Unit cost, direct (PHP)"]);
+  B.push(["No.","Scope of work","Qty","Unit","Direct cost (PHP)","Unit price incl. overhead and profit (PHP)","Amount (PHP)","Unit cost, direct (PHP)"]);
   const s0 = B.length+1, mk = ri => ({f:`E${ri}*(1+$B$4/100+$B$5/100)*(1+$B$6/100)`}), up = ri => ({f:`IF(C${ri}>0,G${ri}/C${ri},0)`}), du = ri => ({f:`IF(C${ri}>0,E${ri}/C${ri},0)`});
   r.scopes.forEach((S,i) => { const ri=B.length+1; boqRow[S.id] = ri; B.push([i+1, S.name, round(S.payQty,3), S.unit, {f:`DUPA!F${edcRow[S.id]}`}, up(ri), mk(ri), du(ri)]); });
   const w1 = B.length;
@@ -3841,18 +3981,18 @@ function buildWorkbook(test){
   XLSX.utils.book_append_sheet(wb, pres.boq, "BOQ");
   XLSX.utils.book_append_sheet(wb, pres.blank, "BOQ (blank)");
   XLSX.utils.book_append_sheet(wb, wsD, "DUPA");
-  XLSX.utils.book_append_sheet(wb, wsB, "Markups");
+  XLSX.utils.book_append_sheet(wb, wsB, "Overhead");
   XLSX.utils.book_append_sheet(wb, wsR, "Rates");
   if(tier==="pro"){
     // Pay items: works rows sum DUPA column J by pay tag; GR and mobilization rows point to the BOQ
-    const P = [["DPWH PAY ITEMS"],["Item no.","Description","Qty","Unit","Direct cost (PHP)","Unit cost, direct","Amount incl. markups"]];
+    const P = [["DPWH PAY ITEMS"],["Item no.","Description","Qty","Unit","Direct cost (PHP)","Unit cost, direct","Amount incl. overhead and profit"]];
     const grA = r.gr.filter(i=>i.part==="A"), grB = r.gr.filter(i=>i.part!=="A"); let ia = 0, ib = 0;
     r.payRows.forEach(p => { const ri = P.length+1;
       let E;
-      if(p.tag==="GR"){ const it = (ia < grA.length) ? grA[ia++] : grB[ib++]; E = {f:`Markups!E${grRow.get(it)}`}; }
-      else if(p.tag==="MOB") E = {f:`Markups!E${mobRow}`};
+      if(p.tag==="GR"){ const it = (ia < grA.length) ? grA[ia++] : grB[ib++]; E = {f:`Overhead!E${grRow.get(it)}`}; }
+      else if(p.tag==="MOB") E = {f:`Overhead!E${mobRow}`};
       else E = {f:`SUMIF(DUPA!$H:$H,"${p.tag}",DUPA!$J:$J)`};
-      P.push([p.no, p.d, round(p.q,3), p.u, E, {f:`IF(C${ri}>0,E${ri}/C${ri},0)`}, {f:`E${ri}*(1+Markups!$B$4/100+Markups!$B$5/100)*(1+Markups!$B$6/100)`}]); });
+      P.push([p.no, p.d, round(p.q,3), p.u, E, {f:`IF(C${ri}>0,E${ri}/C${ri},0)`}, {f:`E${ri}*(1+Overhead!$B$4/100+Overhead!$B$5/100)*(1+Overhead!$B$6/100)`}]); });
     const pe = P.length; P.push(["","Total","","",{f:`SUM(E3:E${pe})`},"",{f:`SUM(G3:G${pe})`}]);
     const wsP = sheetFrom(XLSX, P, ["C","E","F","G"], 2); wsP["!cols"]=[{wch:11},{wch:46},{wch:12},{wch:7},{wch:16},{wch:16},{wch:18}];
     XLSX.utils.book_append_sheet(wb, wsP, "Pay items");
@@ -3879,18 +4019,18 @@ function buildWorkbook(test){
   const s = r.sched, col = i => XLSX.utils.encode_col(i), FC = 8; // first period column (I)
   const iso = d => d ? isoDay(d) : "";
   const split = Math.min(100, Math.max(0, st.sched.mobSplit!=null ? +st.sched.mobSplit : 50))/100;
-  const gRows = sp => r.gr.filter(i => (i.timing==="spread")===sp).map(i => `Markups!G${grRow.get(i)}`);
+  const gRows = sp => r.gr.filter(i => (i.timing==="spread")===sp).map(i => `Overhead!G${grRow.get(i)}`);
   const amtF = t => {
-    if(boqRow[t.id]) return {f:`Markups!G${boqRow[t.id]}`};
-    if(t.base && boqRow[t.base]) return {f:`Markups!G${boqRow[t.base]}/${s.tasks.filter(x=>x.base===t.base).length}`};
+    if(boqRow[t.id]) return {f:`Overhead!G${boqRow[t.id]}`};
+    if(t.base && boqRow[t.base]) return {f:`Overhead!G${boqRow[t.base]}/${s.tasks.filter(x=>x.base===t.base).length}`};
     const parts = [];
-    if(t.id==="mob"){ if(mobRow) parts.push(`Markups!G${mobRow}*${split}`); parts.push(...gRows(false)); }
-    else if(t.id==="demob"){ if(mobRow) parts.push(`Markups!G${mobRow}*${round(1-split,6)}`); }
+    if(t.id==="mob"){ if(mobRow) parts.push(`Overhead!G${mobRow}*${split}`); parts.push(...gRows(false)); }
+    else if(t.id==="demob"){ if(mobRow) parts.push(`Overhead!G${mobRow}*${round(1-split,6)}`); }
     else if(t.id==="gr") parts.push(...gRows(true));
     return parts.length ? {f:parts.join("+")} : 0;
   };
   const S = [["PROJECT SCHEDULE AND S-CURVE"],[`Start ${s.start}; ${s.wd}-day work week; ${s.calDays} calendar days; ${s.workDays} working days`],[],
-    ["Activity","After","Duration (work days)","Start","Finish","Amount incl. markups (PHP)","Weight (%)","",...s.buckets.map(b => s.unit==="week" ? `${b.label} ${iso(b.from)}` : mname(b.from))]];
+    ["Activity","After","Duration (work days)","Start","Finish","Amount incl. overhead and profit (PHP)","Weight (%)","",...s.buckets.map(b => s.unit==="week" ? `${b.label} ${iso(b.from)}` : mname(b.from))]];
   const t0 = S.length+1, t1 = t0 + s.tasks.length - 1;
   s.tasks.forEach((t,i) => { const ri = t0+i;
     S.push([t.name, t.predTxt, t.dur, iso(t.sd), iso(t.fd), amtF(t), {f:`IF(SUM($F$${t0}:$F$${t1})>0,F${ri}/SUM($F$${t0}:$F$${t1})*100,0)`}, "",
@@ -4187,6 +4327,268 @@ try { const rec = state.proj && state.proj.saved && readLocal()[state.proj.id]; 
 projUi();
 $("matList").innerHTML = [...new Set(Object.values(RATES).map(R=>R.d))].sort().map(d=>`<option value="${esc(d)}">`).join("");
 $("unitList").innerHTML = ["pc","pcs","bag","m","m²","m³","kg","L","gal","set","lot","roll","sheet","box","pail","length","bd ft","day","hr"].map(u=>`<option value="${u}">`).join("");
+
+/* ======================= r16: START SCREEN, STEP BY STEP, SEARCH ======================= */
+const TRADES = [["Preparation",["demo"]],["Structure",["ftg","wftg","col","beam","slab","stair","sog"]],["Walls",["chb","pl","dry"]],
+  ["Finishes",["ceil","paint","flr","wall","wp","dw"]],["Roofing and metal works",["roof","steel","acp"]],["Electrical and low voltage",["elec","elv"]],
+  ["Plumbing and drainage",["plmb","sdr"]],["Fire protection and air-conditioning",["fpro","mech"]],["Carpentry and furniture",["wood","cab","ffe"]],["Site works",["site"]]];
+const TEMPLATES = [
+  {k:"blank", n:"Blank project", d:"Start empty and choose your own work.", s:[]},
+  {k:"house", n:"Sample house", d:"A small building with the common work already filled in. Edit it to your plans.", s:null},
+  {k:"frame", n:"Structural frame", d:"Footings, columns, beams, slabs, stairs and slab on grade.", s:["ftg","wftg","col","beam","slab","stair","sog"]},
+  {k:"fitout", n:"Interior fit-out", d:"Partitions, ceilings, paint, floors, tiles, doors, cabinets, furniture, lighting.", s:["dry","ceil","paint","flr","wall","dw","wood","cab","ffe","elec"]},
+  {k:"reno", n:"Repair and renovation", d:"Demolition, walls, plaster, paint, floors, ceilings, doors.", s:["demo","chb","pl","paint","flr","ceil","dw"]},
+  {k:"elec", n:"Electrical works only", d:"Lighting, outlets and panel, plus CCTV and data.", s:["elec","elv"]},
+  {k:"plmb", n:"Plumbing and drainage only", d:"Fixtures, water lines, septic tank and storm drainage.", s:["plmb","sdr"]},
+  {k:"roof", n:"Roofing only", d:"Roof sheets, framing and metal works.", s:["roof","steel"]}];
+const DIA = {ftg:["ftgL","ftgR"], wftg:["wftg"], col:["colL","colR"], beam:["beamG","beamU"], slab:["slab"], stair:["stair"], sog:["sog"],
+  chb:["wall"], pl:["plas"], dry:["dry"], ceil:["ceil"], paint:["plas"], flr:["flr"], wall:["tile"], wp:["wp"], dw:["door","win"],
+  roof:["roof"], steel:["truss"], acp:["acp"], elec:["elec"], elv:["cam"], plmb:["pipe","fix"], sdr:["tank"], fpro:["spk"], mech:["ac"],
+  wood:["cab"], cab:["cab"], ffe:["furn"], site:["site"], demo:["demo"]};
+function diagramSVG(id){
+  const hl = new Set(DIA[id] || []), st = []; let x = 222, y = 164; st.push(x+","+y);
+  for(let i=0;i<13;i++){ y -= 8; st.push(x+","+y); x += 5; st.push(x+","+y); }
+  const parts = [["site",'<path d="M0 170H40M320 170H360"/>',1],["site",'<circle cx="20" cy="152" r="10"/>'],
+    ["roof",'<polyline points="40,54 180,12 320,54"/>',1],["truss",'<path d="M180 12V54M110 33L180 54M250 33L180 54M75 44L110 54M285 44L250 54"/>',1],
+    ["slab",'<rect x="55" y="54" width="250" height="6"/>'],["wp",'<path d="M55 51H305"/>',1],["beamU",'<rect x="65" y="60" width="230" height="8"/>'],
+    ["colL",'<rect x="55" y="60" width="10" height="128"/>'],["colR",'<rect x="295" y="60" width="10" height="128"/>'],["acp",'<rect x="306" y="60" width="5" height="104"/>'],
+    ["ceil",'<path d="M65 78H295" stroke-dasharray="4 3"/>',1],["spk",'<path d="M130 78v5M175 78v5M265 78v5"/>',1],
+    ["elec",'<path d="M100 68V80"/>',1],["elec",'<circle cx="100" cy="84" r="4"/>'],["ac",'<rect x="140" y="86" width="24" height="9"/>'],
+    ["cam",'<rect x="282" y="72" width="9" height="6"/>'],["win",'<rect x="96" y="98" width="26" height="18"/>',1],["door",'<rect x="70" y="118" width="18" height="46"/>',1],
+    ["demo",'<path d="M128 100L172 160M172 100L128 160"/>',1],["dry",'<rect x="146" y="100" width="4" height="64"/>'],["cab",'<rect x="152" y="138" width="22" height="26"/>',1],
+    ["plas",'<rect x="176" y="68" width="3" height="96"/>'],["plas",'<rect x="191" y="68" width="3" height="96"/>'],["wall",'<rect x="179" y="68" width="12" height="96"/>'],
+    ["tile",'<rect x="194" y="126" width="20" height="38"/>'],["pipe",'<path d="M216 68V176"/>',1],["fix",'<rect x="200" y="146" width="16" height="8"/>'],
+    ["furn",'<path d="M104 150H128M107 150V164M125 150V164"/>',1],["stair",`<polyline points="${st.join(" ")}"/>`,1],
+    ["flr",'<rect x="65" y="160" width="230" height="4"/>'],["sog",'<rect x="65" y="164" width="230" height="6"/>'],["beamG",'<rect x="65" y="171" width="230" height="6"/>'],
+    ["wftg",'<rect x="180" y="170" width="10" height="14"/>'],["wftg",'<rect x="170" y="184" width="30" height="8"/>'],
+    ["ftgL",'<rect x="38" y="188" width="44" height="10"/>'],["ftgR",'<rect x="278" y="188" width="44" height="10"/>'],
+    ["tank",'<rect x="324" y="178" width="30" height="16"/>'],["tank",'<path d="M296 176L324 184"/>',1]];
+  const body = parts.map(([k, el, ln]) => el.replace(/^<(\w+)/, `<$1 class="pt${ln?" ln":""}${hl.has(k)?" hl":""}"`)).join("");
+  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name;
+  return `<svg class="dia" viewBox="0 0 360 205" role="img" aria-label="Building section with ${esc(nm)} highlighted"><path class="gnd" d="M0 170H360"/>${body}</svg>
+    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building." : "Specialty work: priced from your own breakdown."}</p>`;
+}
+const wiz = {i:0};
+const edHome = $("editor").parentNode;
+function wizParkEditor(){ const e = $("editor"); if(e && e.parentNode!==edHome) edHome.appendChild(e); }
+function wizSteps(){
+  const on = SCOPES.filter(d => state.scopes[d.id].on && (tier!=="free" || FREE_SCOPES.has(d.id))).map(d => ({k:"sc", id:d.id, n:d.name}));
+  const cx = tier==="free" ? [] : (state.custom||[]).filter(c => c.on).map(c => ({k:"sc", id:c.id, n:c.name||"Specialty works"}));
+  return [{k:"info", n:"Project details"}, {k:"pick", n:"Choose the work"}, ...on, ...cx, {k:"rev", n:"Review, save and print"}];
+}
+function wizRender(){
+  const steps = wizSteps(); wiz.i = Math.max(0, Math.min(wiz.i, steps.length-1)); const st = steps[wiz.i];
+  wizParkEditor();
+  const pct = steps.length>1 ? Math.round(wiz.i/(steps.length-1)*100) : 0;
+  $("wizHead").innerHTML = `<div class="wprog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+    <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${pct}% done</p>
+    <ol class="wcrumbs">${steps.map((s,j) => `<li><button type="button" data-wgo="${j}" class="${j===wiz.i?"cur":j<wiz.i?"done":""}" title="${esc(s.n)}" aria-label="Step ${j+1}: ${esc(s.n)}">${j+1}</button></li>`).join("")}</ol>`;
+  $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : wizScope(st);
+  if(st.k==="sc"){ state.active = st.id; renderEditor(); $("wizEd").appendChild($("editor")); wizLive(last && last.r); save(); }
+  const next = steps[wiz.i+1];
+  $("wizNav").innerHTML = `<button type="button" class="btn" id="wizBack"${wiz.i===0?" disabled":""}>← Back</button>
+    ${st.k==="sc" ? `<button type="button" class="btn" id="wizSkip" title="Take this work out of the project and go to the next step">Not in this project: remove it</button>` : ""}
+    <button type="button" class="btn primary" id="wizNext">${!next ? "See the full report (expert view)" : "Next: " + esc(next.n) + " →"}</button>`;
+}
+function wizScope(st){
+  return `<div class="wscope"><div class="wdia">${diagramSVG(st.id)}<div id="wizLive" class="wlive"></div></div><div id="wizEd"></div></div>`;
+}
+function wizLive(r){
+  const el = $("wizLive"); if(!el || !r) return;
+  const S = r.scopes.find(s => s.id===state.active), pro = tier!=="free";
+  const need = S ? r.unpriced.filter(u => u.scope===S.name).length : 0;
+  const nz = document.querySelectorAll("#editor input.need").length;
+  el.innerHTML = S ? `<span>This work: <b>${fx(S.payQty)} ${esc(S.unit)}</b></span>
+    <span>${pro ? "Amount" : "Materials"}: <b>₱${fx(pro ? S.edc*r.factor : S.matTotal)}</b>${pro ? " <span class=\"hint\" style=\"margin:0\">incl. overhead, profit, VAT</span>" : ""}</span>
+    ${nz ? `<span class="flag" style="margin:0">⚠ ${nz} input${nz>1?"s are":" is"} empty or zero (outlined)</span>` : ""}
+    ${need ? `<span class="flag" style="margin:0">⚠ ${need} item${need>1?"s":""} still need a price</span>` : ""}
+    <span>Project total so far: <b>₱${fx(pro ? r.total : r.matTotal)}</b></span>` : `<span class="hint">Tick "Include in this estimate" to count this work.</span>`;
+}
+function wizOnCalc(r){
+  if(!document.body.classList.contains("guided")) return;
+  const steps = wizSteps(), st = steps[wiz.i]; if(!st) return;
+  if(st.k==="sc") wizLive(r); else if(st.k==="rev") $("wizBody").innerHTML = wizReview();
+}
+function wizInfo(){
+  const i = state.info || {}, f = (k,l,ph,type) => `<label><span class="lt">${l}</span><input data-winfo="${k}" value="${esc(i[k]||"")}"${ph?` placeholder="${esc(ph)}"`:""}${type?` type="${type}"`:""}></label>`;
+  return `<div class="panel"><h2>Project details</h2><p class="hint" style="margin-top:0">These print on your Excel and PDF reports. You can change them anytime.</p>
+    <div class="grid2"><label><span class="lt">Project name</span><input id="wizName" value="${esc((state.proj && state.proj.name) || "")}" placeholder="e.g. Two-storey residence, Antipolo"></label>
+    ${f("owner","Owner / client")}${f("loc","Location","City, barangay")}${f("date","Date of estimate","","date")}
+    ${f("firm","Company or school (letterhead)","e.g. ABC Construction")}${f("prep","Prepared by","Your name")}
+    <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
+      <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
+      <option value="pnon"${state.g.job==="pnon"?" selected":""}>Private client, non-VAT contractor</option>
+      <option value="gov"${state.g.job==="gov"?" selected":""}${tier!=="pro"?" disabled":""}>Government project (approved budget, ABC)</option></select></label></div></div>`;
+}
+function wizPick(){
+  const row = id => { const d = SCOPE_BY[id], sc = state.scopes[id], lock = tier==="free" && !FREE_SCOPES.has(id);
+    return `<label class="pick${sc.on?" on":""}${lock?" lock":""}"><input type="checkbox" data-wpick="${id}"${sc.on?" checked":""}${lock?" disabled":""}> ${esc(d.name)}${tipHTML(String(d.hint).replace(/<[^>]+>/g,""))}</label>`; };
+  const cx = (state.custom||[]).map(c => `<label class="pick${c.on?" on":""}"><input type="checkbox" data-wpick="${c.id}"${c.on?" checked":""}> ${esc(c.name||"Specialty works")}</label>`).join("");
+  return `<div class="panel"><h2>What work is in this project?</h2><p class="hint" style="margin-top:0">Tick only what you need. An electrician can tick Electrical only. Next, you'll fill in each one in construction order.</p>
+    ${TRADES.map(([g, ids]) => `<fieldset class="pickgrp"><legend>${g}</legend>${ids.filter(id => SCOPE_BY[id]).map(row).join("")}</fieldset>`).join("")}
+    <fieldset class="pickgrp"><legend>Specialty / miscellaneous</legend>${cx}${tier==="free" ? `<span class="hint" style="margin:0">Available in Basic and Pro.</span>` : `<button type="button" class="btn small" id="wizAddCx">+ Add specialty / miscellaneous works</button>`}</fieldset>
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn small" id="wizAll">Tick all</button><button type="button" class="btn small" id="wizNone">Clear all</button></div></div>`;
+}
+function wizReview(){
+  const r = last && last.r; if(!r) return "";
+  const pro = tier!=="free", need = r.unpriced.length;
+  const rows = r.scopes.map(S => `<tr><td>${esc(S.name)}</td><td class="n">${fx(S.payQty)} ${esc(S.unit)}</td><td class="n">${fx(pro ? S.edc*r.factor : S.matTotal)}</td></tr>`).join("");
+  return `<div class="panel"><h2>Your estimate</h2>
+    <div class="tiles">${tile(pro?"Total contract price":"Materials cost", peso(pro?r.total:r.matTotal), pro?`includes overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}% and VAT ${fx(r.vatP,0)}%`:"Free: quantities and materials", true)}${pro ? tile("Direct cost", peso(r.edc), "materials + labor + equipment") : ""}</div>
+    ${need ? `<p class="flag">⚠ ${need} item${need>1?"s":""} still need a price, so the total is not complete yet. <button type="button" class="btn small" id="wizFix">Show me the first one</button></p>` : `<p class="hint">Every item has a price.</p>`}
+    ${r.scopes.length ? `<div class="tablewrap"><table><thead><tr><th>Work</th><th class="n">Quantity</th><th class="n">${pro?"Amount (₱)":"Materials (₱)"}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="hint">No work chosen yet. Go back to step 2.</p>`}
+    <h3>Save and print</h3><div class="actions">
+      <button type="button" class="btn primary" id="wizSave">Save project</button>
+      <button type="button" class="btn" id="wizXls">Export to Excel</button>
+      <button type="button" class="btn" id="wizPdf">Export to PDF</button>
+      <button type="button" class="btn" id="wizFull">See full details (expert view)</button></div>
+    <p class="hint" id="wizMsg" aria-live="polite"></p></div>`;
+}
+function wizGo(i){ wiz.i = i; wizRender(); window.scrollTo(0,0); }
+$("wizHead").addEventListener("click", e => { const b = e.target.closest("[data-wgo]"); if(b) wizGo(+b.dataset.wgo); });
+$("wizNav").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return; const steps = wizSteps(), st = steps[wiz.i];
+  if(b.id==="wizBack") return wizGo(wiz.i-1);
+  if(b.id==="wizNext"){ if(wiz.i >= steps.length-1){ setMode("expert"); showWin(tier==="free" ? "boq" : "sum"); return; } return wizGo(wiz.i+1); }
+  if(b.id==="wizSkip" && st && st.k==="sc"){ const sc = scState(st.id); if(sc) sc.on = false; calc(); wizRender(); window.scrollTo(0,0); }
+});
+$("wizBody").addEventListener("input", e => {
+  const el = e.target;
+  if(el.dataset.winfo){ state.info = state.info || {}; state.info[el.dataset.winfo] = el.value.trim(); syncInfo(); save(); return; }
+  if(el.id==="wizName"){ const v = el.value.trim(); if(state.proj && state.proj.id) state.proj.name = v || state.proj.name; else state.proj = {...(state.proj||{}), name:v}; $("projName").value = v; save(); }
+});
+$("wizBody").addEventListener("change", e => {
+  const el = e.target;
+  if(el.dataset.winfo){ calc(); return; }
+  if(el.id==="wizJob"){ state.g.job = el.value; $("g_job").value = el.value; applyJob(); calc(); return; }
+  if(el.dataset.wpick){ const sc = scState(el.dataset.wpick); if(sc){ sc.on = el.checked; el.closest("label").classList.toggle("on", el.checked); renderEditor(); calc(); wizRender(); } }
+});
+$("wizBody").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="wizAddCx"){ $("addCustom").click(); wizRender(); return; }
+  if(b.id==="wizAll" || b.id==="wizNone"){ const on = b.id==="wizAll"; SCOPES.forEach(d => { if(tier!=="free" || FREE_SCOPES.has(d.id)) state.scopes[d.id].on = on; }); (state.custom||[]).forEach(c => c.on = on); renderEditor(); calc(); wizRender(); return; }
+  if(b.id==="wizFix") return jumpUnpriced();
+  if(b.id==="wizSave"){ projSave(false).then(ok => { if($("wizMsg")) $("wizMsg").textContent = ok ? "Saved. Find it again under Home or Projects." : "Could not save here; use Projects → Download project file."; }); return; }
+  if(b.id==="wizXls"){ if(tier==="free"){ $("wizMsg").textContent = "Excel export is in Basic and Pro."; return; } $("exportBtn").click(); $("wizMsg").textContent = "Preparing the Excel file…"; return; }
+  if(b.id==="wizPdf"){ $("pdfBtn").click(); $("wizMsg").textContent = "Preparing the PDF…"; return; }
+  if(b.id==="wizFull"){ setMode("expert"); showWin(tier==="free" ? "boq" : "sum"); }
+});
+$("editor").addEventListener("input", e => { const el = e.target; if(el.dataset && el.dataset.nz){ el.classList.toggle("need", !(parseFloat(el.value)>0)); wizLive(last && last.r); } });
+function jumpUnpriced(){
+  const r = last && last.r; if(!r || !r.unpriced.length) return; const u = r.unpriced[0];
+  if(u.scope==="General requirements"){ setMode("expert"); showWin("setup"); focusEl("grTable"); return; }
+  const S = r.scopes.find(s => s.name===u.scope); if(!S) return;
+  setMode("expert"); state.active = S.id; showWin("dupa"); renderEditor(); calc();
+  setTimeout(() => { const tr = document.querySelector("#dupaTable tr.need"); if(tr){ tr.scrollIntoView({block:"center"}); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 1700); } }, 60);
+}
+$("tiles").addEventListener("click", e => { if(e.target.closest("[data-jump]")) jumpUnpriced(); });
+$("tiles").addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.closest("[data-jump]")){ e.preventDefault(); jumpUnpriced(); } });
+function focusEl(id){ setTimeout(() => { const el = $(id); if(!el) return; el.scrollIntoView({block:"center"}); if(el.focus) el.focus({preventScroll:true}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 60); }
+/* Mode: step by step (guided) or expert view */
+function setMode(m){
+  ui.mode = m==="expert" ? "expert" : "guided"; applyUi();
+  const g = ui.mode==="guided"; document.body.classList.toggle("guided", g);
+  $("modeBtn").textContent = g ? "Expert view" : "Step by step";
+  $("modeBtn").title = g ? "Show everything on one screen" : "Go through the estimate one step at a time";
+  if(g){ showWin("guide"); wizRender(); }
+  else { wizParkEditor(); if(state.win==="guide") showWin("scope"); renderEditor(); }
+}
+$("modeBtn").addEventListener("click", () => setMode(document.body.classList.contains("guided") ? "expert" : "guided"));
+$("tab-guide").addEventListener("click", () => setMode("guided"));
+/* Start screen */
+const startModeSel = () => { const r = document.querySelector('input[name="smode"]:checked'); return r ? r.value : (ui.mode || "guided"); };
+async function startOpen(){
+  document.querySelectorAll('input[name="smode"]').forEach(r => r.checked = r.value===(ui.mode || "guided"));
+  $("startShow").checked = ui.start!==false; $("startMsg").textContent = "";
+  const p = state.proj || {}, anyOn = SCOPES.some(d => state.scopes[d.id].on) || (state.custom||[]).some(c => c.on);
+  $("startCont").innerHTML = (p.name || anyOn) ? `<div class="contbox"><span><b>Continue: ${esc(p.name || "Untitled project")}</b><span class="hint" style="display:block;margin:0">${p.saved ? "Last saved " + esc(when(p.saved)) : "Not saved yet"}${last && last.r ? " · ₱" + fx(last.r.total) : ""}</span></span><button type="button" class="btn primary" id="startCont1">Continue where I left off</button></div>` : "";
+  $("tplGrid").innerHTML = TEMPLATES.map(t => `<button type="button" class="tpl" data-tpl="${t.k}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join("");
+  $("startScr").hidden = false; ($("startCont1") || document.querySelector(".tpl")).focus({preventScroll:true});
+  const list = await projList();
+  $("startList").innerHTML = list.length ? list.map(x => `<li><span><span class="pn">${esc(x.name || "Untitled project")}</span><span class="pm">Saved ${esc(when(x.saved))}${x.total ? ` · ₱${fx(x.total)}` : ""}</span></span><button type="button" class="btn small" data-sopen="${esc(x.id)}">Open</button></li>`).join("")
+    : `<li><span class="pm">No saved projects yet. Your projects appear here after you press Save.</span></li>`;
+}
+function startClose(){ $("startScr").hidden = true; }
+let startArm = 0;
+function startProject(k){
+  if(isDirty() && Date.now()-startArm > 4000){ startArm = Date.now(); $("startMsg").textContent = "Your current project has unsaved changes. Click the same option again within 4 seconds to start a new one anyway, or choose Continue and press Save first."; return; }
+  startArm = 0; const t = TEMPLATES.find(x => x.k===k), d = defaultState();
+  if(t.s) SCOPES.forEach(s => d.scopes[s.id].on = t.s.includes(s.id));
+  if(k==="blank"){ d.gr.on = false; d.g.mobOn = "0"; }
+  const m = startModeSel(); projOpenState(d, ""); state.proj = {}; projSnap = null; save(); projUi();
+  startClose(); wiz.i = 0; setMode(m); if(m==="expert") showWin("scope");
+}
+$("startScr").addEventListener("click", async e => {
+  if(e.target===$("startScr")) return startClose();
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="startClose" || b.id==="startCont1"){ startClose(); setMode(startModeSel()); return; }
+  if(b.dataset.tpl) return startProject(b.dataset.tpl);
+  if(b.id==="startFile"){ ui.mode = startModeSel(); applyUi(); $("projFile").click(); return; }
+  if(b.dataset.sopen){ const id = b.dataset.sopen, p = projCache.find(x => x.id===id); if(!p) return;
+    if(isDirty() && id!==(state.proj && state.proj.id) && Date.now()-startArm > 4000){ startArm = Date.now(); $("startMsg").textContent = "Your current project has unsaved changes. Click Open again within 4 seconds to open the other one anyway."; return; }
+    startArm = 0; let s = null; try { s = JSON.parse(p.json); } catch(err){}
+    const m = startModeSel(); projOpenState(s, `Opened "${p.name}".`); startClose(); setMode(m); if(m==="guided") wizGo(wizSteps().length-1); }
+});
+$("startShow").addEventListener("change", e => { ui.start = e.target.checked; applyUi(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("startScr").hidden){ startClose(); setMode(startModeSel()); } });
+$("homeBtn").addEventListener("click", startOpen);
+{ const _open = projOpenState; projOpenState = function(s, msg){ _open(s, msg); if(!$("startScr").hidden) startClose(); if(document.body.classList.contains("guided")){ wiz.i = 0; wizRender(); } }; }
+/* Search */
+function srchIndex(){
+  const out = [], go = (fn) => () => { $("qRes").hidden = true; $("q").value = ""; fn(); };
+  document.querySelectorAll(".tablist [data-tab]").forEach(b => { const tb = b.dataset.tab; out.push({t:b.querySelector(".lbl").textContent, s:"Window", go:go(() => { if(tb==="guide") return setMode("guided"); setMode("expert"); showWin(tb); })}); });
+  const goScope = (id, fid) => go(() => {
+    if(document.body.classList.contains("guided")){ const i = wizSteps().findIndex(s => s.id===id); wizGo(i>=0 ? i : 1); }
+    else { setMode("expert"); showWin("scope"); state.active = id; renderEditor(); calc(); }
+    if(fid) focusEl(fid); });
+  SCOPES.forEach(d => { out.push({t:d.name, s:"Work" + (state.scopes[d.id].on ? "" : " (not in this project)"), go:goScope(d.id)});
+    d.opts.forEach(f => out.push({t:f.l, s:d.name, go:goScope(d.id, `f_o_0_${f.k}`)}));
+    d.fields.forEach(f => out.push({t:f.l, s:d.name, go:goScope(d.id, `f_t_0_${f.k}`)})); });
+  (state.custom||[]).forEach(c => out.push({t:c.name || "Specialty works", s:"Specialty work", go:goScope(c.id)}));
+  document.querySelectorAll("#win-setup label").forEach(l => { const inp = l.querySelector("input,select"); if(!inp || !inp.id) return;
+    out.push({t:l.textContent.replace(/\s+/g," ").trim().slice(0,80), s:"Project setup", go:go(() => { setMode("expert"); showWin("setup"); focusEl(inp.id); })}); });
+  Object.values(RATES).forEach(R => out.push({t:R.d, s:"Material price", go:go(() => { setMode("expert"); showWin(tier==="pro" ? "rates" : "bom"); setTimeout(() => hiliteText(R.d), 80); })}));
+  [["Export to Excel","exportBtn"],["Export to PDF","pdfBtn"],["Save project","projSave"],["Saved projects","projBtn"],["Start screen, new project, templates","homeBtn"],["Settings","setBtn"],["Give feedback","fbBtn"],["Add specialty / miscellaneous works","addCustom"]]
+    .forEach(([tt, id]) => out.push({t:tt, s:"Action", go:go(() => { if(id==="fbBtn" || id==="setBtn") setOpen(true); if(id==="addCustom"){ setMode("expert"); showWin("scope"); } $(id).click(); })}));
+  return out;
+}
+function hiliteText(txt){
+  const w = document.querySelector(".win:not([hidden])"); if(!w) return;
+  const cells = [...w.querySelectorAll("td, input")]; const c = cells.find(x => (x.value || x.textContent || "").includes(txt)); if(!c) return;
+  const tr = c.closest("tr") || c; const det = c.closest("details"); if(det) det.open = true;
+  tr.scrollIntoView({block:"center"}); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 1700);
+}
+let qIdx = [], qHits = [], qSel = 0;
+function qRender(){
+  const v = $("q").value.trim().toLowerCase(), box = $("qRes");
+  if(!v){ box.hidden = true; return; }
+  const words = v.split(/\s+/);
+  qHits = qIdx.filter(o => { const h = (o.t + " " + o.s).toLowerCase(); return words.every(w => h.includes(w)); })
+    .sort((a,b) => (b.t.toLowerCase().startsWith(v) - a.t.toLowerCase().startsWith(v)) || a.t.length - b.t.length).slice(0, 10);
+  qSel = 0;
+  box.innerHTML = qHits.length ? qHits.map((o,i) => `<button type="button" role="option" data-qi="${i}"${i===0?' class="on"':""}>${esc(o.t)}<span class="qs">${esc(o.s)}</span></button>`).join("") : `<p>Nothing found for "${esc(v)}".</p>`;
+  box.hidden = false;
+}
+$("q").addEventListener("focus", () => { qIdx = srchIndex(); if($("q").value) qRender(); });
+$("q").addEventListener("input", qRender);
+$("q").addEventListener("keydown", e => {
+  if(e.key==="Escape"){ $("qRes").hidden = true; return; }
+  if(e.key==="ArrowDown" || e.key==="ArrowUp"){ e.preventDefault(); if(!qHits.length) return; qSel = (qSel + (e.key==="ArrowDown" ? 1 : -1) + qHits.length) % qHits.length;
+    $("qRes").querySelectorAll("button").forEach((b,i) => b.classList.toggle("on", i===qSel)); return; }
+  if(e.key==="Enter" && qHits[qSel]){ e.preventDefault(); qHits[qSel].go(); }
+});
+$("qRes").addEventListener("click", e => { const b = e.target.closest("[data-qi]"); if(b && qHits[+b.dataset.qi]) qHits[+b.dataset.qi].go(); });
+document.addEventListener("click", e => { if(!e.target.closest(".srch")) $("qRes").hidden = true; });
+document.addEventListener("click", e => { if(e.target.classList && e.target.classList.contains("tip")){ e.preventDefault(); e.target.focus(); } }, true);
+/* setup labels get the same plain explanations */
+for(const [id, tx] of Object.entries(GTIPS)){ const el = $(id), lb = el && el.closest("label"); if(!lb || lb.querySelector(".tip")) continue;
+  const tn = [...lb.childNodes].find(n => n.nodeType===3 && n.textContent.trim()); if(!tn) continue;
+  const sp = document.createElement("span"); sp.className = "lt"; lb.insertBefore(sp, tn); sp.appendChild(tn); sp.insertAdjacentHTML("beforeend", tipHTML(tx)); }
+if(ui.mode===undefined) ui.mode = "guided";
+if(ui.start===undefined) ui.start = true;
+window.__r16 = true;
+setMode(ui.mode);
+if(ui.start) startOpen();
 </script>
 <script>
 if("serviceWorker" in navigator){ window.addEventListener("load", () => {
