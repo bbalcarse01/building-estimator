@@ -1,7 +1,7 @@
 /* Building Estimator service worker: works offline after the first visit.
    App files are precached per version; the export libraries (cdnjs) are precached too; anything else (fonts) is cached
    the first time it loads. Project data is never touched here: it lives in the browser's own storage. */
-const VERSION = "1.1.1-8df17967", APP = "est-app-" + VERSION, RUNTIME = "est-runtime";
+const VERSION = "1.2.0-8e1d7906", APP = "est-app-" + VERSION, RUNTIME = "est-runtime";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "terms.html", "privacy.html", "icons/icon-192.png", "icons/icon-512.png"], CDN = ["https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.1.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.2.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -331,6 +331,64 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   .wiznav{padding:8px 0;flex-wrap:nowrap}
   .wiznav .btn{padding:9px 12px}
 }
+
+.logoRow{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px}
+.logoLine{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logoBox{width:180px;height:64px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.logoBox img{max-width:170px;max-height:56px;object-fit:contain}
+.logoBox span{font-size:12px;color:#777}
+#feePanel h3{margin-top:18px}
+.feeGrp{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.feeGh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.feeNo{font-weight:700;min-width:22px;text-align:center}
+.feeGt{flex:1 1 260px;font-weight:600}
+.feeSetsOn,.feeAr{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
+.feeAr{margin-top:2px}
+.feeT{width:100%;table-layout:fixed;min-width:680px}
+.feeT th:nth-child(1){width:46px}.feeT th:nth-child(3){width:104px}.feeT th:nth-child(4){width:74px}.feeT th:nth-child(5){width:104px}.feeT th:nth-child(6){width:110px}.feeT th:nth-child(7){width:42px}
+.feeT.pay th:nth-child(1){width:36px}.feeT.pay th:nth-child(3){width:80px}.feeT.pay th:nth-child(4){width:130px}.feeT.pay th:nth-child(5){width:42px}
+.feeT input{width:100%;min-width:0;box-sizing:border-box}
+.feeT input.num{text-align:right}
+.feeT td.c{text-align:center;white-space:nowrap}
+.feeT tr.feeSet td{background:var(--soft,rgba(0,0,0,.03))}
+.feeTot{max-width:560px;width:100%}
+.feeTot td.n{white-space:nowrap}
+#feePanel textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card,inherit);color:inherit}
+#feePanel .chk{display:flex;align-items:center;gap:8px;margin-top:8px}
+#feePanel .warnTxt{color:var(--warn,#b45309)}
+.btn.ghost{background:transparent}
+@media (max-width:700px){
+  .feeGt{flex-basis:100%}
+  .feeGrp{padding:8px}
+  .feeT,.feeT.pay{min-width:0;table-layout:auto}
+  .feeT thead{display:none}
+  .feeT tbody,.feeT td{display:block}
+  .feeT td{border:0!important;padding:0!important;background:none}
+  .feeT tr{display:grid;grid-template-columns:38px 1fr 1fr 1fr 34px;gap:4px 6px;padding:8px 0;border-bottom:1px solid var(--line);align-items:end}
+  .feeT tr>td:nth-child(1){grid-column:1;grid-row:1;align-self:center}
+  .feeT tr>td:nth-child(2){grid-column:2 / 5;grid-row:1}
+  .feeT tr>td:nth-child(7){grid-column:5;grid-row:1;align-self:center}
+  .feeT tr>td:nth-child(3){grid-column:2;grid-row:2}
+  .feeT tr>td:nth-child(4){grid-column:3;grid-row:2}
+  .feeT tr>td:nth-child(5){grid-column:4;grid-row:2}
+  .feeT tr>td:nth-child(6){grid-column:2 / 5;grid-row:3;text-align:right;font-weight:600}
+  .feeT:not(.pay) tr:not(.sub):not(.feeSet)>td:nth-child(3)::before{content:"Qty"}
+  .feeT:not(.pay) tr:not(.sub):not(.feeSet)>td:nth-child(4)::before{content:"Unit"}
+  .feeT:not(.pay) tr:not(.sub):not(.feeSet)>td:nth-child(5)::before{content:"Unit cost"}
+  .feeT:not(.pay) tr:not(.sub):not(.feeSet)>td:nth-child(6)::before{content:"Total ₱ "}
+  .feeT td::before{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .feeT tr.sub,.feeT tr.feeSet{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+  .feeT tr.sub>td:empty,.feeT tr.feeSet>td:empty{display:none}
+  .feeT tr.feeSet>td:nth-child(2){flex:1 1 100%}
+  .feeT tr.feeSet>td:nth-child(3){flex:0 0 80px}
+  .feeT.pay tr{grid-template-columns:30px 1fr 1fr 34px}
+  .feeT.pay tr>td:nth-child(2){grid-column:2 / 4}
+  .feeT.pay tr>td:nth-child(5){grid-column:4;grid-row:1;align-self:center}
+  .feeT.pay tr>td:nth-child(3){grid-column:2;grid-row:2}
+  .feeT.pay tr>td:nth-child(4){grid-column:3;grid-row:2;text-align:right}
+  .feeT.pay tr:not(.sub)>td:nth-child(3)::before{content:"%"}
+  .feeT.pay tr:not(.sub)>td:nth-child(4)::before{content:"Amount ₱"}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -338,7 +396,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.1.1 (29 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.2.0 (29 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -407,6 +465,8 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
     <button type="button" role="tab" id="tab-sched" data-tab="sched" aria-selected="false" title="Schedule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h8"/></svg><span class="lbl">Schedule</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-track" data-tab="track" aria-selected="false" title="Progress tracker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg><span class="lbl">Progress tracker</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-selected="false" title="Billing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Billing</span> <span class="tag pro">Pro</span></button>
+    <p class="navgrp">Design</p>
+    <button type="button" role="tab" id="tab-fee" data-tab="fee" aria-selected="false" title="Professional fee proposal for architects and engineers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3M4 20h16"/></svg><span class="lbl">Professional fee</span> <span class="tag pro">Pro</span></button>
   </div>
   <div class="navfoot">
     <button type="button" id="setBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" title="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Settings</span></button>
@@ -498,6 +558,13 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
       <div class="grid2">
         <label for="i_firm">Letterhead, line 1 (firm or school)<input id="i_firm" data-info="firm" placeholder="e.g. ABC Construction / College of Engineering"></label>
         <label for="i_firm2">Letterhead, line 2 (address, contact)<input id="i_firm2" data-info="firm2" placeholder="Address · contact no. · email"></label>
+        <div class="logoRow">
+          <span class="lt">Firm logo (printed on the letterhead)</span>
+          <div class="logoLine"><div class="logoBox" id="logoBox"><img id="logoImg" alt="Your firm logo" hidden><span id="logoNone">No logo yet</span></div>
+            <div class="actions"><button type="button" class="btn small" id="logoPick">Upload logo</button><button type="button" class="btn small" id="logoDel" hidden>Remove logo</button></div></div>
+          <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+          <p class="hint" id="logoMsg">PNG or JPG; a transparent PNG looks best. It prints at the top left of every PDF and Excel export, and new projects start with it.</p>
+        </div>
         <label for="i_title">Project<input id="i_title" data-info="title" placeholder="Uses the project name when blank"></label>
         <label for="i_owner">Owner / client<input id="i_owner" data-info="owner"></label>
         <label for="i_loc">Location<input id="i_loc" data-info="loc"></label>
@@ -785,6 +852,11 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
         <p class="hint">Each scope's materials, spread over its scheduled working days. Order ahead by the supplier's lead time.</p>
       </div>
     </div>
+    </section>
+  </div>
+  <div class="win" id="win-fee" data-win="fee" data-need="pro" role="tabpanel" aria-labelledby="tab-fee" hidden>
+    <div class="winlock panel">The professional fee proposal for architects and engineers is in Pro.</div><section class="stack wincontent" aria-label="Professional fee">
+    <div class="panel" id="feePanel"></div>
     </section>
   </div>
 </main>
@@ -2482,7 +2554,7 @@ function compute(st){
   for(const S of scopes){ for(const x of [...S.mat, ...S.eq, ...S.quo]) if(x.nc) unpriced.push({scope:S.name, d:x.d}); }
   for(const i of gr) if(!(+i.r>0)) unpriced.push({scope:"General requirements", d:i.d});
   if(g.mobOn==="1" && !(+g.mobP>0)) unpriced.push({scope:"General requirements", d:"Mobilization % (not set)"});
-  const out = {unpriced, scopes, mob, gr, grA, grB, grScale, months, worksEdc, matTotal, labTotal, eqTotal, edc, ocmP, cpP, vatP, ocm, cp, vat, total, factor, payRows, bomRows, conc, buyKg, stock:E.stock};
+  const out = {fa:(ctx.sogArea||0)+(ctx.slabArea||0), unpriced, scopes, mob, gr, grA, grB, grScale, months, worksEdc, matTotal, labTotal, eqTotal, edc, ocmP, cpP, vatP, ocm, cp, vat, total, factor, payRows, bomRows, conc, buyKg, stock:E.stock};
   out.sched = schedule(st, out);
   out.cm = cmCompute(st, out);
   out.track = trackCompute(st, out);
@@ -3260,6 +3332,7 @@ function calc(){
   const grP = r.worksEdc ? (r.grA+r.grB)/r.worksEdc*100 : 0;
   $("grSum").innerHTML = `General requirements ₱${fx(r.grA+r.grB)} = <b>${fx(grP,1)}%</b> of works direct cost (Part A ₱${fx(r.grA)}, Part B ₱${fx(r.grB)}). "Scale with works cost" multiplies a unit cost by ${fx(r.grScale,2)} (works ÷ ₱1,000,000).` + (grP>15 ? ` <span class="flag" style="display:inline">Above 15% of works; check each item.</span>` : "");
   if(window.__r16) wizOnCalc(r);
+  if(window.__fee) feeOnCalc(r);
 }
 $("detailSel").addEventListener("change", e => { state.active=e.target.value; renderEditor(); calc(); });
 
@@ -3697,9 +3770,9 @@ const dateTxt = st => { const d = infoOf(st).date ? new Date(infoOf(st).date+"T0
 function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
   const I = infoOf(st), gov = st.g.job==="gov";
   const head = (rows, roles, title) => {
-    if(I.firm){ rows.push([I.firm]); roles.push("letter"); }
+    if(I.firm || I.logo){ rows.push([I.firm||""]); roles.push("letter"); }
     if(I.firm2){ rows.push([I.firm2]); roles.push("letter2"); }
-    if(I.firm || I.firm2){ rows.push([]); roles.push("blank"); }
+    if(I.firm || I.firm2 || I.logo){ rows.push([]); roles.push("blank"); }
     rows.push([title]); roles.push("title");
     rows.push(["PROJECT:", I.title]); roles.push("info");
     rows.push(["OWNER:", I.owner||""]); roles.push("info");
@@ -3802,6 +3875,7 @@ function loadLib(url, test){ if(test()) return Promise.resolve(); if(libCache[ur
 async function styledXlsx(wb, st){
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", () => !!window.ExcelJS);
   const X = new ExcelJS.Workbook(), I = infoOf(st); X.creator = "Building Estimator"; X.created = new Date(); X.calcProperties = {fullCalcOnLoad:true};
+  const LOGO = (() => { const d = logoDims(I, 44, 150); if(!d) return null; try { return {...d, id:X.addImage({base64:I.logo, extension:"png"})}; } catch(e){ return null; } })();
   const thin = {style:"thin", color:{argb:"FF7F7F7F"}}, box = {top:thin, left:thin, bottom:thin, right:thin};
   const F = (sz, b, extra) => ({name:"Calibri", size:sz, bold:!!b, ...(extra||{})});
   for(const name of wb.SheetNames){
@@ -3815,6 +3889,7 @@ async function styledXlsx(wb, st){
     if(hdr) xs.pageSetup.printTitlesRow = `${hdr}:${hdr}`;
     xs.headerFooter.oddFooter = `&L&8${(I.title||"").replace(/&/g,"&&").slice(0,80)}&C&8Page &P of &N&R&8${name.replace(/&/g,"&&")} · ${dateTxt(st)}`;
     (ws["!cols"]||[]).forEach((c,i) => { if(c && c.wch) xs.getColumn(i+1).width = c.wch + 1; });
+    if(LOGO && sp.roles && sp.roles[0]==="letter") xs.addImage(LOGO.id, {tl:{col:0.1, row:0.1}, ext:{width:LOGO.w, height:LOGO.h}, editAs:"oneCell"});
     for(let r0=rg.s.r; r0<=rg.e.r; r0++) for(let c0=rg.s.c; c0<=rg.e.c; c0++){
       const c = ws[XLSX.utils.encode_cell({r:r0,c:c0})]; if(!c) continue;
       const cell = xs.getCell(r0+1, c0+1);
@@ -3866,12 +3941,14 @@ async function buildPdf(wb, st){
   const num = (v, pct) => typeof v==="number" ? (pct ? (v*100).toFixed(2)+"%" : v.toLocaleString("en-PH",{minimumFractionDigits:2, maximumFractionDigits:2})) : T(v);
   const page = (ws, cols, pctCol) => {
     const sp = ws["!sp"], rg = XLSX.utils.decode_range(ws["!ref"]); let y = M;
-    const body = [], styles = [];
+    const body = [], styles = [], LG = logoDims(I, 46, 170); let lb = 0;
+    if(LG){ try { doc.addImage(I.logo, "PNG", M, M-12, LG.w, LG.h); lb = M-12+LG.h+8; } catch(e){} }
+    const LX = LG ? M+LG.w+12 : W/2, LA = LG ? "left" : "center";
     for(let r0=0; r0<=rg.e.r; r0++){
       const role = sp.roles[r0], row = []; for(let c0=0;c0<cols;c0++) row.push(val(ws, r0, c0));
-      if(role==="letter"){ doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(T(row[0]), W/2, y, {align:"center"}); y += 16; continue; }
-      if(role==="letter2"){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(T(row[0]), W/2, y, {align:"center"}); y += 14; continue; }
-      if(role==="title"){ y += 4; doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text(T(row[0]), W/2, y, {align:"center"}); y += 20; continue; }
+      if(role==="letter"){ doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(T(row[0]), LX, y, {align:LA}); y += 16; continue; }
+      if(role==="letter2"){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(T(row[0]), LX, y, {align:LA}); y += 14; continue; }
+      if(role==="title"){ y = Math.max(y, lb); y += 4; doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text(T(row[0]), W/2, y, {align:"center"}); y += 20; continue; }
       if(role==="info"){ doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.text(T(row[0]), M, y); doc.setFont("helvetica","normal"); doc.text(T(row[1]), M+70, y); y += 13; continue; }
       if(role==="head" && !body.length){ continue; }
       if(["note","signlab","signname","signtitle"].includes(role)) break;
@@ -4562,7 +4639,7 @@ function startClose(){ $("startScr").hidden = true; }
 let startArm = 0;
 function startProject(k){
   if(isDirty() && Date.now()-startArm > 4000){ startArm = Date.now(); $("startMsg").textContent = "Your current project has unsaved changes. Click the same option again within 4 seconds to start a new one anyway, or choose Continue and press Save first."; return; }
-  startArm = 0; const t = TEMPLATES.find(x => x.k===k), d = defaultState();
+  startArm = 0; const t = TEMPLATES.find(x => x.k===k), d = defaultState(); d.info = lhInfo();
   if(t.s) SCOPES.forEach(s => d.scopes[s.id].on = t.s.includes(s.id));
   if(k==="blank"){ d.gr.on = false; d.g.mobOn = "0"; }
   const m = startModeSel(); projOpenState(d, ""); state.proj = {}; projSnap = null; save(); projUi();
@@ -4634,6 +4711,383 @@ document.addEventListener("click", e => { if(e.target.classList && e.target.clas
 for(const [id, tx] of Object.entries(GTIPS)){ const el = $(id), lb = el && el.closest("label"); if(!lb || lb.querySelector(".tip")) continue;
   const tn = [...lb.childNodes].find(n => n.nodeType===3 && n.textContent.trim()); if(!tn) continue;
   const sp = document.createElement("span"); sp.className = "lt"; lb.insertBefore(sp, tn); sp.appendChild(tn); sp.insertAdjacentHTML("beforeend", tipHTML(tx)); }
+
+/* ======================= r17: FIRM LOGO + PROFESSIONAL FEE (Pro) ======================= */
+/* Letterhead memory: firm lines, logo and the fee signatory carry over to new projects (this browser only). */
+const LH_KEY = "est_letterhead_v1";
+function lhGet(){ try { return JSON.parse(localStorage.getItem(LH_KEY) || "{}") || {}; } catch(e){ return {}; } }
+function lhPut(p){ try { localStorage.setItem(LH_KEY, JSON.stringify({...lhGet(), ...p})); } catch(e){} }
+function lhInfo(){ const h = lhGet(), o = {}; ["firm","firm2","logo","logoW","logoH"].forEach(k => { if(h[k]) o[k] = h[k]; }); return o; }
+document.querySelectorAll('[data-info="firm"],[data-info="firm2"]').forEach(el => el.addEventListener("change", () => lhPut({[el.dataset.info]: el.value.trim()})));
+/* logo size on paper: fit inside maxH × maxW, keeping its shape */
+function logoDims(I, maxH, maxW){
+  if(!I || !I.logo || !/^data:image\/png;base64,/.test(I.logo)) return null;
+  const w0 = +I.logoW || 1, h0 = +I.logoH || 1; let h = maxH, w = h*w0/h0; if(w > maxW){ w = maxW; h = w*h0/w0; }
+  return {w:Math.round(w), h:Math.round(h)};
+}
+function logoUi(){
+  const I = state.info || {}, ok = !!I.logo;
+  $("logoImg").hidden = !ok; $("logoNone").hidden = ok; $("logoDel").hidden = !ok;
+  if(ok) $("logoImg").src = I.logo; else $("logoImg").removeAttribute("src");
+  $("logoPick").textContent = ok ? "Change logo" : "Upload logo";
+}
+{ const _s = syncInfo; syncInfo = function(){ _s(); logoUi(); }; }
+$("logoPick").addEventListener("click", () => $("logoFile").click());
+$("logoDel").addEventListener("click", () => { const I = state.info = state.info || {}; delete I.logo; delete I.logoW; delete I.logoH;
+  lhPut({logo:"", logoW:0, logoH:0}); logoUi(); $("logoMsg").textContent = "Logo removed from this project and from new projects."; calc(); });
+$("logoFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return;
+  if(f.size > 8e6){ $("logoMsg").textContent = "That image is over 8 MB. Use a smaller PNG or JPG."; return; }
+  const rd = new FileReader();
+  rd.onload = () => { const img = new Image();
+    img.onload = () => { let w = img.naturalWidth || 600, h = img.naturalHeight || 240; const k = Math.min(1, 600/w, 240/h); w = Math.max(1, Math.round(w*k)); h = Math.max(1, Math.round(h*k));
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      let url = ""; try { url = cv.toDataURL("image/png"); } catch(err){ url = ""; }
+      if(!url || url.length < 100){ $("logoMsg").textContent = "This image could not be read. Try a PNG or JPG."; return; }
+      const I = state.info = state.info || {}; I.logo = url; I.logoW = w; I.logoH = h; lhPut({logo:url, logoW:w, logoH:h});
+      logoUi(); $("logoMsg").textContent = `Logo added (${w} × ${h} px). It prints on the PDF and Excel exports and on the fee proposal.`; calc(); };
+    img.onerror = () => { $("logoMsg").textContent = "This file is not an image the browser can read. Try a PNG or JPG."; };
+    img.src = rd.result; };
+  rd.readAsDataURL(f);
+});
+logoUi();
+
+/* ---------- Professional fee ---------- */
+const FEE_SUGG = ["Site inspection and survey","Master planning","Conceptual design and space planning","Schematic design","Design development","Contract documents (working drawings)",
+  "Perspective rendering","3D walkthrough animation","Architectural drawings","Interior design drawings","Landscape design drawings","Structural computation and seismic analysis",
+  "Structural drawings and design analysis","Electrical drawings and load analysis","Plumbing and sanitary layout","Mechanical / air-conditioning drawings","Fire protection drawings",
+  "Electronics and auxiliary systems drawings","Fire safety (FSEC) drawings","Bill of quantities and cost estimate","Technical specifications","Building permit processing (government fees not included)",
+  "Architect","Civil / structural engineer","Professional electrical engineer","Registered master plumber","Sanitary engineer","Professional mechanical engineer","Professional electronics engineer",
+  "Geodetic engineer: relocation survey","Periodic site visits","Full-time construction supervision","As-built drawings"];
+const FEE_NOTES = "This fee applies only when the architect is not engaged under a design-and-build contract.\nGovernment fees for permits, clearances and licenses are paid by the owner and are not included.\nTransportation, meals and toll fees for site visits are billed separately.\nThis proposal is valid for 30 days from its date.";
+const FEE_PRESETS = {
+  arch: () => ({title:"PROFESSIONAL FEE PROPOSAL", area:null, cost:null, ovh:10, vat:0, ewt:0, showProj:true, conf:true,
+    groups:[
+      {t:"Design phase: architectural and allied engineering services", sets:null, items:[
+        {d:"Conceptual design, space planning, schematic design and design development", ar:true, q:0, u:"m²", r:450},
+        {d:"Perspective rendering", q:1, u:"pc", r:5000},
+        {d:"Architectural drawings", q:5, u:"sheets", r:2000},
+        {d:"Structural computation and seismic analysis", q:1, u:"lot", r:20000},
+        {d:"Structural drawings and design analysis", q:4, u:"sheets", r:1500},
+        {d:"Electrical drawings and load analysis", q:3, u:"sheets", r:1500},
+        {d:"Plumbing and sanitary layout", q:3, u:"sheets", r:1500}]},
+      {t:"Signing and sealing professional fees", sets:null, items:[
+        {d:"Architect", ar:true, q:0, u:"m²", r:60}, {d:"Civil / structural engineer", ar:true, q:0, u:"m²", r:50},
+        {d:"Professional electrical engineer", ar:true, q:0, u:"m²", r:50}, {d:"Registered master plumber", ar:true, q:0, u:"m²", r:50},
+        {d:"Professional mechanical engineer", ar:true, q:0, u:"m²", r:50}, {d:"Professional electronics engineer", ar:true, q:0, u:"m²", r:50}]},
+      {t:"Printing of plans (20 × 30 in digital print), estimates and specifications", sets:7, setsD:"Sets for the building permit, construction reference and owner and architect files", items:[
+        {d:"Architectural plans, design analysis, estimates and specifications", q:5, u:"sheets", r:50},
+        {d:"Structural plans, design analysis, estimates and specifications", q:4, u:"sheets", r:50},
+        {d:"Plumbing and sanitary plans, design analysis, estimates and specifications", q:3, u:"sheets", r:50},
+        {d:"Electrical plans, design analysis, estimates and specifications", q:3, u:"sheets", r:50}]},
+      {t:"Construction phase services", sets:null, items:[
+        {d:"Periodic site visits by the architect or representative (transport, meals and toll fees billed separately)", q:0, u:"visits", r:500}]}],
+    pay:[{d:"Downpayment upon signing of the agreement", p:20}, {d:"Upon approval of the schematic design and design development", p:30},
+      {d:"Upon delivery of the signed and sealed drawings for the building permit", p:40}, {d:"Upon issuance of the building permit", p:10}],
+    notes:FEE_NOTES, sig:{name:"", title:"Registered and Licensed Architect", prc:"", ptr:""}}),
+  blank: () => ({title:"PROFESSIONAL FEE PROPOSAL", area:null, cost:null, ovh:0, vat:0, ewt:0, showProj:true, conf:true,
+    groups:[{t:"Design services", sets:null, items:[{d:"", q:1, u:"lot", r:0}]}],
+    pay:[{d:"Downpayment upon signing of the agreement", p:50}, {d:"Upon delivery of the final drawings", p:50}],
+    notes:"This proposal is valid for 30 days from its date.", sig:{name:"", title:"", prc:"", ptr:""}})
+};
+let feeDraft = null, feeArm = 0, feeArmKey = "";
+/* The fee is only written into the project once you change something, so opening the window does not mark the project as edited. */
+function feeGet(){
+  if(state.fee && state.fee.groups) return state.fee;
+  if(!feeDraft || feeDraft.__st !== state){ feeDraft = FEE_PRESETS.arch(); const h = lhGet();
+    if(h.sig) feeDraft.sig = {...feeDraft.sig, ...h.sig}; if(!feeDraft.sig.name && state.info && state.info.prep) feeDraft.sig.name = state.info.prep;
+    Object.defineProperty(feeDraft, "__st", {value:state, enumerable:false, writable:true}); }
+  return feeDraft;
+}
+function feeEdit(){ if(!(state.fee && state.fee.groups)) state.fee = feeGet(); return state.fee; }
+const feeLtr = i => i < 26 ? String.fromCharCode(97+i) : "a" + String.fromCharCode(97+i-26);
+function feeCalc(F, r){
+  r = r || (last && last.r) || {};
+  const autoA = r.fa || 0, area = +F.area > 0 ? +F.area : autoA, autoCost = r.total || 0, cost = +F.cost > 0 ? +F.cost : autoCost;
+  const groups = F.groups.map(g => { const items = g.items.map(it => { const q = it.ar ? area : Math.max(0, +it.q || 0), rt = +it.r || 0; return {q, r:rt, a:q*rt}; });
+    const sum = items.reduce((s,x) => s + x.a, 0), sets = g.sets != null ? Math.max(0, +g.sets || 0) : null;
+    return {items, perSet:sum, sets, sub: sets != null ? sum*sets : sum}; });
+  const brk = groups.reduce((s,g) => s + g.sub, 0), ovh = brk*(+F.ovh||0)/100, fee = brk + ovh, vat = fee*(+F.vat||0)/100, total = fee + vat, ewt = fee*(+F.ewt||0)/100;
+  const paySum = (F.pay||[]).reduce((s,p) => s + (+p.p||0), 0);
+  return {autoA, area, autoCost, cost, groups, brk, ovh, fee, vat, total, ewt, net:total-ewt, proj:cost+total, pct: cost ? total/cost*100 : 0, perM2: area ? total/area : 0, paySum};
+}
+const fq = v => Math.abs(v - Math.round(v)) < 1e-9 ? fx(v,0) : fx(v,2);
+function feeTotalsHTML(F, c){
+  const row = (a, b, cls) => `<tr${cls?` class="${cls}"`:""}><td>${a}</td><td class="n">${b}</td></tr>`;
+  return `<table class="feeTot">${row("Fee breakdown (total of the groups above)", fx(c.brk))}${row(`Office overhead ${fx(+F.ovh||0,1)}%`, fx(c.ovh))}
+    ${+F.vat ? row("Professional fee before VAT", fx(c.fee)) + row(`VAT ${fx(+F.vat,0)}%`, fx(c.vat)) : ""}
+    ${row("<b>Total professional fee</b>", "<b>₱" + fx(c.total) + "</b>", "total")}
+    ${+F.ewt ? row(`Less withholding tax ${fx(+F.ewt,1)}% (the client deducts this)`, "(" + fx(c.ewt) + ")") + row("Net amount you receive", fx(c.net)) : ""}</table>`;
+}
+function feeInsight(F, c){
+  return `Construction cost ₱${fx(c.cost)}${+F.cost > 0 ? " (typed)" : " (from this estimate)"} · total project cost <b>₱${fx(c.proj)}</b> · the fee is <b>${fx(c.pct,2)}%</b> of the construction cost${c.area ? ` and <b>₱${fx(c.perM2)}</b> per m² of floor area` : ""}.`;
+}
+function feeRender(){
+  const P = $("feePanel"); if(!P) return;
+  const F = feeGet(), c = feeCalc(F), sg = F.sig || {}, I = infoOf(state);
+  const inp = (attrs, val, type, cls) => `<input ${attrs} type="${type||"text"}" value="${esc(val==null ? "" : val)}"${cls?` class="${cls}"`:""}>`;
+  const grp = (g, gi) => { const cg = c.groups[gi];
+    const rows = g.items.map((it, ii) => `<tr>
+      <td class="c">${gi+1}.${feeLtr(ii)}</td>
+      <td>${inp(`data-fg="${gi}" data-fi="${ii}" data-ff="d" list="feeSugg" placeholder="Type or pick a service…" aria-label="Description"`, it.d)}</td>
+      <td>${it.ar ? `<input type="text" id="fe_q_${gi}_${ii}" value="${fq(cg.items[ii].q)}" disabled class="num" aria-label="Quantity (floor area)">` : inp(`data-fg="${gi}" data-fi="${ii}" data-ff="q" min="0" step="any" aria-label="Quantity"`, it.q, "number", "num")}
+        <label class="feeAr" title="Use the floor area as the quantity"><input type="checkbox" data-fg="${gi}" data-fi="${ii}" data-ff="ar"${it.ar?" checked":""}> = floor area</label></td>
+      <td>${inp(`data-fg="${gi}" data-fi="${ii}" data-ff="u" aria-label="Unit" class="unit"`, it.u)}</td>
+      <td>${inp(`data-fg="${gi}" data-fi="${ii}" data-ff="r" min="0" step="any" aria-label="Unit cost"`, it.r, "number", "num")}</td>
+      <td class="n" id="fe_a_${gi}_${ii}">${fx(cg.items[ii].a)}</td>
+      <td class="c"><button type="button" class="btn small ghost" data-fx="delItem" data-g="${gi}" data-i="${ii}" title="Remove this item" aria-label="Remove item ${gi+1}.${feeLtr(ii)}">×</button></td></tr>`).join("");
+    const sets = g.sets != null ? `<tr class="feeSet"><td></td><td><i>Cost per set</i></td><td colspan="3"></td><td class="n" id="fe_ps_${gi}">${fx(cg.perSet)}</td><td></td></tr>
+      <tr class="feeSet"><td></td><td>${inp(`data-fg="${gi}" data-ff="setsD" placeholder="What the sets are for" aria-label="Sets description"`, g.setsD||"")}</td>
+        <td>${inp(`data-fg="${gi}" data-ff="sets" min="0" step="1" aria-label="Number of sets"`, g.sets, "number", "num")}</td><td>sets</td><td class="n" id="fe_ps2_${gi}">${fx(cg.perSet)}</td><td class="n" id="fe_st_${gi}">${fx(cg.sub)}</td><td></td></tr>` : "";
+    return `<div class="feeGrp">
+      <div class="feeGh"><span class="feeNo">${gi+1}</span>${inp(`data-fg="${gi}" data-ff="t" placeholder="Group title, e.g. Design phase services" aria-label="Group ${gi+1} title" class="feeGt"`, g.t)}
+        <label class="feeSetsOn" title="Multiply this group by a number of sets (for printing)"><input type="checkbox" data-fg="${gi}" data-ff="setsOn"${g.sets!=null?" checked":""}> × number of sets</label>
+        <button type="button" class="btn small ghost" data-fx="upGrp" data-g="${gi}" title="Move this group up" aria-label="Move group ${gi+1} up"${gi===0?" disabled":""}>↑</button>
+        <button type="button" class="btn small ghost" data-fx="delGrp" data-g="${gi}" title="Remove this group">Remove group</button></div>
+      <div class="tablewrap"><table class="feeT"><thead><tr><th>Item</th><th>Description</th><th>Qty</th><th>Unit</th><th>Unit cost (₱)</th><th>Total (₱)</th><th></th></tr></thead>
+      <tbody>${rows}${sets}<tr class="sub"><td></td><td colspan="4">Sub-total</td><td class="n" id="fe_sub_${gi}">${fx(cg.sub)}</td><td></td></tr></tbody></table></div>
+      <div class="actions"><button type="button" class="btn small" data-fx="addItem" data-g="${gi}">+ Add item</button></div></div>`; };
+  const pay = (F.pay||[]).map((p, k) => `<tr><td class="c">${k+1}</td><td>${inp(`data-fp="${k}" data-ff="d" aria-label="Milestone"`, p.d)}</td>
+    <td>${inp(`data-fp="${k}" data-ff="p" min="0" max="100" step="any" aria-label="Percent"`, p.p, "number", "num")}</td><td class="n" id="fe_pa_${k}">${fx(c.total*(+p.p||0)/100)}</td>
+    <td class="c"><button type="button" class="btn small ghost" data-fx="delPay" data-k="${k}" aria-label="Remove milestone ${k+1}">×</button></td></tr>`).join("");
+  P.innerHTML = `<h2>Professional fee <span class="tag pro">Pro</span></h2>
+    <p class="hint" style="margin-top:0">A fee proposal for architects and engineers: design services, signing and sealing, printing and site visits, beside this project's construction cost. Add, remove and rename any group or item. It prints with your letterhead and logo (set them in <a href="#" data-fx="toSetup">Project setup</a>).</p>
+    <datalist id="feeSugg">${FEE_SUGG.map(s => `<option value="${esc(s)}">`).join("")}</datalist>
+    <div class="grid3">
+      <label>Document title${inp(`data-fk="title"`, F.title)}</label>
+      <label><span class="lt">Floor area (m²)${tipHTML("Gross floor area used by the items marked “= floor area”. Leave blank to use the slab area in this estimate.")}</span><input data-fk="area" type="number" min="0" step="any" value="${F.area==null?"":esc(F.area)}" placeholder="${c.autoA ? fx(c.autoA) + " (from the slabs)" : "Type the floor area"}"></label>
+      <label><span class="lt">Construction cost (₱)${tipHTML("Shown beside the fee to give the total project cost. Leave blank to use this estimate's contract price.")}</span><input data-fk="cost" type="number" min="0" step="any" value="${F.cost==null?"":esc(F.cost)}" placeholder="${fx(c.autoCost)} (this estimate)"></label>
+      <label><span class="lt">Office overhead (%)${tipHTML("Your office running costs, added on top of the fee breakdown. The sample uses 10%.")}</span>${inp(`data-fk="ovh" min="0" step="any"`, F.ovh, "number")}</label>
+      <label><span class="lt">VAT on the fee (%)${tipHTML("12 if you are VAT-registered; 0 if you are non-VAT (then you pay percentage tax yourself).")}</span>${inp(`data-fk="vat" min="0" step="any"`, F.vat, "number")}</label>
+      <label><span class="lt">Withholding tax (%)${tipHTML("Clients who are withholding agents deduct tax from professional fees. Common rates: 5% or 10% for individuals, 10% or 15% for firms, depending on gross income (RR 11-2018). Confirm with your accountant. 0 hides this line.")}</span>${inp(`data-fk="ewt" min="0" step="any"`, F.ewt, "number")}</label>
+    </div>
+    ${F.groups.map(grp).join("")}
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn small" data-fx="addGrp">+ Add group</button></div>
+    <h3>Totals</h3>
+    <div id="feeTot">${feeTotalsHTML(F, c)}</div>
+    <p class="hint" id="feeIns">${feeInsight(F, c)}</p>
+    <label class="chk"><input type="checkbox" data-fk="showProj"${F.showProj?" checked":""}> Print the construction cost and total project cost</label>
+    <h3>Payment schedule</h3>
+    <div class="tablewrap"><table class="feeT pay"><thead><tr><th>#</th><th>Milestone</th><th>%</th><th>Amount (₱)</th><th></th></tr></thead><tbody>${pay}
+      <tr class="sub"><td></td><td>Total</td><td class="n" id="feePaySum">${fx(c.paySum,0)}%</td><td class="n" id="feePayAmt">${fx(c.total*c.paySum/100)}</td><td></td></tr></tbody></table></div>
+    <p class="hint warnTxt" id="feePayWarn"${Math.abs(c.paySum-100)<0.01?" hidden":""}>The milestones add up to ${fx(c.paySum,1)}%, not 100%.</p>
+    <div class="actions"><button type="button" class="btn small" data-fx="addPay">+ Add milestone</button></div>
+    <h3>Notes and terms</h3>
+    <textarea data-fk="notes" rows="5" aria-label="Notes and terms (one per line)">${esc(F.notes||"")}</textarea>
+    <p class="hint">One note per line; each prints as a numbered note.</p>
+    <h3>Signatory</h3>
+    <div class="grid2">
+      <label>Prepared by (name)${inp(`data-fs="name" placeholder="e.g. Juan dela Cruz, uap"`, sg.name)}</label>
+      <label>Title${inp(`data-fs="title" placeholder="Registered and Licensed Architect"`, sg.title)}</label>
+      <label>PRC license no.${inp(`data-fs="prc"`, sg.prc)}</label>
+      <label>PTR no. / other (optional)${inp(`data-fs="ptr" placeholder="PTR no., date and place issued"`, sg.ptr)}</label>
+    </div>
+    <label class="chk"><input type="checkbox" data-fk="conf"${F.conf?" checked":""}> Add a "Conforme" line for the client (${esc(I.owner || "owner from Project setup")}) to sign</label>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn primary" data-fx="pdf">Export fee proposal (PDF)</button>
+      <button type="button" class="btn" data-fx="xls">Export to Excel (.xlsx)</button>
+      <select id="feePreset" aria-label="Start from"><option value="arch">Architect with allied engineers (sample rates)</option><option value="blank">Blank</option></select>
+      <button type="button" class="btn small" data-fx="preset">Start over from this</button>
+      <span id="feeMsg" role="status"></span>
+    </div>
+    <p class="hint">Project, owner and location come from Project setup. The sample rates are a starting point from a practicing architect's proposal; replace them with your own. The fee shows as a separate document and is not added to the contract price.</p>`;
+}
+function feeRefresh(){
+  const F = feeGet(), c = feeCalc(F), set = (id, v) => { const el = $(id); if(el){ if(el.tagName==="INPUT") el.value = v; else el.textContent = v; } };
+  F.groups.forEach((g, gi) => { const cg = c.groups[gi]; g.items.forEach((it, ii) => { set(`fe_a_${gi}_${ii}`, fx(cg.items[ii].a)); if(it.ar) set(`fe_q_${gi}_${ii}`, fq(cg.items[ii].q)); });
+    set(`fe_ps_${gi}`, fx(cg.perSet)); set(`fe_ps2_${gi}`, fx(cg.perSet)); set(`fe_st_${gi}`, fx(cg.sub)); set(`fe_sub_${gi}`, fx(cg.sub)); });
+  (F.pay||[]).forEach((p, k) => set(`fe_pa_${k}`, fx(c.total*(+p.p||0)/100)));
+  set("feePaySum", fx(c.paySum,0) + "%"); set("feePayAmt", fx(c.total*c.paySum/100));
+  const w = $("feePayWarn"); if(w){ w.hidden = Math.abs(c.paySum-100) < 0.01; w.textContent = `The milestones add up to ${fx(c.paySum,1)}%, not 100%.`; }
+  if($("feeTot")) $("feeTot").innerHTML = feeTotalsHTML(F, c);
+  if($("feeIns")) $("feeIns").innerHTML = feeInsight(F, c);
+}
+function feeOnCalc(r){
+  const w = $("win-fee"); if(!w || w.hidden) return;
+  const P = $("feePanel"); if(P && P.contains(document.activeElement) && P.innerHTML) feeRefresh(); else feeRender();
+}
+function feeSet(t){
+  const d = t.dataset; if(!(d.fk || d.fs || d.ff)) return false;
+  const v = t.type==="checkbox" ? t.checked : t.type==="number" ? (t.value==="" ? null : +t.value) : t.value;
+  const F = feeEdit();
+  if(d.fk){ F[d.fk] = v; return true; }
+  if(d.fs){ F.sig = F.sig || {}; F.sig[d.fs] = v; lhPut({sig:F.sig}); return true; }
+  if(d.fp != null){ F.pay[+d.fp][d.ff] = d.ff==="p" ? (v==null ? 0 : v) : v; return true; }
+  if(d.fg != null){ const g = F.groups[+d.fg];
+    if(d.fi != null){ g.items[+d.fi][d.ff] = (d.ff==="q" || d.ff==="r") ? (v==null ? 0 : v) : v; return true; }
+    if(d.ff==="setsOn"){ g.sets = v ? (g.setsLast || 1) : null; return true; }
+    if(d.ff==="sets"){ g.sets = v==null ? 0 : Math.max(0, Math.round(v)); g.setsLast = g.sets; return true; }
+    g[d.ff] = v; return true; }
+  return false;
+}
+function feeArmed(key, b, txt){ if(feeArmKey===key && Date.now()-feeArm < 4000){ feeArmKey = ""; return true; } feeArmKey = key; feeArm = Date.now(); const o = b.textContent; b.textContent = txt;
+  setTimeout(() => { if(b.isConnected && b.textContent===txt) b.textContent = o; }, 4000); return false; }
+function feeFocus(sel){ setTimeout(() => { const el = document.querySelector(sel); if(el) el.focus(); }, 0); }
+$("feePanel").addEventListener("input", e => { if(e.target.type==="checkbox") return; if(feeSet(e.target)) feeRefresh(); });
+$("feePanel").addEventListener("change", e => { const t = e.target; if(t.type==="checkbox"){ if(feeSet(t)) feeRender(); } save(); if(typeof projUi==="function") try { projUi(); } catch(err){} });
+$("feePanel").addEventListener("click", async e => {
+  const b = e.target.closest("[data-fx]"); if(!b) return; const x = b.dataset.fx, gi = +b.dataset.g;
+  if(x==="toSetup"){ e.preventDefault(); if(typeof setMode==="function") setMode("expert"); showWin("setup"); focusEl("i_firm"); return; }
+  if(x==="pdf") return feeExport("pdf");
+  if(x==="xls") return feeExport("xls");
+  if(x==="preset"){ if(!feeArmed("preset", b, "Click again to replace the fee")) return; const k = $("feePreset").value, F = FEE_PRESETS[k](), old = feeGet();
+    F.sig = {...F.sig, ...Object.fromEntries(Object.entries(old.sig||{}).filter(([,v]) => v))}; state.fee = F; feeRender(); save(); $("feeMsg").textContent = "Started over."; return; }
+  const F = feeEdit();
+  if(x==="addItem"){ F.groups[gi].items.push({d:"", q:1, u:"lot", r:0}); feeRender(); feeFocus(`[data-fg="${gi}"][data-fi="${F.groups[gi].items.length-1}"][data-ff="d"]`); }
+  else if(x==="delItem"){ F.groups[gi].items.splice(+b.dataset.i, 1); feeRender(); }
+  else if(x==="addGrp"){ F.groups.push({t:"", sets:null, items:[{d:"", q:1, u:"lot", r:0}]}); feeRender(); feeFocus(`[data-fg="${F.groups.length-1}"][data-ff="t"]`); }
+  else if(x==="delGrp"){ if(!feeArmed("g"+gi, b, "Click again to remove")) return; F.groups.splice(gi, 1); feeRender(); }
+  else if(x==="upGrp" && gi > 0){ const [g] = F.groups.splice(gi, 1); F.groups.splice(gi-1, 0, g); feeRender(); }
+  else if(x==="addPay"){ (F.pay = F.pay || []).push({d:"", p:0}); feeRender(); feeFocus(`[data-fp="${F.pay.length-1}"][data-ff="d"]`); }
+  else if(x==="delPay"){ F.pay.splice(+b.dataset.k, 1); feeRender(); }
+  else return;
+  save();
+});
+{ const _w = showWin; showWin = function(w){ _w(w); if(state.win==="fee") feeRender(); }; }
+
+/* ---- fee exports ---- */
+const feeStamp = () => { const d = new Date(); return `${String(d.getMonth()+1).padStart(2,"0")}_${String(d.getDate()).padStart(2,"0")}_${String(d.getFullYear()).slice(2)}`; };
+async function feeExport(kind){
+  const msg = $("feeMsg"); if(tier!=="pro"){ msg.textContent = "The fee proposal is in Pro."; return; }
+  try { msg.textContent = kind==="pdf" ? "Building the PDF…" : "Building the workbook…";
+    const name = `${fileBase(state)}_Professional_Fee_${feeStamp()}`;
+    if(kind==="pdf"){ const data = await feePdf(); await saveFile(name + ".pdf", new Uint8Array(data), "application/pdf"); msg.textContent = "PDF saved: Folio (8.5 × 13 in), portrait."; }
+    else { const buf = await feeXlsx(); await saveFile(name + ".xlsx", new Uint8Array(buf), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); msg.textContent = "Saved. The totals are live formulas: edit a quantity or rate in Excel and they follow."; }
+  } catch(e){ console.error(e); msg.textContent = e && e.code==="declined" ? "Export cancelled." : e && e.code==="lib" ? e.message : "Export failed. Try again."; }
+}
+async function feePdf(){
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js", () => !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable));
+  const F = feeGet(), c = feeCalc(F), I = infoOf(state), sg = F.sig || {}, {jsPDF} = window.jspdf;
+  const doc = new jsPDF({orientation:"portrait", unit:"pt", format:[612, 936]}), W = 612, H = 936, M = 40;
+  const T = s => String(s==null ? "" : s).replace(/₱/g,"PHP ").replace(/²/g,"2").replace(/×/g,"x").replace(/[−–]/g,"-").replace(/[^\x00-\xFF—‘’“”•…]/g, "");
+  const n2 = v => fx(v), BLUE = [217,225,242], PALE = [237,242,250], GOLD = [255,242,204];
+  let y = M + 6; const LG = logoDims(I, 50, 150);
+  if(LG){ try { doc.addImage(I.logo, "PNG", M, M-8, LG.w, LG.h); } catch(e){} }
+  const LX = LG ? M + LG.w + 12 : W/2, LA = LG ? "left" : "center";
+  if(I.firm){ doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(T(I.firm), LX, y, {align:LA, maxWidth: LG ? W-M-LX : W-2*M}); y += 15; }
+  if(I.firm2){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(T(I.firm2), LX, y, {align:LA, maxWidth: LG ? W-M-LX : W-2*M}); y += 13; }
+  if(LG) y = Math.max(y, M - 8 + LG.h + 6);
+  if(LG || I.firm || I.firm2){ doc.setDrawColor(150); doc.setLineWidth(0.6); doc.line(M, y, W-M, y); y += 8; }
+  y += 14; doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.text(T(F.title || "PROFESSIONAL FEE PROPOSAL"), W/2, y, {align:"center"}); y += 20;
+  const info = [["Project:", I.title], ["Location:", I.loc || ""], ["Owner:", I.owner || ""], ["Date:", dateTxt(state)]];
+  if(c.area) info.push(["Floor area:", fx(c.area) + " m2"]);
+  doc.setFontSize(9.5); for(const [a, b] of info){ doc.setFont("helvetica","italic"); doc.text(a, M, y); doc.setFont("helvetica","bold"); doc.text(T(b), M+70, y, {maxWidth:W-2*M-70}); y += 13; }
+  const body = [], R = (cells, st) => body.push(cells.map((v, i) => typeof v==="object" && v ? v : {content:v==null ? "" : String(v), styles:{halign: i===0||i===3 ? "center" : i===1 ? "left" : "right", ...(st||{})}}));
+  F.groups.forEach((g, gi) => { const cg = c.groups[gi];
+    body.push([{content:String(gi+1), styles:{fontStyle:"bold", halign:"center", fillColor:BLUE}}, {content:T(g.t || "Group " + (gi+1)), colSpan:5, styles:{fontStyle:"bold", fillColor:BLUE}}]);
+    g.items.forEach((it, ii) => { const x = cg.items[ii]; R([`${gi+1}.${feeLtr(ii)}`, T(it.d), fq(x.q), T(it.u), n2(x.r), n2(x.a)]); });
+    if(cg.sets != null){ R(["", "Cost per set", "", "", "", n2(cg.perSet)], {fontStyle:"italic"}); R(["", T(g.setsD || "Number of sets"), fq(cg.sets), "sets", n2(cg.perSet), n2(cg.sub)], {fontStyle:"bold"}); }
+    body.push([{content:"Sub-total", colSpan:5, styles:{fontStyle:"bold", halign:"center", fillColor:PALE}}, {content:n2(cg.sub), styles:{fontStyle:"bold", halign:"right", fillColor:PALE}}]); });
+  const L = (txt, mid, amt, st) => body.push([{content:"", styles:st||{}}, {content:T(txt), colSpan:3, styles:{fontStyle:"bold", ...(st||{})}}, {content:mid||"", styles:{halign:"right", ...(st||{})}}, {content:amt, styles:{halign:"right", fontStyle:"bold", ...(st||{})}}]);
+  L("Fee breakdown", "", n2(c.brk));
+  L("Office overhead", fx(+F.ovh||0,1) + "%", n2(c.ovh));
+  if(+F.vat){ L("Professional fee before VAT", "", n2(c.fee)); L("VAT", fx(+F.vat,0) + "%", n2(c.vat)); }
+  L("TOTAL PROFESSIONAL FEE", "", "PHP " + n2(c.total), {fillColor:GOLD, fontSize:10});
+  if(+F.ewt){ L("Less withholding tax (deducted by the client)", fx(+F.ewt,1) + "%", "(" + n2(c.ewt) + ")"); L("Net amount receivable", "", n2(c.net)); }
+  const tbl = (startY, head, rows, cols) => doc.autoTable({startY, head:[head], body:rows, theme:"grid", margin:{left:M, right:M, bottom:50},
+    rowPageBreak:"avoid", styles:{font:"helvetica", fontSize:8.5, cellPadding:3, lineColor:[140,140,140], lineWidth:0.4, overflow:"linebreak", valign:"middle"},
+    headStyles:{fillColor:BLUE, textColor:20, fontStyle:"bold", halign:"center"}, columnStyles:cols});
+  tbl(y + 6, ["Item", "Description", "Qty", "Unit", "Unit cost", "Total cost"], body, {0:{cellWidth:38}, 2:{cellWidth:52}, 3:{cellWidth:44}, 4:{cellWidth:68}, 5:{cellWidth:82}});
+  y = doc.lastAutoTable.finalY + 14;
+  const room = h => { if(y + h > H - 60){ doc.addPage(); y = M; } };
+  if(F.showProj){ room(86);
+    tbl(y, ["Construction cost and total project cost", "Amount (PHP)"], [
+      [T("Construction cost" + (+F.cost > 0 ? "" : " (from the estimate)")), {content:n2(c.cost), styles:{halign:"right"}}],
+      ["Professional fee", {content:n2(c.total), styles:{halign:"right"}}],
+      [{content:"Total project cost", styles:{fontStyle:"bold", fillColor:GOLD}}, {content:n2(c.proj), styles:{halign:"right", fontStyle:"bold", fillColor:GOLD}}]], {1:{cellWidth:120}});
+    y = doc.lastAutoTable.finalY + 4; doc.setFont("helvetica","italic"); doc.setFontSize(8);
+    doc.text(T(`The professional fee is ${fx(c.pct,2)}% of the construction cost` + (c.area ? ` (PHP ${fx(c.perM2)} per m2 of floor area).` : ".")), M, y + 8); y += 20; }
+  if((F.pay||[]).length){ room(24 + 17*F.pay.length);
+    tbl(y, ["#", "Payment schedule", "%", "Amount (PHP)"], F.pay.map((p, k) => [{content:String(k+1), styles:{halign:"center"}}, T(p.d), {content:fx(+p.p||0,0) + "%", styles:{halign:"right"}}, {content:n2(c.total*(+p.p||0)/100), styles:{halign:"right"}}]),
+      {0:{cellWidth:28}, 2:{cellWidth:44}, 3:{cellWidth:100}});
+    y = doc.lastAutoTable.finalY + 14; }
+  const notes = String(F.notes||"").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  if(notes.length){ room(30); doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.text("Notes:", M, y); y += 12; doc.setFont("helvetica","normal"); doc.setFontSize(8.5);
+    notes.forEach((n, i) => { const lines = doc.splitTextToSize(T(n), W - 2*M - 18); room(lines.length*11); doc.text(`${i+1}.`, M+2, y); doc.text(lines, M+18, y); y += lines.length*11 + 2; }); y += 6; }
+  room(110); y += 10; const xR = W/2 + 20;
+  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text("Prepared by:", M, y); if(F.conf) doc.text("Conforme:", xR, y);
+  y += 38; doc.setDrawColor(60); doc.line(M, y, M + 220, y); if(F.conf) doc.line(xR, y, W - M, y); y += 12;
+  doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.text(T(sg.name||""), M, y); if(F.conf) doc.text(T(I.owner||""), xR, y); y += 12;
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.text(T(sg.title||""), M, y); if(F.conf) doc.text("Owner / client", xR, y); y += 11;
+  if(sg.prc){ doc.text(T("PRC No. " + sg.prc), M, y); } if(F.conf) doc.text("Date: ____________________", xR, y); y += 11;
+  if(sg.ptr) doc.text(T(sg.ptr), M, y);
+  const n = doc.getNumberOfPages();
+  for(let p = 1; p <= n; p++){ doc.setPage(p); doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(110);
+    doc.text(T(I.title).slice(0,80), M, H-24); doc.text(`Page ${p} of ${n}`, W-M, H-24, {align:"right"}); doc.setTextColor(0); }
+  return doc.output("arraybuffer");
+}
+async function feeXlsx(){
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", () => !!window.ExcelJS);
+  const F = feeGet(), c = feeCalc(F), I = infoOf(state), sg = F.sig || {}, X = new ExcelJS.Workbook();
+  X.creator = "Building Estimator"; X.created = new Date(); X.calcProperties = {fullCalcOnLoad:true};
+  const ws = X.addWorksheet("Professional fee", {views:[{showGridLines:false}], pageSetup:{paperSize:14, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true,
+    margins:{left:0.4, right:0.4, top:0.5, bottom:0.6, header:0.3, footer:0.3}}});
+  ws.headerFooter.oddFooter = `&L&8${(I.title||"").replace(/&/g,"&&").slice(0,80)}&R&8Page &P of &N`;
+  ws.columns = [{width:8}, {width:60}, {width:12}, {width:9}, {width:14}, {width:17}];
+  const thin = {style:"thin", color:{argb:"FF7F7F7F"}}, box = {top:thin, left:thin, bottom:thin, right:thin}, FT = (sz, b, ex) => ({name:"Calibri", size:sz, bold:!!b, ...(ex||{})});
+  const fill = argb => ({type:"pattern", pattern:"solid", fgColor:{argb}}), BLUE = "FFD9E1F2", PALE = "FFEDF2FA", GOLD = "FFFFF2CC", NUM = "#,##0.00";
+  let r = 1; const cell = (row, col) => ws.getCell(row, col), fm = (f, v) => ({formula:f, result:Math.round((+v||0)*100)/100});
+  const LG = logoDims(I, 46, 150);
+  if(LG){ try { ws.addImage(X.addImage({base64:I.logo, extension:"png"}), {tl:{col:0.1, row:0.1}, ext:{width:LG.w, height:LG.h}, editAs:"oneCell"}); } catch(e){} }
+  const merged = (txt, font, h, al) => { ws.mergeCells(r, 1, r, 6); const x = cell(r, 1); x.value = txt; x.font = font; x.alignment = {horizontal:al||"center", vertical:"middle", wrapText:true}; if(h) ws.getRow(r).height = h; r++; };
+  if(I.firm || LG) merged(I.firm || "", FT(13, true), 20);
+  if(I.firm2) merged(I.firm2, FT(10, false, {color:{argb:"FF404040"}}), 16);
+  if(LG && r < 3){ r = 3; }
+  r++; merged(F.title || "PROFESSIONAL FEE PROPOSAL", FT(15, true), 24);
+  const infoRow = (a, b) => { cell(r,1).value = a; cell(r,1).font = FT(10, false, {italic:true}); ws.mergeCells(r, 2, r, 6); cell(r,2).value = b; cell(r,2).font = FT(10, true); r++; };
+  infoRow("Project:", I.title); infoRow("Location:", I.loc || ""); infoRow("Owner:", I.owner || ""); infoRow("Date:", dateTxt(state));
+  cell(r,1).value = "Floor area:"; cell(r,1).font = FT(10, false, {italic:true}); const areaRef = `$C$${r}`; cell(r,3).value = Math.round(c.area*100)/100; cell(r,3).numFmt = NUM;
+  cell(r,3).font = FT(10, true); cell(r,3).fill = fill(GOLD); cell(r,4).value = "m²"; cell(r,5).value = "(items marked m² of floor area use this cell)"; cell(r,5).font = FT(8, false, {italic:true, color:{argb:"FF606060"}}); r += 2;
+  const head = r; ["Item No.","Description","Qty","Unit","Unit Cost","Total Cost"].forEach((h, i) => { const x = cell(r, i+1); x.value = h; x.font = FT(10, true); x.fill = fill(BLUE); x.border = box; x.alignment = {horizontal:"center", vertical:"middle"}; });
+  ws.getRow(r).height = 20; r++; ws.pageSetup.printTitlesRow = `${head}:${head}`;
+  const line = (vals, opt) => { opt = opt || {}; for(let k = 1; k <= 6; k++){ const x = cell(r, k), v = vals[k-1]; if(v !== undefined && v !== null) x.value = v; x.border = box;
+      x.font = FT(opt.sz || 10, opt.bold, opt.italic ? {italic:true} : undefined); if(opt.fill) x.fill = fill(opt.fill);
+      x.alignment = {horizontal: k===1||k===4 ? "center" : k===2 ? "left" : "right", vertical:"middle", wrapText:k===2}; if(k===3 || k===5 || k===6) x.numFmt = NUM; }
+    if(opt.merge){ ws.mergeCells(r, opt.merge[0], r, opt.merge[1]); } return r++; };
+  const subs = [];
+  F.groups.forEach((g, gi) => { const cg = c.groups[gi];
+    line([gi+1, g.t || "Group " + (gi+1)], {bold:true, fill:BLUE, merge:[2,6]});
+    const first = r;
+    g.items.forEach((it, ii) => { const x = cg.items[ii];
+      line([`${gi+1}.${feeLtr(ii)}`, it.d, it.ar ? fm(areaRef, x.q) : x.q, it.u, x.r, fm(`C${r}*E${r}`, x.a)]); });
+    const lastI = r - 1, sumF = lastI >= first ? `SUM(F${first}:F${lastI})` : "0";
+    let subF;
+    if(cg.sets != null){ const ps = line(["", "Cost per set", null, null, null, fm(sumF, cg.perSet)], {italic:true});
+      const sr = line(["", g.setsD || "Number of sets", cg.sets, "sets", fm(`F${ps}`, cg.perSet), fm(`C${r}*E${r}`, cg.sub)], {bold:true}); subF = `F${sr}`; }
+    else subF = sumF;
+    const sb = line(["", "Sub-total", null, null, null, fm(subF, cg.sub)], {bold:true, fill:PALE}); ws.mergeCells(sb, 2, sb, 5); cell(sb, 2).alignment = {horizontal:"center"}; subs.push(`F${sb}`); });
+  r++;
+  const brk = line(["", "Fee breakdown", null, null, null, fm(subs.length ? subs.join("+") : "0", c.brk)], {bold:true});
+  const ov = line(["", "Office overhead", (+F.ovh||0)/100, null, null, fm(`F${brk}*C${r}`, c.ovh)]); cell(ov, 3).numFmt = "0.0%";
+  let totF = `F${brk}+F${ov}`, feeRow = null;
+  if(+F.vat){ feeRow = line(["", "Professional fee before VAT", null, null, null, fm(totF, c.fee)], {bold:true});
+    const vr = line(["", "VAT", (+F.vat||0)/100, null, null, fm(`F${feeRow}*C${r}`, c.vat)]); cell(vr, 3).numFmt = "0%"; totF = `F${feeRow}+F${vr}`; }
+  const tot = line(["", "TOTAL PROFESSIONAL FEE", null, null, null, fm(totF, c.total)], {bold:true, fill:GOLD, sz:11.5}); ws.getRow(tot).height = 22;
+  if(+F.ewt){ const er = line(["", "Less withholding tax (deducted by the client)", (+F.ewt||0)/100, null, null, fm(`-(${feeRow ? `F${feeRow}` : `F${brk}+F${ov}`})*C${r}`, -c.ewt)]); cell(er, 3).numFmt = "0.0%";
+    line(["", "Net amount receivable", null, null, null, fm(`F${tot}+F${er}`, c.net)], {bold:true}); }
+  r++;
+  if(F.showProj){ const cr = line(["", "Construction cost" + (+F.cost > 0 ? "" : " (from the estimate)"), null, null, null, Math.round(c.cost*100)/100]);
+    const pf = line(["", "Professional fee", null, null, null, fm(`F${tot}`, c.total)]);
+    line(["", "Total project cost", null, null, null, fm(`F${cr}+F${pf}`, c.proj)], {bold:true, fill:GOLD});
+    cell(r, 2).value = fm(`"The fee is "&TEXT(F${pf}/F${cr},"0.00%")&" of the construction cost."`, 0); cell(r, 2).value = {formula:`"The fee is "&TEXT(F${pf}/F${cr},"0.00%")&" of the construction cost."`, result:`The fee is ${fx(c.pct,2)}% of the construction cost.`};
+    cell(r, 2).font = FT(9, false, {italic:true}); r += 2; }
+  if((F.pay||[]).length){ ["#","Payment schedule","%","","","Amount"].forEach((h, i) => { const x = cell(r, i+1); x.value = h; x.font = FT(10, true); x.fill = fill(BLUE); x.border = box; x.alignment = {horizontal:"center"}; }); r++;
+    const p0 = r; F.pay.forEach((p, k) => { const pr = line([k+1, p.d, (+p.p||0)/100, null, null, fm(`$F$${tot}*C${r}`, c.total*(+p.p||0)/100)]); cell(pr, 3).numFmt = "0%"; });
+    const pt = line(["", "Total", fm(`SUM(C${p0}:C${r-1})`, c.paySum/100), null, null, fm(`SUM(F${p0}:F${r-1})`, c.total*c.paySum/100)], {bold:true}); cell(pt, 3).numFmt = "0%"; r++; }
+  const notes = String(F.notes||"").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  if(notes.length){ cell(r, 1).value = "Notes:"; cell(r, 1).font = FT(10, true); r++;
+    notes.forEach((n, i) => { cell(r, 1).value = `${i+1}.`; cell(r, 1).alignment = {horizontal:"right", vertical:"top"}; ws.mergeCells(r, 2, r, 6); cell(r, 2).value = n; cell(r, 2).font = FT(9.5);
+      cell(r, 2).alignment = {wrapText:true, vertical:"top"}; ws.getRow(r).height = Math.max(15, Math.ceil(n.length/95)*13); r++; }); r++; }
+  r++; cell(r, 1).value = "Prepared by:"; if(F.conf) cell(r, 5).value = "Conforme:"; r += 3;
+  cell(r, 1).value = sg.name || ""; cell(r, 1).font = FT(11, true); [1,2].forEach(k => cell(r, k).border = {top:{style:"thin"}});
+  if(F.conf){ cell(r, 5).value = I.owner || ""; cell(r, 5).font = FT(11, true); [5,6].forEach(k => cell(r, k).border = {top:{style:"thin"}}); } r++;
+  cell(r, 1).value = sg.title || ""; cell(r, 1).font = FT(9.5, false, {italic:true}); if(F.conf) cell(r, 5).value = "Owner / client"; r++;
+  if(sg.prc){ cell(r, 1).value = "PRC No. " + sg.prc; } if(F.conf) cell(r, 5).value = "Date:"; r++;
+  if(sg.ptr) cell(r, 1).value = sg.ptr;
+  return X.xlsx.writeBuffer();
+}
+window.__fee = true;
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
