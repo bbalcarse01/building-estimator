@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.3.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.4.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -449,6 +449,28 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   body.guided .undobar{bottom:110px}
   body:not(.guided) .settings{bottom:72px;z-index:57;max-height:calc(100vh - 150px)}
 }
+
+/* r19 */
+.rb.pen{font-size:13px}
+.rb.ok{color:var(--ok,#16a34a);border-color:var(--ok,#16a34a);font-weight:700}
+.rb.x{color:var(--bad,#dc2626);border-color:var(--bad,#dc2626);font-weight:700}
+#dupaTable tr.rowed td{background:var(--sel)}
+#dupaTable tr.rowed td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.tile.go,.tile.pick{cursor:pointer;transition:border-color .15s, transform .15s}
+.tile.go:hover,.tile.pick:hover,.tile.go:focus-visible,.tile.pick:focus-visible{border-color:var(--accent);outline:none}
+.tile.go u{text-decoration:none;font-weight:600;color:var(--ink)}
+.tchg{font-size:10px;color:var(--muted)}
+.tile.warnv .v{color:var(--warn)}
+.tilemenu{position:fixed;z-index:70;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:6px;overflow:auto}
+.tilemenu[hidden]{display:none}
+.tilemenu .tmh{margin:4px 8px 6px;font:700 11px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tilemenu button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 10px;border-radius:7px;cursor:pointer;color:var(--ink)}
+.tilemenu button b{display:block;font:600 13.5px var(--body)}
+.tilemenu button span{display:block;font-size:11.5px;color:var(--muted)}
+.tilemenu button:hover,.tilemenu button:focus{background:var(--paper)}
+.tilemenu button[aria-checked="true"]{background:var(--sel);box-shadow:inset 3px 0 var(--accent)}
+.tilemenu button.used b::after{content:" · in another box";font-weight:400;font-size:11px;color:var(--muted)}
+@media (max-width:700px){ .rowbtns .rb{min-width:34px;min-height:34px} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -456,7 +478,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.3.1 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.4.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -3228,6 +3250,37 @@ $("grAddB").addEventListener("click", () => { state.gr.items.push({part:"B", no:
 
 /* ======================= RENDER ======================= */
 let last = null;
+/* status strip: the contract price, then three boxes the user picks (click a box to change it) */
+const TILE_OPTS = [
+  ["edc","Direct cost","Materials + labor + equipment, before overhead, profit and VAT"],["perm2","Cost per m²","Contract price ÷ floor area"],["days","Duration","Calendar days and finish date from the schedule"],
+  ["mat","Materials","All materials"],["lab","Labor","All labor"],["eq","Equipment","Equipment and minor tools"],["ocm","Overhead and profit","Overhead, contingencies and contractor's profit"],["vat","VAT","Value-added tax"],
+  ["labdays","Labor days","Total labor days, all teams"],["todo","Items to price","Lines that still have no price"],["fa","Floor area","Slab on grade + suspended slabs"],["scopes","Works included","Number of works in the estimate"],
+  ["conc","Concrete","All scopes, excluding lean concrete"],["rebar","Rebar to buy","Commercial bars, all scopes"],["cement","Cement","40 kg bags, all scopes"],["chb","CHB","Hollow blocks, all walls"]];
+const tileKeys = () => { const d = ["edc","perm2","days"], k = Array.isArray(ui.tiles) ? ui.tiles : d; return [0,1,2].map(i => TILE_OPTS.some(o => o[0]===k[i]) ? k[i] : d[i]); };
+function tileVal(k, r, pro){
+  const b = key => (r.bomRows.find(x => x.key===key) || {q:0}).q, fa = r.fa || 0, S = r.sched || {}, lock = "In Basic and Pro";
+  const fin = S.finish instanceof Date ? S.finish.toLocaleDateString("en-PH",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}) : "";
+  switch(k){
+    case "edc": return pro ? [peso(r.edc), "materials + labor + equipment"] : ["—", lock];
+    case "perm2": return fa ? [peso((pro ? r.total : r.matTotal)/fa), `${pro?"contract price":"materials"} ÷ ${fx(fa)} m² floor area`] : ["—", "no slab area yet"];
+    case "days": return pro && S.calDays ? [`${fx(S.calDays,0)} days`, `${fx(S.workDays||0,0)} working days · finish ${fin}`] : ["—", pro ? "add work to schedule" : lock];
+    case "mat": return [peso(r.matTotal), "all materials"];
+    case "lab": return pro ? [peso(r.labTotal), "all labor"] : ["—", lock];
+    case "eq": return pro ? [peso(r.eqTotal), "incl. minor tools"] : ["—", lock];
+    case "ocm": return pro ? [peso(r.ocm + r.cp), `overhead ${fx(r.ocmP,1)}% + profit ${fx(r.cpP,1)}%`] : ["—", lock];
+    case "vat": return pro ? [peso(r.vat), `${fx(r.vatP,0)}% of direct cost + markups`] : ["—", lock];
+    case "labdays": return pro ? [fx(r.scopes.reduce((a, s) => a + s.act.reduce((q, x) => q + (+x.days || 0), 0), 0), 0), "labor days, all teams"] : ["—", lock];
+    case "todo": return [String(r.unpriced.length), r.unpriced.length ? "lines still need a price" : "every line is priced"];
+    case "fa": return [fx(fa) + " m²", "slab on grade + suspended slabs"];
+    case "scopes": return [String(r.scopes.length), `of ${SCOPES.length} works`];
+    case "conc": return [fx(r.conc) + " m³", "excl. lean concrete"];
+    case "rebar": return [fx(r.buyKg,0) + " kg", `${r.stock} m commercial bars`];
+    case "cement": return [fx(b("cement"),0) + " bags", "40 kg, all scopes"];
+    case "chb": return [fx(b("chb4") + b("chb6"),0) + " pcs", "100 + 150 mm CHB"];
+  } return ["—", ""];
+}
+function tilePick(k, i, r, pro){ const o = TILE_OPTS.find(x => x[0]===k), [v, s] = tileVal(k, r, pro);
+  return `<div class="tile pick${k==="todo" && r.unpriced.length ? " warnv" : ""}" role="button" tabindex="0" data-slot="${i}" title="Click to choose what this box shows" aria-label="${esc(o[1])}: ${esc(v)}. Click to change what this box shows."><div class="k">${esc(o[1])} <span class="tchg" aria-hidden="true">▾</span></div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`; }
 const incBadge = n => n ? ` <span class="incb" title="${n} line${n>1?"s":""} still have no price, so this total is not final">Incomplete · ${n} unpriced</span>` : "";
 const tile = (k,v,s,main) => `<div class="tile${main?" main":""}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 const arow = (c,d,v,t) => `<tr><td>${c}</td><td>${d}</td><td class="n">${fx(v)}</td><td class="n">${t?fx(v/t*100,1):"0.0"}%</td></tr>`;
@@ -3243,10 +3296,8 @@ function calc(){
   const npx = r.unpriced.length;
   const npxList = [...new Set(r.unpriced.map(u=>u.d))];
   $("tiles").innerHTML = (npx ? `<div class="flag jump" style="grid-column:1/-1" role="button" tabindex="0" data-jump="unpriced" title="Click to go to the first one. ${esc(npxList.join("; "))}">⚠ ${npx} line${npx>1?"s":""} still need a price (click to go there): ${esc(npxList.slice(0,6).join("; "))}${npxList.length>6?" …":""}</div>` : "") + [
-    tile((pro?"Contract price":"Materials cost") + incBadge(npx), peso(head), pro?`incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`:"Free tier: quantities and materials", true),
-    tile(pro?"Estimated direct cost":"Scopes included", pro?peso(r.edc):String(r.scopes.length), pro?"materials + labor + equipment":`of ${SCOPES.length}`),
-    tile("Concrete, all scopes", fx(r.conc)+" m³", "excl. lean concrete"),
-    tile("Rebar purchased", fx(r.buyKg,0)+" kg", `${r.stock} m commercial bars`)
+    `<div class="tile main go" role="button" tabindex="0" data-go="${pro?"sum":"bom"}" title="Open the ${pro?"Summary (breakdown of expenditures)":"materials list"}"><div class="k">${pro?"Contract price":"Materials cost"}${incBadge(npx)}</div><div class="v">${peso(head)}</div><div class="s">${pro?`incl. overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%`:"Free tier: quantities and materials"} · <u>see breakdown ›</u></div></div>`,
+    ...tileKeys().map((k, i) => tilePick(k, i, r, pro))
   ].join("");
 
   // Summary window: headline figures and consolidated equipment
@@ -3298,18 +3349,22 @@ function calc(){
     $("qtyTable").innerHTML = `<thead><tr><th>Item</th><th class="n">Quantity</th><th>Unit</th></tr></thead><tbody>${S.q.map(([d,v,u,dp])=>`<tr><td>${esc(d)}</td><td class="n">${fx(v,dp)}</td><td>${u}</td></tr>`).join("")}</tbody>`;
     const ed = pro && !!state.edLines, gov = state.g.job==="gov";
     const lines = [...S.mat,...S.act,...S.eq].filter(x=>x.ov), noWhy = lines.filter(x=>!(x.why||"").trim()).length;
-    $("dupaTools").innerHTML = pro ? `<button type="button" class="btn ${ed?"":"primary"}" id="edLinesBtn" aria-pressed="${ed}">${ed?"✓ Done editing":"✎ Edit this breakdown: names, quantities, units, prices and labor"}</button>
-      <span class="hint" style="margin:0">+ inserts a row below, − removes one (materials, labor and equipment)</span>
+    $("dupaTools").innerHTML = pro ? `<span class="hint" style="margin:0">On each row: <b>✎</b> edits it (name, quantity, unit, price, labor), <b>✓</b> keeps your changes, <b>✕</b> cancels them; <b>+</b> inserts a row below, <b>−</b> removes it.</span>
+      <button type="button" class="btn small" id="edLinesBtn" aria-pressed="${ed}">${ed?"✓ Done editing all rows":"Edit all rows at once"}</button>
       ${S.nOv?`<span class="tag ph">${S.nOv} line${S.nOv===1?"":"s"} edited</span> <button type="button" class="btn small" id="ovResetAll">Reset all edits in this scope</button>`:""}` : "";
     $("detailFlags").innerHTML = S.flags.map(f=>`<p class="flag">${esc(f)}</p>`).join("")
       + (noWhy ? `<p class="flag">${noWhy} edited line${noWhy===1?" has":"s have"} no reason.${gov?" A BAC or COA reviewer will ask for the basis of every rate that departs from the database.":" Add one so the estimate can be checked later."}</p>` : "");
     const why = x => x.ov ? `<span class="src ph">Edited by you${x.why?": "+esc(x.why):" (no reason given)"}</span>` : "";
-    const tools = x => ed && x.ov ? `<div class="ovrow"><input class="why" data-ovk="why" data-oid="${esc(x.id)}" value="${esc(x.why||"")}" placeholder="Reason, e.g. supplier quote 12 Nov" aria-label="Reason for editing ${esc(x.d||x.name)}"><button type="button" class="btn small" data-ovreset="${esc(x.id)}">Reset</button></div>` : "";
+    const tools = x => edx(x) && x.ov ? `<div class="ovrow"><input class="why" data-ovk="why" data-oid="${esc(x.id)}" value="${esc(x.why||"")}" placeholder="Reason, e.g. supplier quote 12 Nov" aria-label="Reason for editing ${esc(x.d||x.name)}"><button type="button" class="btn small" data-ovreset="${esc(x.id)}">Reset</button></div>` : "";
     const rIn = x => `<input class="cell" type="number" min="0" step="0.01" data-ovk="r" data-oid="${esc(x.id)}" value="${x.ov?x.r:""}" placeholder="${fx(x.dflt)}" aria-label="Unit cost for ${esc(x.d)}">`;
-    const canEd = x => ed && !x.user && x.id;
+    const rowOn = x => !!(rowEd && rowEd.sid===S.id && rowEd.k===rowKey(x)), edx = x => ed || rowOn(x);
+    const canEd = x => edx(x) && !x.user && x.id;
     // Material rows: + inserts a row below, − removes the row (a generated row is kept in "Removed" so it can be restored).
     const KN = {m:"material", l:"labor", e:"equipment"};
-    const rowBtns = (x,kind) => { kind = kind||"m"; const nm = esc(x.d||x.name||""); return pro ? `<span class="rowbtns"><button type="button" class="rb" data-kind="${kind}" data-mins="${esc(x.id)}" title="Insert a ${KN[kind]} row below" aria-label="Insert a ${KN[kind]} row below ${nm}">+</button><button type="button" class="rb" data-kind="${kind}" data-mdel="${esc(x.id)}" title="Remove this row" aria-label="Remove ${nm}">−</button></span>` : ""; };
+    const rowBtns = (x,kind) => { kind = kind||"m"; const nm = esc(x.d||x.name||""); const can = (x.user || x.id) && x.rk!=="minor" && !ed;
+      const pen = !can ? "" : rowOn(x) ? `<button type="button" class="rb ok" data-rok="1" title="Keep the changes to this row (Enter)" aria-label="Keep changes to ${nm}">✓</button><button type="button" class="rb x" data-rx="1" title="Cancel: undo the changes to this row (Esc)" aria-label="Cancel changes to ${nm}">✕</button>`
+        : `<button type="button" class="rb pen" data-red="${esc(rowKey(x))}" title="Edit this row: name, quantity, unit, price${kind==="l"?", crew and output":""}" aria-label="Edit ${nm}">✎</button>`;
+      return pro ? `<span class="rowbtns">${pen}<button type="button" class="rb" data-kind="${kind}" data-mins="${esc(x.id)}" title="Insert a ${KN[kind]} row below" aria-label="Insert a ${KN[kind]} row below ${nm}">+</button><button type="button" class="rb" data-kind="${kind}" data-mdel="${esc(x.id)}" title="Remove this row" aria-label="Remove ${nm}">−</button></span>` : ""; };
     const LIST = {m:"matList", l:"labList", e:"eqList"};
     const removedRow = kind => { const rm = (S.removed||[]).filter(x => (x.kind||"m")===kind); return pro && rm.length ? `<tr class="removed"><td colspan="5"><span class="src">Removed from this scope: ${rm.map(x=>`${esc(x.d)} (${fx(x.q)} ${esc(x.u)})${x.rate?` <span class="ph">removed in Rates</span>`:` <button type="button" class="btn small" data-mrest="${esc(x.id)}">Restore</button>`}`).join(" · ")}</span></td></tr>` : ""; };
     const addBtn = kind => pro ? ` <button type="button" class="btn small" data-kind="${kind}" data-mins="" style="margin-left:8px">+ Add ${KN[kind]} row</button>` : "";
@@ -3319,8 +3374,8 @@ function calc(){
     const matRow = x => {
       const note = x.ov ? why(x) + (x.uWas ? `<span class="src ph">Unit changed from ${esc(x.uWas)}; check the unit cost</span>` : "")
         : x.user ? `<span class="src">${RATES[x.key] ? "Inserted from the rates list · "+esc(x.s) : "Added line · "+esc(x.s)}</span>` : srcCell(x);
-      if(ed && x.user) return `<tr class="ins"><td>${rowBtns(x)}${uIn(x,"d",x.d,"celltxt","Description")}${note}</td><td class="n">${uIn(x,"q",+(x.q).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(x,"u",x.u,"cellu","Unit")}</td><td class="n">${RATES[x.key]?fx(x.r):uIn(x,"r",x.r,"cell","Unit cost","number")}</td><td class="n">${fx(x.a)}</td></tr>`;
-      if(canEd(x)) return `<tr${x.ov?' class="ovr"':""}><td>${rowBtns(x)}${gIn(x,"d",x.d,x.dfltD,"celltxt","Description")}${note}${tools(x)}</td><td class="n">${gIn(x,"q",+(x.q).toFixed(4),+(x.dfltQ).toFixed(4),"cell","Quantity","number")}</td><td>${gIn(x,"un",x.u,x.dfltU,"cellu","Unit")}</td><td class="n">${rIn(x)}</td><td class="n">${fx(x.a)}</td></tr>`;
+      if(edx(x) && x.user) return `<tr class="ins${rowOn(x)?" rowed":""}"><td>${rowBtns(x)}${uIn(x,"d",x.d,"celltxt","Description")}${note}</td><td class="n">${uIn(x,"q",+(x.q).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(x,"u",x.u,"cellu","Unit")}</td><td class="n">${RATES[x.key]?fx(x.r):uIn(x,"r",x.r,"cell","Unit cost","number")}</td><td class="n">${fx(x.a)}</td></tr>`;
+      if(canEd(x)) return `<tr class="${x.ov?"ovr":""}${rowOn(x)?" rowed":""}"><td>${rowBtns(x)}${gIn(x,"d",x.d,x.dfltD,"celltxt","Description")}${note}${tools(x)}</td><td class="n">${gIn(x,"q",+(x.q).toFixed(4),+(x.dfltQ).toFixed(4),"cell","Quantity","number")}</td><td>${gIn(x,"un",x.u,x.dfltU,"cellu","Unit")}</td><td class="n">${rIn(x)}</td><td class="n">${fx(x.a)}</td></tr>`;
       return `<tr${x.ov?' class="ovr"':x.user?' class="ins"':""}><td>${rowBtns(x)}${esc(x.d)}${note}${tools(x)}</td><td class="n">${fx(x.q)}</td><td>${esc(x.u)}</td><td class="n">${fx(x.r)}</td><td class="n">${fx(x.a)}</td></tr>`;
     };
     let d = `<thead><tr><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n">Unit cost</th><th class="n">Amount</th></tr></thead><tbody><tr class="grp"><td colspan="5">A. Materials${addBtn("m")}</td></tr>`;
@@ -3335,17 +3390,17 @@ function calc(){
         const o = ovS[a.id]||{}, v = k => o[k]==null?"":o[k];
         const edit = canEd(a) && a.crew ? `<div class="ovgrid">${lIn(a,"f",v("f"),a.crew0.f,"Foreman","1")}${lIn(a,"s",v("s"),a.crew0.s,"Skilled","1")}${lIn(a,"u",v("u"),a.crew0.u,"Laborers","1")}${lIn(a,"out",v("out"),fx(a.out0),a.unit+"/day","any")}${lIn(a,"cc",v("cc"),fx(a.ccW),"₱ per team-day","0.01")}</div>` : "";
         const info = a.crew ? `${a.crewTxt} · ${fx(a.out)} ${a.unit}/day · team ₱${fx(a.crewCost)}/day${a.ccOv?" (entered)":""}` : a.pctLab ? a.crewTxt : `Added line, ${fx(a.dq)} ${esc(a.du)}`;
-        if(ed && a.user && !a.crew) return `<tr class="ins"><td>${rowBtns(a,"l")}${uIn(a,"d",a.name,"celltxt","Description","","l")}<span class="src">Added line</span></td><td class="n">${uIn(a,"q",+(+a.dq).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(a,"u",a.du,"cellu","Unit")}</td><td class="n">${uIn(a,"r",a.crewCost,"cell","Unit cost","number")}</td><td class="n">${fx(a.a)}</td></tr>`;
-        const nm = ed && a.user ? uIn(a,"d",a.name,"celltxt","Description","","l") : canEd(a) ? gIn(a,"d",a.name,a.nameWas||a.name,"celltxt","Description","","l") : esc(a.name);
+        if(edx(a) && a.user && !a.crew) return `<tr class="ins${rowOn(a)?" rowed":""}"><td>${rowBtns(a,"l")}${uIn(a,"d",a.name,"celltxt","Description","","l")}<span class="src">Added line</span></td><td class="n">${uIn(a,"q",+(+a.dq).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(a,"u",a.du,"cellu","Unit")}</td><td class="n">${uIn(a,"r",a.crewCost,"cell","Unit cost","number")}</td><td class="n">${fx(a.a)}</td></tr>`;
+        const nm = edx(a) && a.user ? uIn(a,"d",a.name,"celltxt","Description","","l") : canEd(a) ? gIn(a,"d",a.name,a.nameWas||a.name,"celltxt","Description","","l") : esc(a.name);
         const was = a.nameWas ? `<span class="src ph">Renamed from: ${esc(a.nameWas)}</span>` : "";
-        return `<tr${a.ov?' class="ovr"':a.user?' class="ins"':""}><td>${rowBtns(a,"l")}${nm}<span class="src">${info}</span>${was}${why(a)}${edit}${tools(a)}</td><td class="n">${fx(a.crew?a.days:a.dq)}</td><td>${a.crew?"labor days":esc(a.du)}</td><td class="n">${fx(a.crewCost)}</td><td class="n">${fx(a.a)}</td></tr>`;
+        return `<tr class="${a.ov?"ovr":a.user?"ins":""}${rowOn(a)?" rowed":""}"><td>${rowBtns(a,"l")}${nm}<span class="src">${info}</span>${was}${why(a)}${edit}${tools(a)}</td><td class="n">${fx(a.crew?a.days:a.dq)}</td><td>${a.crew?"labor days":esc(a.du)}</td><td class="n">${fx(a.crewCost)}</td><td class="n">${fx(a.a)}</td></tr>`;
       };
       d += `<tr class="grp"><td colspan="5">B. Labor${addBtn("l")}</td></tr>` + S.act.map(labRow).join("") + removedRow("l");
       d += `<tr class="sub"><td colspan="4">Subtotal, labor</td><td class="n">${fx(S.act.reduce((a,x)=>a+x.a,0))}</td></tr><tr class="grp"><td colspan="5">C. Equipment${addBtn("e")}</td></tr>`;
       const eqRow = x => {
         const note = (x.user ? '<span class="src">Added line</span>' : "") + why(x) + (x.uWas ? `<span class="src ph">Unit changed from ${esc(x.uWas)}; check the unit cost</span>` : "");
-        if(ed && x.user) return `<tr class="ins"><td>${rowBtns(x,"e")}${uIn(x,"d",x.d,"celltxt","Description","","e")}${note}</td><td class="n">${uIn(x,"q",+(+x.q).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(x,"u",x.u,"cellu","Unit")}</td><td class="n">${uIn(x,"r",x.r,"cell","Unit cost","number")}</td><td class="n">${fx(x.a)}</td></tr>`;
-        if(canEd(x) && x.rk!=="minor") return `<tr${x.ov?' class="ovr"':""}><td>${rowBtns(x,"e")}${gIn(x,"d",x.d,x.dfltD,"celltxt","Description","","e")}${note}${tools(x)}</td><td class="n">${gIn(x,"q",+(+x.q).toFixed(4),+(+x.dfltQ).toFixed(4),"cell","Quantity","number")}</td><td>${gIn(x,"un",x.u,x.dfltU,"cellu","Unit")}</td><td class="n">${rIn(x)}</td><td class="n">${fx(x.a)}</td></tr>`;
+        if(edx(x) && x.user) return `<tr class="ins${rowOn(x)?" rowed":""}"><td>${rowBtns(x,"e")}${uIn(x,"d",x.d,"celltxt","Description","","e")}${note}</td><td class="n">${uIn(x,"q",+(+x.q).toFixed(4),"cell","Quantity","number")}</td><td>${uIn(x,"u",x.u,"cellu","Unit")}</td><td class="n">${uIn(x,"r",x.r,"cell","Unit cost","number")}</td><td class="n">${fx(x.a)}</td></tr>`;
+        if(canEd(x) && x.rk!=="minor") return `<tr class="${x.ov?"ovr":""}${rowOn(x)?" rowed":""}"><td>${rowBtns(x,"e")}${gIn(x,"d",x.d,x.dfltD,"celltxt","Description","","e")}${note}${tools(x)}</td><td class="n">${gIn(x,"q",+(+x.q).toFixed(4),+(+x.dfltQ).toFixed(4),"cell","Quantity","number")}</td><td>${gIn(x,"un",x.u,x.dfltU,"cellu","Unit")}</td><td class="n">${rIn(x)}</td><td class="n">${fx(x.a)}</td></tr>`;
         return `<tr${x.ov?' class="ovr"':x.user?' class="ins"':""}><td>${rowBtns(x,"e")}${esc(x.d)}${note}${tools(x)}</td><td class="n">${fx(x.q)}</td><td>${esc(x.u)}</td><td class="n">${canEd(x)?rIn(x):fx(x.r)}</td><td class="n">${fx(x.a)}</td></tr>`;
       };
       d += S.eq.map(x => markNeed(eqRow(x), x)).join("") + removedRow("e");
@@ -3404,6 +3459,21 @@ $("detailSel").addEventListener("change", e => { state.active=e.target.value; re
 /* ======================= LINE OVERRIDES (input) ======================= */
 const OVNUM = new Set(["r","q","f","s","u","out","cc"]);
 const linesOf = sid => isCustom(sid) ? customOf(sid).lines : (state.scopes[sid].extra = state.scopes[sid].extra || []);
+/* one row at a time is edited; ✕ puts the scope's edits and added rows back to how they were when ✎ was pressed */
+let rowEd = null;
+const rowKey = x => x.user ? "u" + x.li : x.id;
+const rowSnap = sid => JSON.stringify({ovr:(state.ovr||{})[sid] || null, lines:linesOf(sid)});
+function rowCancel(){
+  if(!rowEd) return; const {sid, snap} = rowEd, s = JSON.parse(snap); rowEd = null;
+  state.ovr = state.ovr || {}; if(s.ovr) state.ovr[sid] = s.ovr; else delete state.ovr[sid];
+  const L = linesOf(sid); L.splice(0, L.length, ...s.lines); calc(); renderEditor(); renderScopeList(last.r);
+}
+function rowFocus(){ setTimeout(() => { const tr = document.querySelector("#dupaTable tr.rowed"); const el = tr && tr.querySelector("input:not([type=checkbox]),select"); if(el){ el.focus(); if(el.select) try { el.select(); } catch(e){} } }, 0); }
+$("dupaTable").addEventListener("keydown", e => {
+  if(!rowEd) return;
+  if(e.key==="Escape"){ e.preventDefault(); rowCancel(); }
+  else if(e.key==="Enter" && e.target.tagName==="INPUT" && !e.target.classList.contains("why")){ e.preventDefault(); e.target.blur(); setTimeout(() => { rowEd = null; calc(); }, 0); }
+});
 function newUid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 function setOv(sid, oid, k, v){
   state.ovr = state.ovr || {}; const m = state.ovr[sid] = state.ovr[sid] || {}, o = m[oid] = m[oid] || {};
@@ -3438,10 +3508,10 @@ $("dupaTable").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return; const sid = $("dupaTable").dataset.sid||state.active;
   const kind = b.dataset.kind || "m", listOf = S => !S ? [] : kind==="l" ? S.act : kind==="e" ? S.eq : S.mat;
   if(b.dataset.mins!==undefined){  // insert a row below this one (or at the end of its section)
-    const lines = linesOf(sid), S = last.r.scopes.find(s=>s.id===sid), L0 = listOf(S).filter(x => x.rk!=="minor");
+    const snap = rowSnap(sid), lines = linesOf(sid), S = last.r.scopes.find(s=>s.id===sid), L0 = listOf(S).filter(x => x.rk!=="minor");
     let after = b.dataset.mins; if(!after && L0.length) after = L0[L0.length-1].id;
     lines.push(kind==="l" ? {cat:"lab", uid:newUid(), d:"", q:1, u:"crew-day", r:0, after} : kind==="e" ? {cat:"eq", uid:newUid(), d:"", q:1, u:"day", r:0, after} : {cat:"mat", uid:newUid(), d:"", key:"", q:1, u:"pc", r:0, ls:0, after});
-    state.edLines = true; calc(); renderEditor();
+    rowEd = {sid, k:"u"+(lines.length-1), snap}; calc(); renderEditor();
     const rows = document.querySelectorAll('#dupaTable input[data-uk="d"]'), li = lines.length-1;
     const el = [...rows].find(r => +r.dataset.li===li); if(el) el.focus();
     return; }
@@ -3452,6 +3522,9 @@ $("dupaTable").addEventListener("click", e => {
     else setOv(sid, oid, "del", true);
     calc(); renderEditor(); return; }
   if(b.dataset.mrest!==undefined){ setOv(sid, b.dataset.mrest, "del", ""); calc(); return; }
+  if(b.dataset.red!==undefined){ rowEd = {sid, k:b.dataset.red, snap:rowSnap(sid)}; calc(); rowFocus(); return; }
+  if(b.dataset.rok!==undefined){ rowEd = null; calc(); return; }
+  if(b.dataset.rx!==undefined){ rowCancel(); return; }
   const oid = b.dataset.ovreset; if(oid===undefined) return;
   if(state.ovr && state.ovr[sid]){ delete state.ovr[sid][oid]; if(!Object.keys(state.ovr[sid]).length) delete state.ovr[sid]; }
   calc();
@@ -4558,7 +4631,7 @@ const TEMPLATES = [
   {k:"roof", n:"Roofing only", d:"Roof sheets, framing and metal works.", s:["roof","steel"]}];
 const DIA = {ftg:["ftgL","ftgR"], wftg:["wftg"], col:["colL","colR"], beam:["beamG","beamU"], slab:["slab"], stair:["stair"], sog:["sog"],
   chb:["wall"], pl:["plas"], dry:["dry"], ceil:["ceil"], paint:["plas"], flr:["flr"], wall:["tile"], wp:["wp"], dw:["door","win"],
-  roof:["roof"], steel:["truss"], acp:["acp"], elec:["elec"], elv:["cam"], plmb:["pipe","fix"], sdr:["tank"], fpro:["spk"], mech:["ac"],
+  roof:["roof"], steel:["truss","rail"], acp:["acp"], elec:["elec"], elv:["cam"], plmb:["pipe","fix"], sdr:["tank"], fpro:["spk"], mech:["ac"],
   wood:["cab"], cab:["cab"], ffe:["furn"], site:["site"], demo:["demo"]};
 function storeysOf(){
   const n = Math.round(+((state.sched||{}).storeys) || 1);
@@ -4566,7 +4639,8 @@ function storeysOf(){
   return Math.max(1, Math.min(20, n), upper ? 2 : 1);
 }
 /* Roof: "auto" follows the work chosen (Roofing ticked = pitched roof; otherwise a concrete roof deck when slabs are in the project). */
-const ROOF_T = [["auto","Automatic (from the work chosen)"],["pitch","Pitched roof (roofing sheets)"],["deck","Concrete roof deck"],["both","Roof deck with a roofed stair / partial roof"]];
+const ROOF_T = [["auto","Automatic (from the work chosen)"],["pitch","Pitched roof (roofing sheets)"],["deck","Concrete roof deck"],["both","Roof deck with a partial roof (e.g. roofed stair)"]];
+const roofPctOf = () => Math.max(10, Math.min(90, Math.round(+((state.sched||{}).roofPct) || 35)));
 function roofTypeOf(){
   const v = (state.sched||{}).roof || "auto"; return v!=="auto" ? v : roofAuto();
 }
@@ -4604,21 +4678,28 @@ function diagramSVG(id){
     ["plas",'<rect x="176" y="68" width="3" height="96"/>'],["plas",'<rect x="191" y="68" width="3" height="96"/>'],["wall",'<rect x="179" y="68" width="12" height="96"/>'],
     ["tile",'<rect x="194" y="126" width="20" height="38"/>'],["pipe",'<path d="M216 68V'+(k===0?176:170)+'"/>',1],["fix",'<rect x="200" y="146" width="16" height="8"/>'],
     ["furn",'<path d="M104 150H128M107 150V164M125 150V164"/>',1],
-    ...(k<n-1 || deck ? [["stair",`<polyline points="${st.join(" ")}"/>`,1]] : []),
+    ...(k<n-1 || deck ? [["stair",`<polyline points="${st.join(" ")}"/>`,1],
+      ["rail",'<path d="M222 148L287 44M227 156V140M247 124V108M267 92V76M287 60V44"/>',1]] : []),
+    ...(k>0 ? [["rail",'<path d="M224 144H286M224 160V144M245 160V144M266 160V144M286 160V144"/>',1]] : []),
     ["flr",'<rect x="65" y="160" width="230" height="4"/>']];
   let floors = "";
   for(let k=0;k<n;k++) floors += `<g transform="translate(0 ${-k*F})">${floor(k).map(P).join("")}${n>1?`<text x="68" y="${k===0?158:158}" class="flbl">${k===0?"Ground floor":ordinal(k+1)+" floor"}</text>`:""}</g>`;
   const roofParts = !deck
     ? [["wp",'<path d="M55 51H305"/>',1],["roof",'<polyline points="40,54 180,12 320,54"/>',1],
        ["truss",'<path d="M180 12V54M110 33L180 54M250 33L180 54M75 44L110 54M285 44L250 54"/>',1]]
-    : [["wall",'<rect x="55" y="38" width="6" height="16"/>'],["wall",'<rect x="299" y="38" width="6" height="16"/>'],
-       ["wp",'<path d="M61 52H299" stroke-width="2.5"/>',1],["elec",'<path d="M90 54V40M90 40h8"/>',1],
-       ...(rt==="both" ? [["wall",'<rect x="214" y="16" width="6" height="38"/>'],["wall",'<rect x="290" y="16" width="6" height="38"/>'],
-         ["truss",'<path d="M255 6V16M226 12L255 16M284 12L255 16"/>',1],["roof",'<polyline points="204,18 255,4 306,18"/>',1]] : [])];
+    : (() => { const pw = rt==="both" ? 250*roofPctOf()/100 : 0, xL = 305 - pw, deckR = rt==="both" ? xL : 305;
+        const posts = []; for(let x = 58; x <= deckR - 6; x += 30) posts.push(`M${x} 54V38`);
+        const out = [["wall",'<rect x="55" y="46" width="6" height="8"/>'],["wp",`<path d="M61 52H${deckR - (rt==="both" ? 0 : 6)}" stroke-width="2.5"/>`,1],
+          ["rail",`<path d="M58 38H${deckR - 3}${rt==="both" ? "" : "V54"}${posts.join("")}"/>`,1]];
+        if(rt==="both"){ const pk = 30 - Math.min(20, pw*0.16);
+          out.push(["wall",`<rect x="${xL}" y="30" width="5" height="24"/>`],["wall",'<rect x="300" y="30" width="5" height="24"/>'],
+            ["roof",`<polyline points="${xL-8},31 ${xL + pw/2},${pk} 313,31"/>`,1]); }
+        else out.push(["wall",'<rect x="299" y="46" width="6" height="8"/>']);
+        return out; })();
   const roof = `<g transform="translate(0 ${top})">${roofParts.map(P).join("")}${deck ? `<text x="68" y="48" class="flbl">Roof deck</text>` : ""}</g>`;
-  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name, y0 = top + (rt==="both" ? -2 : deck ? 28 : 4), h = 205 - y0;
+  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name, y0 = top + (rt==="both" ? 4 : deck ? 30 : 4), h = 205 - y0;
   return `<button type="button" class="diazoom" aria-label="Show the picture bigger or smaller"><svg class="dia" viewBox="0 ${y0} 360 ${h}" role="img" aria-label="${n}-storey building section with ${esc(nm)} highlighted"><path class="gnd" d="M0 170H360"/>${base.map(P).join("")}${floors}${roof}</svg></button>
-    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building" : "Specialty work: priced from your own breakdown"}${nAll>4 ? ` · ${nAll} floors (4 shown)` : n>1 ? ` · ${n} floors` : ""}${deck ? " · roof deck" : ""}${on.size < 30 ? ". Faded parts are not in this project" : ""}. <span class="phoneonly">Tap the picture to enlarge.</span></p>`;
+    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building" : "Specialty work: priced from your own breakdown"}${nAll>4 ? ` · ${nAll} floors (4 shown)` : n>1 ? ` · ${n} floors` : ""}${rt==="both" ? ` · roof deck, ${roofPctOf()}% roofed` : deck ? " · roof deck" : ""}${on.size < 30 ? ". Faded parts are not in this project" : ""}. <span class="phoneonly">Tap the picture to enlarge.</span></p>`;
 }
 const ordinal = n => n + (n%100>=11 && n%100<=13 ? "th" : ({1:"st",2:"nd",3:"rd"})[n%10] || "th");
 const wiz = {i:0};
@@ -4685,6 +4766,7 @@ function wizInfo(){
     ${f("owner","Owner / client")}${f("loc","Location","City, barangay")}${f("date","Date of estimate","","date")}
     <label><span class="lt">Number of floors${tipHTML("Storeys above ground, including the ground floor. Used for the building picture and the construction schedule.")}</span><input id="wizFloors" type="number" min="1" max="20" step="1" value="${storeysOf()}"></label>
     <label><span class="lt">Roof${tipHTML("A pitched roof uses roofing sheets on trusses. A roof deck is a flat concrete slab with parapet and waterproofing; price its slab under Suspended slabs and its waterproofing under Waterproofing.")}</span><select id="wizRoof">${ROOF_T.map(([v,l]) => `<option value="${v}"${((state.sched||{}).roof||"auto")===v?" selected":""}>${l}${v==="auto" ? ` (now: ${roofAuto()==="pitch" ? "pitched" : "roof deck"})` : ""}</option>`).join("")}</select></label>
+    ${roofTypeOf()==="both" ? `<label><span class="lt">Roofed part of the roof (%)${tipHTML("How much of the roof area has a roof over it, e.g. 25 for a roofed stair and laundry area. The rest is open roof deck.")}</span><input id="wizRoofPct" type="number" min="10" max="90" step="5" value="${roofPctOf()}"></label>` : ""}
     ${roofHint()}
     ${f("firm","Company or school (letterhead)","e.g. ABC Construction")}${f("prep","Prepared by","Your name")}
     <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
@@ -4743,6 +4825,7 @@ $("wizBody").addEventListener("change", e => {
   const el = e.target;
   if(el.dataset.winfo){ calc(); return; }
   if(el.id==="wizRoof"){ state.sched.roof = el.value; save(); wizRender(); return; }
+  if(el.id==="wizRoofPct"){ state.sched.roofPct = +el.value; state.sched.roofPct = roofPctOf(); save(); return; }
   if(el.id==="wizFloors"){ state.sched.storeys = Math.max(1, Math.min(20, Math.round(+el.value || 1))); syncSchedInputs(); calc(); return; }
   if(el.id==="wizJob"){ state.g.job = el.value; $("g_job").value = el.value; applyJob(); calc(); return; }
   if(el.dataset.wpick){ const sc = scState(el.dataset.wpick); if(sc){ sc.on = el.checked; el.closest("label").classList.toggle("on", el.checked); renderEditor(); calc(); wizRender(); } }
@@ -5287,6 +5370,30 @@ function numPad(root){ (root.querySelectorAll ? root : document).querySelectorAl
 numPad(document);
 new MutationObserver(ms => { for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.matches && n.matches('input[type="number"]') && !n.hasAttribute("inputmode")) n.setAttribute("inputmode","decimal"); else if(n.querySelector) numPad(n); } })
   .observe(document.body, {childList:true, subtree:true});
+
+/* ======================= r19: TILE PICKER ======================= */
+function tileMenu(tileEl){
+  const slot = +tileEl.dataset.slot, keys = tileKeys(); let m = $("tileMenu");
+  if(!m){ m = document.createElement("div"); m.id = "tileMenu"; m.className = "tilemenu"; m.setAttribute("role","menu"); document.body.appendChild(m);
+    m.addEventListener("click", e => { const b = e.target.closest("[data-tk]"); if(!b) return; const k = tileKeys(); k[+m.dataset.slot] = b.dataset.tk; ui.tiles = k; applyUi(); m.hidden = true; calc(); }); }
+  m.dataset.slot = slot;
+  m.innerHTML = `<p class="tmh">Show in this box:</p>` + TILE_OPTS.map(([k, l, d]) => `<button type="button" role="menuitemradio" aria-checked="${keys[slot]===k}" data-tk="${k}"${keys.includes(k) && keys[slot]!==k ? ' class="used"' : ""}><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join("");
+  const rc = tileEl.getBoundingClientRect(); m.hidden = false;
+  const w = Math.min(300, innerWidth - 16); m.style.width = w + "px";
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + "px";
+  const below = rc.bottom + 6, h = Math.min(m.scrollHeight, innerHeight * 0.6);
+  m.style.top = (below + h < innerHeight - 8 ? below : Math.max(8, rc.top - h - 6)) + "px"; m.style.maxHeight = h + "px";
+  const cur = m.querySelector('[aria-checked="true"]'); if(cur) cur.focus({preventScroll:true});
+}
+document.addEventListener("click", e => {
+  const tp = e.target.closest("#tiles .tile.pick"); if(tp){ e.stopPropagation(); tileMenu(tp); return; }
+  const tg = e.target.closest("#tiles .tile.go"); if(tg){ showWin(tg.dataset.go); save(); return; }
+  const m = $("tileMenu"); if(m && !m.hidden && !e.target.closest("#tileMenu")) m.hidden = true;
+});
+document.addEventListener("keydown", e => {
+  const el = e.target; if((e.key==="Enter" || e.key===" ") && el.closest && el.closest("#tiles .tile[role=button]")){ e.preventDefault(); el.click(); }
+  if(e.key==="Escape"){ const m = $("tileMenu"); if(m && !m.hidden) m.hidden = true; }
+});
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
