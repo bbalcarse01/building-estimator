@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.1.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.1.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -303,6 +303,34 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 .tpl b{display:block;font:700 14px var(--body);color:var(--ink)}
 .tpl span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .contbox{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--accent);border-radius:8px;padding:10px 12px;margin:8px 0}
+
+.flbl{font:600 7px var(--body);fill:var(--muted)}
+.diazoom{all:unset;display:block;width:100%;cursor:zoom-in}
+.diazoom:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phoneonly,.wjump,.wiznav .sm{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:700px){
+  body.guided .brand p{display:none}
+  body.guided header.top{padding:8px 12px;gap:8px}
+  body.guided .brand h1{font-size:18px}
+  .hdrtools{flex-basis:100%;max-width:none}
+  body.guided main{padding:10px 12px 0}
+  .wcrumbs{display:none}
+  .wjump{display:block;margin-top:6px}
+  .phoneonly{display:inline}
+  .wdia{padding:8px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 10px;align-items:start}
+  .wdia .diazoom{grid-row:1 / span 2}
+  .wdia .dia{max-height:120px}
+  .wdia .diacap{margin:0;font-size:11px}
+  .wdia .wlive{margin:0;font-size:12px}
+  .wdia.big{display:block}
+  .wdia.big .dia{max-height:none}
+  .wdia.big .diazoom{cursor:zoom-out}
+  .wiznav .lg{display:none}
+  .wiznav .sm{display:inline}
+  .wiznav{padding:8px 0;flex-wrap:nowrap}
+  .wiznav .btn{padding:9px 12px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -310,7 +338,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.1.0 (29 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.1.1 (29 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -4345,29 +4373,46 @@ const DIA = {ftg:["ftgL","ftgR"], wftg:["wftg"], col:["colL","colR"], beam:["bea
   chb:["wall"], pl:["plas"], dry:["dry"], ceil:["ceil"], paint:["plas"], flr:["flr"], wall:["tile"], wp:["wp"], dw:["door","win"],
   roof:["roof"], steel:["truss"], acp:["acp"], elec:["elec"], elv:["cam"], plmb:["pipe","fix"], sdr:["tank"], fpro:["spk"], mech:["ac"],
   wood:["cab"], cab:["cab"], ffe:["furn"], site:["site"], demo:["demo"]};
+function storeysOf(){
+  const n = Math.round(+((state.sched||{}).storeys) || 1);
+  const upper = SCOPES.some(d => state.scopes[d.id].on && (state.scopes[d.id].types||[]).some(x => x.lvl==="u"));
+  return Math.max(1, Math.min(20, n), upper ? 2 : 1);
+}
 function diagramSVG(id){
-  const hl = new Set(DIA[id] || []), st = []; let x = 222, y = 164; st.push(x+","+y);
+  const hl = new Set(DIA[id] || []), nAll = storeysOf(), n = Math.min(nAll, 4), F = 110, top = -(n-1)*F;
+  const P = ([k, el, ln]) => el.replace(/^<(\w+)/, `<$1 class="pt${ln?" ln":""}${hl.has(k)?" hl":""}"`);
+  const st = []; let x = 222, y = 164; st.push(x+","+y);
   for(let i=0;i<13;i++){ y -= 8; st.push(x+","+y); x += 5; st.push(x+","+y); }
-  const parts = [["site",'<path d="M0 170H40M320 170H360"/>',1],["site",'<circle cx="20" cy="152" r="10"/>'],
-    ["roof",'<polyline points="40,54 180,12 320,54"/>',1],["truss",'<path d="M180 12V54M110 33L180 54M250 33L180 54M75 44L110 54M285 44L250 54"/>',1],
-    ["slab",'<rect x="55" y="54" width="250" height="6"/>'],["wp",'<path d="M55 51H305"/>',1],["beamU",'<rect x="65" y="60" width="230" height="8"/>'],
-    ["colL",'<rect x="55" y="60" width="10" height="128"/>'],["colR",'<rect x="295" y="60" width="10" height="128"/>'],["acp",'<rect x="306" y="60" width="5" height="104"/>'],
+  // foundation and outside (drawn once)
+  const base = [["site",'<path d="M0 170H40M320 170H360"/>',1],["site",'<circle cx="20" cy="152" r="10"/>'],
+    ["sog",'<rect x="65" y="164" width="230" height="6"/>'],["beamG",'<rect x="65" y="171" width="230" height="6"/>'],
+    ["wftg",'<rect x="180" y="170" width="10" height="14"/>'],["wftg",'<rect x="170" y="184" width="30" height="8"/>'],
+    ["colL",'<rect x="55" y="170" width="10" height="18"/>'],["colR",'<rect x="295" y="170" width="10" height="18"/>'],
+    ["ftgL",'<rect x="38" y="188" width="44" height="10"/>'],["ftgR",'<rect x="278" y="188" width="44" height="10"/>'],
+    ["tank",'<rect x="324" y="178" width="30" height="16"/>'],["tank",'<path d="M296 176L324 184"/>',1]];
+  // one floor (ground-floor coordinates; upper floors are moved up by F)
+  const floor = (k) => [
+    ["slab",'<rect x="55" y="54" width="250" height="6"/>'],["beamU",'<rect x="65" y="60" width="230" height="8"/>'],
+    ["colL",'<rect x="55" y="60" width="10" height="110"/>'],["colR",'<rect x="295" y="60" width="10" height="110"/>'],["acp",'<rect x="306" y="60" width="5" height="104"/>'],
     ["ceil",'<path d="M65 78H295" stroke-dasharray="4 3"/>',1],["spk",'<path d="M130 78v5M175 78v5M265 78v5"/>',1],
     ["elec",'<path d="M100 68V80"/>',1],["elec",'<circle cx="100" cy="84" r="4"/>'],["ac",'<rect x="140" y="86" width="24" height="9"/>'],
     ["cam",'<rect x="282" y="72" width="9" height="6"/>'],["win",'<rect x="96" y="98" width="26" height="18"/>',1],["door",'<rect x="70" y="118" width="18" height="46"/>',1],
-    ["demo",'<path d="M128 100L172 160M172 100L128 160"/>',1],["dry",'<rect x="146" y="100" width="4" height="64"/>'],["cab",'<rect x="152" y="138" width="22" height="26"/>',1],
+    ...(k===0 ? [["demo",'<path d="M128 100L172 160M172 100L128 160"/>',1]] : []),
+    ["dry",'<rect x="146" y="100" width="4" height="64"/>'],["cab",'<rect x="152" y="138" width="22" height="26"/>',1],
     ["plas",'<rect x="176" y="68" width="3" height="96"/>'],["plas",'<rect x="191" y="68" width="3" height="96"/>'],["wall",'<rect x="179" y="68" width="12" height="96"/>'],
-    ["tile",'<rect x="194" y="126" width="20" height="38"/>'],["pipe",'<path d="M216 68V176"/>',1],["fix",'<rect x="200" y="146" width="16" height="8"/>'],
-    ["furn",'<path d="M104 150H128M107 150V164M125 150V164"/>',1],["stair",`<polyline points="${st.join(" ")}"/>`,1],
-    ["flr",'<rect x="65" y="160" width="230" height="4"/>'],["sog",'<rect x="65" y="164" width="230" height="6"/>'],["beamG",'<rect x="65" y="171" width="230" height="6"/>'],
-    ["wftg",'<rect x="180" y="170" width="10" height="14"/>'],["wftg",'<rect x="170" y="184" width="30" height="8"/>'],
-    ["ftgL",'<rect x="38" y="188" width="44" height="10"/>'],["ftgR",'<rect x="278" y="188" width="44" height="10"/>'],
-    ["tank",'<rect x="324" y="178" width="30" height="16"/>'],["tank",'<path d="M296 176L324 184"/>',1]];
-  const body = parts.map(([k, el, ln]) => el.replace(/^<(\w+)/, `<$1 class="pt${ln?" ln":""}${hl.has(k)?" hl":""}"`)).join("");
-  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name;
-  return `<svg class="dia" viewBox="0 0 360 205" role="img" aria-label="Building section with ${esc(nm)} highlighted"><path class="gnd" d="M0 170H360"/>${body}</svg>
-    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building." : "Specialty work: priced from your own breakdown."}</p>`;
+    ["tile",'<rect x="194" y="126" width="20" height="38"/>'],["pipe",'<path d="M216 68V'+(k===0?176:170)+'"/>',1],["fix",'<rect x="200" y="146" width="16" height="8"/>'],
+    ["furn",'<path d="M104 150H128M107 150V164M125 150V164"/>',1],
+    ...(k<n-1 ? [["stair",`<polyline points="${st.join(" ")}"/>`,1]] : []),
+    ["flr",'<rect x="65" y="160" width="230" height="4"/>']];
+  let floors = "";
+  for(let k=0;k<n;k++) floors += `<g transform="translate(0 ${-k*F})">${floor(k).map(P).join("")}${n>1?`<text x="68" y="${k===0?158:158}" class="flbl">${k===0?"Ground floor":ordinal(k+1)+" floor"}</text>`:""}</g>`;
+  const roof = `<g transform="translate(0 ${top})">${[["wp",'<path d="M55 51H305"/>',1],["roof",'<polyline points="40,54 180,12 320,54"/>',1],
+    ["truss",'<path d="M180 12V54M110 33L180 54M250 33L180 54M75 44L110 54M285 44L250 54"/>',1]].map(P).join("")}</g>`;
+  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name, y0 = top + 4, h = 205 - y0;
+  return `<button type="button" class="diazoom" aria-label="Show the picture bigger or smaller"><svg class="dia" viewBox="0 ${y0} 360 ${h}" role="img" aria-label="${n}-storey building section with ${esc(nm)} highlighted"><path class="gnd" d="M0 170H360"/>${base.map(P).join("")}${floors}${roof}</svg></button>
+    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building" : "Specialty work: priced from your own breakdown"}${nAll>4 ? ` · ${nAll} floors (4 shown)` : n>1 ? ` · ${n} floors` : ""}. <span class="phoneonly">Tap the picture to enlarge.</span></p>`;
 }
+const ordinal = n => n + (n%100>=11 && n%100<=13 ? "th" : ({1:"st",2:"nd",3:"rd"})[n%10] || "th");
 const wiz = {i:0};
 const edHome = $("editor").parentNode;
 function wizParkEditor(){ const e = $("editor"); if(e && e.parentNode!==edHome) edHome.appendChild(e); }
@@ -4382,13 +4427,14 @@ function wizRender(){
   const pct = steps.length>1 ? Math.round(wiz.i/(steps.length-1)*100) : 0;
   $("wizHead").innerHTML = `<div class="wprog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
     <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${pct}% done</p>
+    <label class="wjump"><span class="sr">Go to step</span><select id="wizJump">${steps.map((s,j) => `<option value="${j}"${j===wiz.i?" selected":""}>${j+1}. ${esc(s.n)}${j<wiz.i?" ✓":""}</option>`).join("")}</select></label>
     <ol class="wcrumbs">${steps.map((s,j) => `<li><button type="button" data-wgo="${j}" class="${j===wiz.i?"cur":j<wiz.i?"done":""}" title="${esc(s.n)}" aria-label="Step ${j+1}: ${esc(s.n)}">${j+1}</button></li>`).join("")}</ol>`;
   $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : wizScope(st);
   if(st.k==="sc"){ state.active = st.id; renderEditor(); $("wizEd").appendChild($("editor")); wizLive(last && last.r); save(); }
   const next = steps[wiz.i+1];
   $("wizNav").innerHTML = `<button type="button" class="btn" id="wizBack"${wiz.i===0?" disabled":""}>← Back</button>
-    ${st.k==="sc" ? `<button type="button" class="btn" id="wizSkip" title="Take this work out of the project and go to the next step">Not in this project: remove it</button>` : ""}
-    <button type="button" class="btn primary" id="wizNext">${!next ? "See the full report (expert view)" : "Next: " + esc(next.n) + " →"}</button>`;
+    ${st.k==="sc" ? `<button type="button" class="btn" id="wizSkip" title="Take this work out of the project and go to the next step"><span class="lg">Not in this project: remove it</span><span class="sm">Remove</span></button>` : ""}
+    <button type="button" class="btn primary" id="wizNext">${!next ? "Full report" : `Next<span class="lg">: ${esc(next.n)}</span> →`}</button>`;
 }
 function wizScope(st){
   return `<div class="wscope"><div class="wdia">${diagramSVG(st.id)}<div id="wizLive" class="wlive"></div></div><div id="wizEd"></div></div>`;
@@ -4414,6 +4460,7 @@ function wizInfo(){
   return `<div class="panel"><h2>Project details</h2><p class="hint" style="margin-top:0">These print on your Excel and PDF reports. You can change them anytime.</p>
     <div class="grid2"><label><span class="lt">Project name</span><input id="wizName" value="${esc((state.proj && state.proj.name) || "")}" placeholder="e.g. Two-storey residence, Antipolo"></label>
     ${f("owner","Owner / client")}${f("loc","Location","City, barangay")}${f("date","Date of estimate","","date")}
+    <label><span class="lt">Number of floors${tipHTML("Storeys above ground, including the ground floor. Used for the building picture and the construction schedule.")}</span><input id="wizFloors" type="number" min="1" max="20" step="1" value="${storeysOf()}"></label>
     ${f("firm","Company or school (letterhead)","e.g. ABC Construction")}${f("prep","Prepared by","Your name")}
     <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
       <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
@@ -4446,6 +4493,8 @@ function wizReview(){
 }
 function wizGo(i){ wiz.i = i; wizRender(); window.scrollTo(0,0); }
 $("wizHead").addEventListener("click", e => { const b = e.target.closest("[data-wgo]"); if(b) wizGo(+b.dataset.wgo); });
+$("wizHead").addEventListener("change", e => { if(e.target.id==="wizJump") wizGo(+e.target.value); });
+$("wizBody").addEventListener("click", e => { const z = e.target.closest(".diazoom"); if(z) z.closest(".wdia").classList.toggle("big"); });
 $("wizNav").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return; const steps = wizSteps(), st = steps[wiz.i];
   if(b.id==="wizBack") return wizGo(wiz.i-1);
@@ -4460,6 +4509,7 @@ $("wizBody").addEventListener("input", e => {
 $("wizBody").addEventListener("change", e => {
   const el = e.target;
   if(el.dataset.winfo){ calc(); return; }
+  if(el.id==="wizFloors"){ state.sched.storeys = Math.max(1, Math.min(20, Math.round(+el.value || 1))); syncSchedInputs(); calc(); return; }
   if(el.id==="wizJob"){ state.g.job = el.value; $("g_job").value = el.value; applyJob(); calc(); return; }
   if(el.dataset.wpick){ const sc = scState(el.dataset.wpick); if(sc){ sc.on = el.checked; el.closest("label").classList.toggle("on", el.checked); renderEditor(); calc(); wizRender(); } }
 });
