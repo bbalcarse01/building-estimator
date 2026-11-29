@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.3.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.3.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -282,6 +282,8 @@ body.guided main,body.guided footer{grid-column:1 / -1}
 .dia .gnd{stroke:var(--ink);stroke-width:1.5;fill:none}
 .dia .hl{fill:var(--accent);stroke:var(--accent-ink);opacity:1}
 .dia .ln.hl{fill:none;stroke:var(--accent);stroke-width:3}
+.dia .pt.off{opacity:.14;stroke-dasharray:2 2}
+.dia .ln.off{opacity:.14}
 .pickgrp{border:1px solid var(--rule);border-radius:8px;padding:8px 12px 10px;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .pickgrp legend{font:700 12px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 4px}
 label.pick{display:inline-flex;align-items:center;gap:6px;font:600 13.5px var(--body);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer;background:var(--sheet)}
@@ -454,7 +456,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.3.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.3.1 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -4563,9 +4565,24 @@ function storeysOf(){
   const upper = SCOPES.some(d => state.scopes[d.id].on && (state.scopes[d.id].types||[]).some(x => x.lvl==="u"));
   return Math.max(1, Math.min(20, n), upper ? 2 : 1);
 }
+/* Roof: "auto" follows the work chosen (Roofing ticked = pitched roof; otherwise a concrete roof deck when slabs are in the project). */
+const ROOF_T = [["auto","Automatic (from the work chosen)"],["pitch","Pitched roof (roofing sheets)"],["deck","Concrete roof deck"],["both","Roof deck with a roofed stair / partial roof"]];
+function roofTypeOf(){
+  const v = (state.sched||{}).roof || "auto"; return v!=="auto" ? v : roofAuto();
+}
+function roofAuto(){
+  const on = id => !!(state.scopes[id] && state.scopes[id].on);
+  return on("roof") || on("steel") ? "pitch" : on("slab") ? "deck" : "pitch";
+}
+/* parts of the picture that belong to work in this project */
+function diaOnParts(){
+  const s = new Set();
+  for(const [id, parts] of Object.entries(DIA)){ const sc = state.scopes[id]; if(sc && sc.on && (tier!=="free" || FREE_SCOPES.has(id))) parts.forEach(p => s.add(p)); }
+  return s;
+}
 function diagramSVG(id){
-  const hl = new Set(DIA[id] || []), nAll = storeysOf(), n = Math.min(nAll, 4), F = 110, top = -(n-1)*F;
-  const P = ([k, el, ln]) => el.replace(/^<(\w+)/, `<$1 class="pt${ln?" ln":""}${hl.has(k)?" hl":""}"`);
+  const hl = new Set(DIA[id] || []), on = diaOnParts(), nAll = storeysOf(), n = Math.min(nAll, 4), F = 110, top = -(n-1)*F, rt = roofTypeOf(), deck = rt==="deck" || rt==="both";
+  const P = ([k, el, ln]) => el.replace(/^<(\w+)/, `<$1 class="pt${ln?" ln":""}${hl.has(k)?" hl":on.has(k)?"":" off"}"`);
   const st = []; let x = 222, y = 164; st.push(x+","+y);
   for(let i=0;i<13;i++){ y -= 8; st.push(x+","+y); x += 5; st.push(x+","+y); }
   // foundation and outside (drawn once)
@@ -4587,15 +4604,21 @@ function diagramSVG(id){
     ["plas",'<rect x="176" y="68" width="3" height="96"/>'],["plas",'<rect x="191" y="68" width="3" height="96"/>'],["wall",'<rect x="179" y="68" width="12" height="96"/>'],
     ["tile",'<rect x="194" y="126" width="20" height="38"/>'],["pipe",'<path d="M216 68V'+(k===0?176:170)+'"/>',1],["fix",'<rect x="200" y="146" width="16" height="8"/>'],
     ["furn",'<path d="M104 150H128M107 150V164M125 150V164"/>',1],
-    ...(k<n-1 ? [["stair",`<polyline points="${st.join(" ")}"/>`,1]] : []),
+    ...(k<n-1 || deck ? [["stair",`<polyline points="${st.join(" ")}"/>`,1]] : []),
     ["flr",'<rect x="65" y="160" width="230" height="4"/>']];
   let floors = "";
   for(let k=0;k<n;k++) floors += `<g transform="translate(0 ${-k*F})">${floor(k).map(P).join("")}${n>1?`<text x="68" y="${k===0?158:158}" class="flbl">${k===0?"Ground floor":ordinal(k+1)+" floor"}</text>`:""}</g>`;
-  const roof = `<g transform="translate(0 ${top})">${[["wp",'<path d="M55 51H305"/>',1],["roof",'<polyline points="40,54 180,12 320,54"/>',1],
-    ["truss",'<path d="M180 12V54M110 33L180 54M250 33L180 54M75 44L110 54M285 44L250 54"/>',1]].map(P).join("")}</g>`;
-  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name, y0 = top + 4, h = 205 - y0;
+  const roofParts = !deck
+    ? [["wp",'<path d="M55 51H305"/>',1],["roof",'<polyline points="40,54 180,12 320,54"/>',1],
+       ["truss",'<path d="M180 12V54M110 33L180 54M250 33L180 54M75 44L110 54M285 44L250 54"/>',1]]
+    : [["wall",'<rect x="55" y="38" width="6" height="16"/>'],["wall",'<rect x="299" y="38" width="6" height="16"/>'],
+       ["wp",'<path d="M61 52H299" stroke-width="2.5"/>',1],["elec",'<path d="M90 54V40M90 40h8"/>',1],
+       ...(rt==="both" ? [["wall",'<rect x="214" y="16" width="6" height="38"/>'],["wall",'<rect x="290" y="16" width="6" height="38"/>'],
+         ["truss",'<path d="M255 6V16M226 12L255 16M284 12L255 16"/>',1],["roof",'<polyline points="204,18 255,4 306,18"/>',1]] : [])];
+  const roof = `<g transform="translate(0 ${top})">${roofParts.map(P).join("")}${deck ? `<text x="68" y="48" class="flbl">Roof deck</text>` : ""}</g>`;
+  const nm = isCustom(id) ? ((customOf(id)||{}).name || "Specialty works") : SCOPE_BY[id].name, y0 = top + (rt==="both" ? -2 : deck ? 28 : 4), h = 205 - y0;
   return `<button type="button" class="diazoom" aria-label="Show the picture bigger or smaller"><svg class="dia" viewBox="0 ${y0} 360 ${h}" role="img" aria-label="${n}-storey building section with ${esc(nm)} highlighted"><path class="gnd" d="M0 170H360"/>${base.map(P).join("")}${floors}${roof}</svg></button>
-    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building" : "Specialty work: priced from your own breakdown"}${nAll>4 ? ` · ${nAll} floors (4 shown)` : n>1 ? ` · ${n} floors` : ""}. <span class="phoneonly">Tap the picture to enlarge.</span></p>`;
+    <p class="diacap">${hl.size ? "Highlighted: where this work is in the building" : "Specialty work: priced from your own breakdown"}${nAll>4 ? ` · ${nAll} floors (4 shown)` : n>1 ? ` · ${n} floors` : ""}${deck ? " · roof deck" : ""}${on.size < 30 ? ". Faded parts are not in this project" : ""}. <span class="phoneonly">Tap the picture to enlarge.</span></p>`;
 }
 const ordinal = n => n + (n%100>=11 && n%100<=13 ? "th" : ({1:"st",2:"nd",3:"rd"})[n%10] || "th");
 const wiz = {i:0};
@@ -4661,11 +4684,22 @@ function wizInfo(){
     <div class="grid2"><label><span class="lt">Project name</span><input id="wizName" value="${esc((state.proj && state.proj.name) || "")}" placeholder="e.g. Two-storey residence, Antipolo"></label>
     ${f("owner","Owner / client")}${f("loc","Location","City, barangay")}${f("date","Date of estimate","","date")}
     <label><span class="lt">Number of floors${tipHTML("Storeys above ground, including the ground floor. Used for the building picture and the construction schedule.")}</span><input id="wizFloors" type="number" min="1" max="20" step="1" value="${storeysOf()}"></label>
+    <label><span class="lt">Roof${tipHTML("A pitched roof uses roofing sheets on trusses. A roof deck is a flat concrete slab with parapet and waterproofing; price its slab under Suspended slabs and its waterproofing under Waterproofing.")}</span><select id="wizRoof">${ROOF_T.map(([v,l]) => `<option value="${v}"${((state.sched||{}).roof||"auto")===v?" selected":""}>${l}${v==="auto" ? ` (now: ${roofAuto()==="pitch" ? "pitched" : "roof deck"})` : ""}</option>`).join("")}</select></label>
+    ${roofHint()}
     ${f("firm","Company or school (letterhead)","e.g. ABC Construction")}${f("prep","Prepared by","Your name")}
     <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
       <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
       <option value="pnon"${state.g.job==="pnon"?" selected":""}>Private client, non-VAT contractor</option>
       <option value="gov"${state.g.job==="gov"?" selected":""}${tier!=="pro"?" disabled":""}>Government project (approved budget, ABC)</option></select></label></div></div>`;
+}
+/* what to tick for the chosen roof, so the estimate matches the picture */
+function roofHint(){
+  const rt = roofTypeOf(), on = id => !!(state.scopes[id] && state.scopes[id].on), tips = [];
+  if(rt==="deck"){ if(on("roof")) tips.push("Roofing is still ticked; untick it in step 2 if the whole roof is a concrete deck."); }
+  if(rt==="deck" || rt==="both"){ if(!on("slab")) tips.push("Tick Suspended slabs and add the roof deck slab."); else tips.push("Add the roof deck slab as a row in Suspended slabs.");
+    if(!on("wp")) tips.push("Tick Waterproofing for the roof deck."); }
+  if((rt==="pitch" || rt==="both") && !on("roof")) tips.push("Tick Roofing in step 2 to price the roof sheets.");
+  return tips.length ? `<p class="hint roofhint" style="grid-column:1/-1;margin:0">${tips.map(esc).join(" ")}</p>` : "";
 }
 function wizPick(){
   const row = id => { const d = SCOPE_BY[id], sc = state.scopes[id], lock = tier==="free" && !FREE_SCOPES.has(id);
@@ -4708,6 +4742,7 @@ $("wizBody").addEventListener("input", e => {
 $("wizBody").addEventListener("change", e => {
   const el = e.target;
   if(el.dataset.winfo){ calc(); return; }
+  if(el.id==="wizRoof"){ state.sched.roof = el.value; save(); wizRender(); return; }
   if(el.id==="wizFloors"){ state.sched.storeys = Math.max(1, Math.min(20, Math.round(+el.value || 1))); syncSchedInputs(); calc(); return; }
   if(el.id==="wizJob"){ state.g.job = el.value; $("g_job").value = el.value; applyJob(); calc(); return; }
   if(el.dataset.wpick){ const sc = scState(el.dataset.wpick); if(sc){ sc.on = el.checked; el.closest("label").classList.toggle("on", el.checked); renderEditor(); calc(); wizRender(); } }
