@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "text message (SMS) to 0915 273 9116", "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "", "telegram": "", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": ""}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -324,7 +324,14 @@ input.cellu{max-width:84px;padding:3px 6px;font:400 13px var(--body)}
     <button type="button" class="btn small" id="setClear">Clear my rate edits and line overrides</button>
   </div>
   <p class="hint" id="setMsg"></p>
-  <div class="actions" id="relLinks" hidden style="margin-top:10px"><button type="button" class="btn small" id="fbBtn">Send feedback</button><a class="btn small" href="terms.html" target="_blank" rel="noopener">Terms of use</a><a class="btn small" href="privacy.html" target="_blank" rel="noopener">Privacy</a></div>
+  <div id="relLinks" hidden>
+    <h3>Feedback and help</h3>
+    <p class="hint" style="margin-top:0">Tell us what works, what's missing, or what went wrong. Only the app version and your plan are sent with the form; your projects never leave your device.</p>
+    <div class="actions"><button type="button" class="btn small primary" id="fbBtn">Give feedback</button></div>
+    <p class="hint" id="fbMsg"></p>
+    <div class="actions" id="fbContacts" hidden></div>
+    <div class="actions" style="margin-top:10px"><a class="btn small" href="terms.html" target="_blank" rel="noopener">Terms of use</a><a class="btn small" href="privacy.html" target="_blank" rel="noopener">Privacy</a></div>
+  </div>
   <p class="hint">Project and schedule defaults (job type, markups, bar length, waste, pace, work week, holidays, weather allowance) stay on the Estimate and Schedule windows, where each job is set. Settings are saved in this browser.</p>
 </div>
 
@@ -4001,6 +4008,20 @@ async function applyLicense(key, quiet){
   if(!quiet) $("licMsg").textContent = o.expired ? "This key has expired." : `Activated: ${tierName(o.t)}. Thank you!`;
   return true;
 }
+// contact apps from release-config pay.contacts: {messenger, telegram, whatsapp, viber, email}
+// (usernames or numbers; empty ones are hidden)
+function contactLinks(){
+  const c = (REL.pay && REL.pay.contacts) || {}, out = [];
+  const digits = v => String(v).replace(/\D/g, "").replace(/^0/, "63");
+  const user = v => String(v).trim().replace(/^@/, "").replace(/^https?:\/\/[^/]+\//, "");
+  if(c.messenger) out.push(["Messenger", "https://m.me/" + encodeURIComponent(user(c.messenger))]);
+  if(c.telegram)  out.push(["Telegram",  "https://t.me/" + encodeURIComponent(user(c.telegram))]);
+  if(c.whatsapp)  out.push(["WhatsApp",  "https://wa.me/" + digits(c.whatsapp)]);
+  if(c.viber)     out.push(["Viber",     "viber://chat?number=%2B" + digits(c.viber)]);
+  if(c.email)     out.push(["Email",     "mailto:" + String(c.email).trim()]);
+  return out;
+}
+const contactHtml = () => contactLinks().map(([n, u]) => `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
 function renderBuy(){
   const P = REL.prices || {}, pay = REL.pay || {}, has = pay.gcashNumber && pay.gcashName;
   // prices: {basic:{month, year}, pro:{month, year}} (a plain number/string is read as the annual price)
@@ -4016,7 +4037,7 @@ function renderBuy(){
     <h3>How to pay (GCash)</h3>
     ${has ? `<ol class="notes">
       <li>Send the amount by GCash to <b>${esc(pay.gcashName)}</b>, <b>${esc(pay.gcashNumber)}</b>.</li>
-      <li>Send us your <b>full name</b>, <b>email</b>, the <b>plan</b> (Basic or Pro, monthly or annual) and the <b>GCash reference number</b>${pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}` : ""}.</li>
+      <li>Send a <b>screenshot of your GCash receipt</b> with your <b>full name</b>, <b>email</b> and the <b>plan</b> (Basic or Pro, monthly or annual)${contactLinks().length ? `, through any of these:<div class="actions" style="margin-top:6px">${contactHtml()}</div>` : (pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}.` : ".")}</li>
       <li>You'll receive your license key${pay.turnaround ? ` ${esc(pay.turnaround)}` : ""}. Paste it in Settings → License → Activate.</li></ol>`
     : `<p class="hint">Payment details will be posted here soon.</p>`}
     <p class="hint">The key works on this device's browser; you can activate it on your other devices too. Your projects never leave your device.</p>`;
@@ -4032,7 +4053,12 @@ if(STANDALONE){
   $("buyClose").addEventListener("click", () => buyOpen(false));
   document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("buyPop").hidden) buyOpen(false); });
   $("fbBtn").addEventListener("click", () => {
-    if(!REL.feedbackUrl){ $("setMsg").textContent = "The feedback form will be available soon."; return; }
+    if(!REL.feedbackUrl){
+      const box = $("fbContacts"), links = contactHtml();
+      box.innerHTML = links; box.hidden = !links;
+      $("fbMsg").textContent = links ? "The feedback form is coming soon. For now, message us through any of these:" : "The feedback form will be available soon.";
+      return;
+    }
     // only the app version and plan are passed; never project data
     const u = REL.feedbackUrl.replace("{version}", encodeURIComponent(REL.version||"")).replace("{tier}", encodeURIComponent(tierName(tier)));
     window.open(u, "_blank", "noopener");
