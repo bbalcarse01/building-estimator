@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -3977,6 +3977,8 @@ $("setPdf").addEventListener("click", () => { $("pdfBtn").click(); $("setMsg").t
    the public key; nothing is sent anywhere. No key, an invalid key or an expired key = Free tier; projects are never touched. */
 const REL = window.EST_RELEASE || null, STANDALONE = !!REL, LIC_KEY = "estimator-license";
 let lic = null;
+// free beta: release-config beta {until:"YYYY-MM-DD"} gives everyone Pro, no key, until that date (inclusive)
+const BETA = !!(REL && REL.beta && REL.beta.until && new Date().toISOString().slice(0,10) <= REL.beta.until);
 const b64uDec = s => { s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; const bin = atob(s), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); return u; };
 async function checkLicense(key){
   try {
@@ -3995,6 +3997,7 @@ const longDate = d => new Date(d+"T00:00:00").toLocaleDateString("en-PH",{day:"n
 function licUi(){
   if(!STANDALONE) return;
   const st = $("licStat");
+  if(BETA){ st.innerHTML = `<b>Free beta</b> · every feature is unlocked, no license needed, until ${longDate(REL.beta.until)}. Please tell us what to improve with <b>Give feedback</b> below.`; $("licDel").hidden = true; $("tierBadge").textContent = "Beta"; return; }
   if(lic && !lic.expired){ st.innerHTML = `<b>${tierName(lic.t)}</b> · licensed to ${esc(lic.n)}${lic.x ? ` · valid until ${longDate(lic.x)}` : " · no expiry"}`; }
   else if(lic && lic.expired){ st.innerHTML = `Your ${tierName(lic.t)} license expired on ${longDate(lic.x)}. You're on <b>Free</b>; your projects are safe. Renew to unlock everything again.`; }
   else st.innerHTML = `You're on <b>Free</b>: the calculator for structural and masonry scopes. A license unlocks all scopes, Summary, Excel and PDF export (Basic), plus Rates, Schedule and government jobs (Pro).`;
@@ -4060,7 +4063,7 @@ if(STANDALONE){
       return;
     }
     // only the app version and plan are passed; never project data
-    const u = REL.feedbackUrl.replace("{version}", encodeURIComponent(REL.version||"")).replace("{tier}", encodeURIComponent(tierName(tier)));
+    const u = REL.feedbackUrl.replace("{version}", encodeURIComponent(REL.version||"")).replace("{tier}", encodeURIComponent(BETA ? "Beta" : tierName(tier)));
     window.open(u, "_blank", "noopener");
   });
   // locked panels offer the license
@@ -4069,9 +4072,10 @@ if(STANDALONE){
 /* ======================= START ======================= */
 if(!scState(state.active)) state.active = "ftg";
 document.querySelectorAll("[data-g]").forEach(el => el.value = state.g[el.dataset.g]);
-if(STANDALONE) tier = "free";
+if(STANDALONE) tier = BETA ? "pro" : "free";
+if(BETA){ $("licKey").parentElement.hidden = true; $("licBuy").hidden = true; }
 syncSchedInputs(); applyJob(); renderRates(); renderEditor(); setTier(tier); renderGR(); renderCmwpi();
-if(STANDALONE){ licUi(); let k = null; try { k = localStorage.getItem(LIC_KEY); } catch(e){} if(k) applyLicense(k, true); }
+if(STANDALONE){ licUi(); let k = null; try { k = localStorage.getItem(LIC_KEY); } catch(e){} if(k && !BETA) applyLicense(k, true); }
 showWin(location.hash.slice(1) || state.win || "scope");
 window.addEventListener("storage", e => { if(e.key!==STORE_KEY) return; const s = loadSaved(); if(!s) return;
   const w = state.win; state = s; state.win = w; tier = STANDALONE ? tier : ["free","basic","pro"].includes(state.tier) ? state.tier : tier;
