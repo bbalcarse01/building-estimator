@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.4.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.5.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -471,6 +471,14 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 .tilemenu button[aria-checked="true"]{background:var(--sel);box-shadow:inset 3px 0 var(--accent)}
 .tilemenu button.used b::after{content:" · in another box";font-weight:400;font-size:11px;color:var(--muted)}
 @media (max-width:700px){ .rowbtns .rb{min-width:34px;min-height:34px} }
+
+/* r20 */
+.btn.icon{padding:0 9px;display:inline-grid;place-items:center;min-width:38px}
+.btn.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.icon:disabled{opacity:.35;cursor:default}
+.histtoast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--sheet);padding:7px 14px;border-radius:99px;font:600 13px var(--body);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.histtoast[hidden]{display:none}
+@media (max-width:700px){ .btn.icon{min-width:40px;padding:0 8px} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -478,7 +486,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.4.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.5.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -487,6 +495,8 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   </div>
   <div class="proj">
     <label for="projName" class="sr">Project name</label><input id="projName" placeholder="Project name" aria-label="Project name">
+    <button type="button" class="btn icon" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button type="button" class="btn icon" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     <button type="button" class="btn primary" id="projSave" title="Save this project (Ctrl+S)">Save</button>
     <button type="button" class="btn" id="projBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="projPop">Projects</button>
     <span class="pstat" id="projStat" aria-live="polite"></span>
@@ -5394,6 +5404,55 @@ document.addEventListener("keydown", e => {
   const el = e.target; if((e.key==="Enter" || e.key===" ") && el.closest && el.closest("#tiles .tile[role=button]")){ e.preventDefault(); el.click(); }
   if(e.key==="Escape"){ const m = $("tileMenu"); if(m && !m.hidden) m.hidden = true; }
 });
+
+/* ======================= r20: UNIVERSAL UNDO / REDO =======================
+   Every change to the project (inputs, scopes, rows, rates, fee, schedule, billing) is kept as a snapshot.
+   Quick typing in one field becomes one step. Window, wizard step, tier and save status are not undone.
+   Opening or starting another project starts a fresh history. The firm logo is kept as it is. */
+const HIST_MAX = 80, HIST_SKIP = ["win","active","edLines","tier","tierV2","proj","demo"];
+const hist = {past:[], future:[], cur:null, t:0, busy:false};
+function histSnap(){ const c = {...state}; for(const k of HIST_SKIP) delete c[k];
+  if(c.info && c.info.logo){ c.info = {...c.info}; delete c.info.logo; delete c.info.logoW; delete c.info.logoH; }
+  return JSON.stringify(c); }
+function histUi(){ $("undoBtn").disabled = !hist.past.length; $("redoBtn").disabled = !hist.future.length;
+  $("undoBtn").title = hist.past.length ? `Undo (Ctrl+Z) · ${hist.past.length} step${hist.past.length>1?"s":""}` : "Nothing to undo";
+  $("redoBtn").title = hist.future.length ? `Redo (Ctrl+Y) · ${hist.future.length} step${hist.future.length>1?"s":""}` : "Nothing to redo"; }
+function histCommit(){ clearTimeout(hist.t); hist.t = 0; if(hist.busy) return; const s = histSnap();
+  if(hist.cur === null){ hist.cur = s; return; }
+  if(s === hist.cur) return;
+  hist.past.push(hist.cur); if(hist.past.length > HIST_MAX) hist.past.shift(); hist.cur = s; hist.future = []; histUi(); }
+function histTick(){ if(hist.busy) return; clearTimeout(hist.t); hist.t = setTimeout(histCommit, 500); }
+function histReset(){ clearTimeout(hist.t); hist.t = 0; hist.past = []; hist.future = []; hist.cur = histSnap(); histUi(); }
+function histApply(snap){
+  hist.busy = true; rowEd = null;
+  const keep = {}; for(const k of HIST_SKIP) if(state[k] !== undefined) keep[k] = state[k];
+  const logo = state.info && state.info.logo ? {logo:state.info.logo, logoW:state.info.logoW, logoH:state.info.logoH} : null;
+  const s = JSON.parse(snap); state = {...s, ...keep}; if(logo){ state.info = {...(state.info||{}), ...logo}; }
+  if(!scState(state.active)) state.active = "ftg";
+  const tierNow = tier;
+  document.querySelectorAll("[data-g]").forEach(el => el.value = state.g[el.dataset.g] ?? "");
+  syncSchedInputs(); applyJob(); renderRates(); renderEditor(); renderGR(); setTier(tierNow); syncInfo(); projUi();
+  if(document.body.classList.contains("guided")) wizRender(); else showWin(state.win || "scope");
+  hist.cur = histSnap(); hist.busy = false; histUi();
+}
+function histMsg(txt){ let b = $("histToast"); if(!b){ b = document.createElement("div"); b.id = "histToast"; b.className = "histtoast"; b.setAttribute("role","status"); document.body.appendChild(b); }
+  b.textContent = txt; b.hidden = false; clearTimeout(b._t); b._t = setTimeout(() => { b.hidden = true; }, 1600); }
+function undo(){ if(hist.t) histCommit(); if(!hist.past.length) return histMsg("Nothing to undo");
+  hist.future.push(hist.cur); histApply(hist.past.pop()); histMsg(`Undone · ${hist.past.length} more step${hist.past.length===1?"":"s"} back`); }
+function redo(){ if(hist.t) histCommit(); if(!hist.future.length) return histMsg("Nothing to redo");
+  hist.past.push(hist.cur); histApply(hist.future.pop()); histMsg("Redone"); }
+{ const _sv = save; save = function(){ _sv(); histTick(); }; }
+{ const _op = projOpenState; projOpenState = function(s, msg){ hist.busy = true; try { _op(s, msg); } finally { hist.busy = false; } histReset(); }; }
+$("undoBtn").addEventListener("click", undo);
+$("redoBtn").addEventListener("click", redo);
+document.addEventListener("keydown", e => {
+  if(!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase(); if(k!=="z" && k!=="y") return;
+  const el = e.target, typing = el && (el.tagName==="TEXTAREA" || el.isContentEditable || (el.tagName==="INPUT" && !["checkbox","radio","button","range"].includes(el.type)));
+  if(typing) return;                       // inside a text box, the browser undoes the typing itself
+  e.preventDefault(); if(k==="y" || (k==="z" && e.shiftKey)) redo(); else undo();
+});
+histReset();
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;

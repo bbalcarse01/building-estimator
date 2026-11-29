@@ -1,11 +1,10 @@
 {
- "version": "1.4.0",
+ "version": "1.5.0",
  "date": "30 Nov 2026",
- "build": "1.4.0-71d6076f",
+ "build": "1.5.0-f8661924",
  "whats_new": [
-  "Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)",
-  "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)",
-  "Contract price box opens the Summary breakdown",
-  "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"
+  "Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)",
+  "Typing in one field counts as one step; up to 80 steps back",
+  "History starts fresh when you open or start another project"
  ]
 }
