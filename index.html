@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.7.5", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.8.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -545,7 +545,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.7.5 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.8.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -635,9 +635,9 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <button type="button" role="tab" id="tab-fee" data-tab="fee" aria-selected="false" title="Professional fee proposal for architects and engineers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3M4 20h16"/></svg><span class="lbl">Professional fee</span> <span class="tag pro">Pro</span></button>
     <p class="navgrp">After award</p>
     <button type="button" role="tab" id="tab-sched" data-tab="sched" aria-selected="false" title="Schedule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h8"/></svg><span class="lbl">Schedule</span> <span class="tag pro">Pro</span></button>
-    <button type="button" role="tab" id="tab-track" data-tab="track" aria-selected="false" title="Progress tracker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg><span class="lbl">Progress tracker</span> <span class="tag pro">Pro</span></button>
-    <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-selected="false" title="Billing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Billing</span> <span class="tag pro">Pro</span></button>
-    <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false" title="Team cowork: send each discipline their part"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg><span class="lbl">Team cowork</span> <span class="tag pro">Pro</span></button>
+    <button type="button" role="tab" id="tab-track" data-tab="track" aria-selected="false" title="Progress tracker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg><span class="lbl">Progress tracker</span> <span class="tag pro">Pro Max</span></button>
+    <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-selected="false" title="Billing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Billing</span> <span class="tag pro">Pro Max</span></button>
+    <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false" title="Team cowork: send each discipline their part"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg><span class="lbl">Team cowork</span> <span class="tag pro">Pro Max</span></button>
   </div>
   <div class="navfoot">
     <button type="button" id="setBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" title="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Settings</span></button>
@@ -664,7 +664,8 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   <div class="setrow"><span>Plan</span><div class="seg tierseg" role="group" aria-label="Preview tier">
       <button type="button" data-tier="free" aria-pressed="false">Free</button>
       <button type="button" data-tier="basic" aria-pressed="false">Basic</button>
-      <button type="button" data-tier="pro" aria-pressed="true">Pro</button>
+      <button type="button" data-tier="pro" aria-pressed="false">Pro</button>
+      <button type="button" data-tier="promax" aria-pressed="true">Pro Max</button>
     </div></div>
   </div>
   <p class="hint">Free: calculator for structural and masonry scopes. Basic: all scopes, Summary, Excel and PDF export. Pro: Rates and comparison, Schedule and tracker, government jobs.</p>
@@ -984,10 +985,10 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     </div>
     </section>
   </div>
-  <div class="win" id="win-track" data-win="track" data-need="pro" role="tabpanel" aria-labelledby="tab-track" hidden>
-    <div class="winlock panel">The progress tracker (actual progress, SPI and forecasts) is in Pro.</div><section class="stack wincontent" aria-label="Progress tracker">
+  <div class="win" id="win-track" data-win="track" data-need="promax" role="tabpanel" aria-labelledby="tab-track" hidden>
+    <div class="winlock panel">The progress tracker (actual progress, SPI and forecasts) is in Pro Max.</div><section class="stack wincontent" aria-label="Progress tracker">
     <div class="panel" id="trackPanel">
-      <h2>Progress tracker <span class="tag pro">Pro</span></h2>
+      <h2>Progress tracker <span class="tag pro">Pro Max</span></h2>
       <p class="hint">Record the actual cumulative % complete of each activity at each status date (site inspection or weekly report). Blank cells keep the previous value. The bar chart shows actual progress inside each bar, and the S-curve adds the actual line and a forecast to completion.</p>
       <div class="tiles" id="trackTiles" style="margin-top:10px"></div>
       <p class="hint" id="trackStatus" style="margin-top:8px"></p>
@@ -1002,11 +1003,11 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     </div>
     </section>
   </div>
-  <div class="win" id="win-bill" data-win="bill" data-need="pro" role="tabpanel" aria-labelledby="tab-bill" hidden>
-    <div class="winlock panel">Progress billing, variation orders, slippage and material requests are in Pro.</div><section class="stack wincontent" aria-label="Billing">
+  <div class="win" id="win-bill" data-win="bill" data-need="promax" role="tabpanel" aria-labelledby="tab-bill" hidden>
+    <div class="winlock panel">Progress billing, variation orders, slippage and material requests are in Pro Max.</div><section class="stack wincontent" aria-label="Billing">
     <div class="panel" id="cmPanel">
-      <h2>Construction management <span class="tag pro">Pro</span></h2>
-      <div class="lockcard">Progress billing, slippage, variation orders and material requests run on the schedule, so they are in Pro.</div>
+      <h2>Construction management <span class="tag pro">Pro Max</span></h2>
+      <div class="lockcard">Progress billing, slippage, variation orders and material requests run on the schedule, so they are in Pro Max.</div>
       <div class="content">
         <h3>Contract terms</h3>
         <div class="grid3">
@@ -1037,8 +1038,8 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     </div>
     </section>
   </div>
-  <div class="win" id="win-team" data-win="team" data-need="pro" role="tabpanel" aria-labelledby="tab-team" hidden>
-    <div class="winlock panel">Team cowork (sending each discipline their part) is in Pro.</div><section class="stack wincontent" aria-label="Team cowork">
+  <div class="win" id="win-team" data-win="team" data-need="promax" role="tabpanel" aria-labelledby="tab-team" hidden>
+    <div class="winlock panel">Team cowork (sending each discipline their part) is in Pro Max.</div><section class="stack wincontent" aria-label="Team cowork">
     <div class="panel" id="teamPanel"></div>
     </section>
   </div>
@@ -2965,7 +2966,7 @@ const STORE_KEY = "estimator-proto-r2";
 const clone = o => JSON.parse(JSON.stringify(o));
 function defaultState(){
   const scopes = {}; SCOPES.forEach(s => scopes[s.id] = {on:!s.off, o:clone(s.o), types:clone(s.types), extra:[]});
-  return {v:2, active:"ftg", tier:"pro", tierV2:true, win:"scope",
+  return {v:2, active:"ftg", tier:"promax", tierV2:true, win:"scope",
     g:{prod:"auto", mobOn:"1", mobP:null, cwaste:5, stock:"6", reuse:3, wF:1359, wS:981.5, wU:755, pace:"avg", minor:10, mixer:1376, vib:null, trip:2300, weld:850, exc:"dpwh", bhoe:2990, comp:123, jhm:null, pprf:null, thrd:null, vacp:null, megg:null, hydp:null, lpct:35, job:"pvat", vat:12, ocm:10, cp:10},
     rates:Object.fromEntries(Object.entries(RATES).map(([k,v])=>[k,v.r])), scopes,
     gr:{on:true, items:clone(GR_DEFAULT)}, ovr:{}, custom:[], edLines:false,
@@ -2984,7 +2985,8 @@ const peso = v => "₱" + fx(v);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TIER_OLD = {basic:"free", pro:"basic", full:"pro"};
 if(!state.tierV2){ state.tier = TIER_OLD[state.tier] || "pro"; state.tierV2 = true; }
-let tier = ["free","basic","pro"].includes(state.tier) ? state.tier : "pro";
+let tier = ["free","basic","pro","promax"].includes(state.tier) ? state.tier : "promax";
+const isProT = (x) => { x = x===undefined ? tier : x; return x==="pro" || x==="promax"; };
 
 /* ======================= SCOPE LIST + EDITOR ======================= */
 const isCustom = id => /^cx/.test(id||"");
@@ -3402,7 +3404,7 @@ const srcCell = x => `<span class="src${x.nc?" ph":""}">${x.nc?"Needs canvass: e
 
 function calc(){
   const st0 = tier==="free" ? freeState(state) : state, r = compute(st0); last = {r, st:clone(st0)}; save();
-  const pro = tier!=="free", full = tier==="pro";
+  const pro = tier!=="free", full = isProT();
   renderScopeList(r);
 
   // Tiles
@@ -3812,14 +3814,14 @@ function setTier(t){
   tier = t; state.tier = t; state.tierV2 = true;
   document.querySelectorAll(".seg button[data-tier]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tier===t)));
   document.querySelectorAll(".basic-only").forEach(el => el.classList.toggle("locked", t==="free"));
-  document.querySelectorAll(".pro-only").forEach(el => el.classList.toggle("locked", t!=="pro"));
-  const rank = {free:0, basic:1, pro:2};
+  document.querySelectorAll(".pro-only").forEach(el => el.classList.toggle("locked", !isProT(t)));
+  const rank = {free:0, basic:1, pro:2, promax:3};
   document.querySelectorAll(".win[data-need]").forEach(w => w.classList.toggle("locked", rank[t] < rank[w.dataset.need]));
-  $("g_job").querySelector('option[value="gov"]').disabled = t!=="pro";
-  if(t!=="pro" && state.g.job==="gov"){ state.g.job="pvat"; $("g_job").value="pvat"; applyJob(); }
-  $("annexTag").textContent = t==="pro" ? "Annex C form" : "Annex C form in Pro";
+  $("g_job").querySelector('option[value="gov"]').disabled = !isProT(t);
+  if(!isProT(t) && state.g.job==="gov"){ state.g.job="pvat"; $("g_job").value="pvat"; applyJob(); }
+  $("annexTag").textContent = isProT(t) ? "Annex C form" : "Annex C form in Pro";
   $("grpEst").textContent = t==="free" ? "Calculator" : "Estimate";
-  $("tierBadge").textContent = {free:"Free", basic:"Basic", pro:"Pro"}[t];
+  $("tierBadge").textContent = {free:"Free", basic:"Basic", pro:"Pro", promax:"Pro Max"}[t];
   $("scopeTag").textContent = t==="free" ? "Free: structural and masonry scopes" : "Basic: all scopes";
   if(t==="free" && !FREE_SCOPES.has(state.active)) state.active = "ftg";
   renderEditor(); calc();
@@ -4344,7 +4346,7 @@ function buildWorkbook(test){
   XLSX.utils.book_append_sheet(wb, wsD, "DUPA");
   XLSX.utils.book_append_sheet(wb, wsB, "Overhead");
   XLSX.utils.book_append_sheet(wb, wsR, "Rates");
-  if(tier==="pro"){
+  if(isProT()){
     // Pay items: works rows sum DUPA column J by pay tag; GR and mobilization rows point to the BOQ
     const P = [["DPWH PAY ITEMS"],["Item no.","Description","Qty","Unit","Direct cost (PHP)","Unit cost, direct","Amount incl. overhead and profit"]];
     const grA = r.gr.filter(i=>i.part==="A"), grB = r.gr.filter(i=>i.part!=="A"); let ia = 0, ib = 0;
@@ -4488,20 +4490,20 @@ async function checkLicense(key){
     const k = await crypto.subtle.importKey("jwk", REL.pub, {name:"ECDSA", namedCurve:"P-256"}, false, ["verify"]);
     if(!(await crypto.subtle.verify({name:"ECDSA", hash:"SHA-256"}, k, sig, body))) return {err:"This key is not valid. Check that you pasted all of it."};
     const o = JSON.parse(new TextDecoder().decode(body));
-    if(!["free","basic","pro"].includes(o.t)) return {err:"This key is not valid."};
+    if(!["free","basic","pro","promax"].includes(o.t)) return {err:"This key is not valid."};
     const today = new Date().toISOString().slice(0,10);
     return {...o, expired: !!(o.x && o.x < today)};
   } catch(e){ return {err:"This key is not valid. Check that you pasted all of it."}; }
 }
-const tierName = t => ({free:"Free", basic:"Basic", pro:"Pro"})[t] || t;
+const tierName = t => ({free:"Free", basic:"Basic", pro:"Pro", promax:"Pro Max"})[t] || t;
 const longDate = d => new Date(d+"T00:00:00").toLocaleDateString("en-PH",{day:"numeric", month:"long", year:"numeric"});
 function licUi(){
   if(!STANDALONE) return;
   const st = $("licStat");
   if(BETA){ st.innerHTML = `<b>Free beta</b> · every feature is unlocked, no license needed, until ${longDate(REL.beta.until)}. Please tell us what to improve with <b>Give feedback</b> below.`; $("licDel").hidden = true; $("tierBadge").textContent = "Beta"; return; }
-  if(lic && !lic.expired){ st.innerHTML = `<b>${tierName(lic.t)}</b> · licensed to ${esc(lic.n)}${lic.x ? ` · valid until ${longDate(lic.x)}` : " · no expiry"}`; }
+  if(lic && !lic.expired){ st.innerHTML = `<b>${tierName(lic.t)}</b> · licensed to ${esc(lic.n)}${lic.gn ? ` · group <b>${esc(lic.gn)}</b>, seat ${+lic.s||1} of ${+lic.of||1}` : ""}${lic.x ? ` · valid until ${longDate(lic.x)}` : " · no expiry"}`; }
   else if(lic && lic.expired){ st.innerHTML = `Your ${tierName(lic.t)} license expired on ${longDate(lic.x)}. You're on <b>Free</b>; your projects are safe. Renew to unlock everything again.`; }
-  else st.innerHTML = `You're on <b>Free</b>: the calculator for structural and masonry scopes. A license unlocks all scopes, Summary, Excel and PDF export (Basic), plus Rates, Schedule and government jobs (Pro).`;
+  else st.innerHTML = `You're on <b>Free</b>: the calculator for structural and masonry scopes. A license unlocks all scopes, Summary, Excel and PDF export (Basic), plus Rates, Schedule and government jobs (Pro), plus Team cowork, progress tracker and billing (Pro Max).`;
   $("licDel").hidden = !lic; $("tierBadge").textContent = tierName(tier);
 }
 async function applyLicense(key, quiet){
@@ -4535,13 +4537,15 @@ function renderBuy(){
     <table style="margin-top:8px"><thead><tr><th>Plan</th><th>What you get</th><th class="n">Monthly</th><th class="n">Annual</th></tr></thead><tbody>
       <tr><td><b>Free</b></td><td>Calculator: footings, columns, beams, slabs, stairs, slab on grade, CHB, plaster</td><td class="n">₱0</td><td class="n">₱0</td></tr>
       <tr><td><b>Basic</b></td><td>All scopes, Summary, Excel and PDF export (BOQ, Summary, DUPA, BOM)</td><td class="n">${pr("basic","month")}</td><td class="n"><b>${pr("basic","year")}</b>${save("basic")}</td></tr>
-      <tr><td><b>Pro</b></td><td>Basic + Rates and comparison, Schedule, S-curve, progress tracker, billing, government (ABC) jobs</td><td class="n">${pr("pro","month")}</td><td class="n"><b>${pr("pro","year")}</b>${save("pro")}</td></tr>
+      <tr><td><b>Pro</b></td><td>Basic + Rates and comparison, Schedule and S-curve (interactive), professional fee, government (ABC) jobs</td><td class="n">${pr("pro","month")}</td><td class="n"><b>${pr("pro","year")}</b>${save("pro")}</td></tr>
+      <tr><td><b>Pro Max</b></td><td>Pro + Team cowork, progress tracker, progress billing, tracking of awarded projects</td><td class="n">${pr("promax","month")}</td><td class="n"><b>${pr("promax","year")}</b>${save("promax")}</td></tr>
+      <tr><td><b>Group</b></td><td>Pro or Pro Max for a team or firm: one named key per member${P.group ? `. ${esc(P.group)}` : ", with a group discount. Ask through the contacts below."}</td><td class="n">—</td><td class="n">—</td></tr>
     </tbody></table>
     ${P.note ? `<p class="hint">${esc(P.note)}</p>` : ""}
     <h3>How to pay (GCash)</h3>
     ${has ? `<ol class="notes">
       <li>Send the amount by GCash to <b>${esc(pay.gcashName)}</b>, <b>${esc(pay.gcashNumber)}</b>.</li>
-      <li>Send a <b>screenshot of your GCash receipt</b> with your <b>full name</b>, <b>email</b> and the <b>plan</b> (Basic or Pro, monthly or annual)${contactLinks().length ? `, through any of these:<div class="actions" style="margin-top:6px">${contactHtml()}</div>` : (pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}.` : ".")}</li>
+      <li>Send a <b>screenshot of your GCash receipt</b> with your <b>full name</b>, <b>email</b> and the <b>plan</b> (Basic, Pro or Pro Max, monthly or annual; for a group, each member's name and email)${contactLinks().length ? `, through any of these:<div class="actions" style="margin-top:6px">${contactHtml()}</div>` : (pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}.` : ".")}</li>
       <li>You'll receive your license key${pay.turnaround ? ` ${esc(pay.turnaround)}` : ""}. Paste it in Settings → License → Activate.</li></ol>`
     : `<p class="hint">Payment details will be posted here soon.</p>`}
     <p class="hint">The key works on this device's browser; you can activate it on your other devices too. Your projects never leave your device.</p>`;
@@ -4612,13 +4616,13 @@ if(STANDALONE){
 /* ======================= START ======================= */
 if(!scState(state.active)) state.active = "ftg";
 document.querySelectorAll("[data-g]").forEach(el => el.value = state.g[el.dataset.g]);
-if(STANDALONE) tier = BETA ? "pro" : "free";
+if(STANDALONE) tier = BETA ? "promax" : "free";
 if(BETA){ $("licKey").parentElement.hidden = true; $("licBuy").hidden = true; }
 syncSchedInputs(); applyJob(); renderRates(); renderEditor(); setTier(tier); renderGR(); renderCmwpi();
 if(STANDALONE){ licUi(); let k = null; try { k = localStorage.getItem(LIC_KEY); } catch(e){} if(k && !BETA) applyLicense(k, true); }
 showWin(location.hash.slice(1) || state.win || "scope");
 window.addEventListener("storage", e => { if(e.key!==STORE_KEY) return; const s = loadSaved(); if(!s) return;
-  const w = state.win; state = s; state.win = w; tier = STANDALONE ? tier : ["free","basic","pro"].includes(state.tier) ? state.tier : tier;
+  const w = state.win; state = s; state.win = w; tier = STANDALONE ? tier : ["free","basic","pro","promax"].includes(state.tier) ? state.tier : tier;
   document.querySelectorAll("[data-g]").forEach(el => el.value = state.g[el.dataset.g] ?? "");
   syncSchedInputs(); applyJob(); renderRates(); renderGR(); setTier(tier); projUi(); });
 
@@ -5035,7 +5039,7 @@ function srchIndex(){
   (state.custom||[]).forEach(c => out.push({t:c.name || "Specialty works", s:"Specialty work", go:goScope(c.id)}));
   document.querySelectorAll("#win-setup label").forEach(l => { const inp = l.querySelector("input,select"); if(!inp || !inp.id) return;
     out.push({t:l.textContent.replace(/\s+/g," ").trim().slice(0,80), s:"Project setup", go:go(() => { setMode("expert"); showWin("setup"); focusEl(inp.id); })}); });
-  Object.values(RATES).forEach(R => out.push({t:R.d, s:"Material price", go:go(() => { setMode("expert"); showWin(tier==="pro" ? "rates" : "bom"); setTimeout(() => hiliteText(R.d), 80); })}));
+  Object.values(RATES).forEach(R => out.push({t:R.d, s:"Material price", go:go(() => { setMode("expert"); showWin(isProT() ? "rates" : "bom"); setTimeout(() => hiliteText(R.d), 80); })}));
   [["Export to Excel","exportBtn"],["Export to PDF","pdfBtn"],["Save project","projSave"],["Saved projects","projBtn"],["Start screen, new project, templates","homeBtn"],["Settings","setBtn"],["Give feedback","fbBtn"],["Add specialty / miscellaneous works","addCustom"]]
     .forEach(([tt, id]) => out.push({t:tt, s:"Action", go:go(() => { if(id==="fbBtn" || id==="setBtn") setOpen(true); if(id==="addCustom"){ setMode("expert"); showWin("scope"); } $(id).click(); })}));
   return out;
@@ -5309,7 +5313,7 @@ $("feePanel").addEventListener("click", async e => {
 /* ---- fee exports ---- */
 const feeStamp = () => { const d = new Date(); return `${String(d.getMonth()+1).padStart(2,"0")}_${String(d.getDate()).padStart(2,"0")}_${String(d.getFullYear()).slice(2)}`; };
 async function feeExport(kind){
-  const msg = $("feeMsg"); if(tier!=="pro"){ msg.textContent = "The fee proposal is in Pro."; return; }
+  const msg = $("feeMsg"); if(!isProT()){ msg.textContent = "The fee proposal is in Pro."; return; }
   try { msg.textContent = kind==="pdf" ? "Building the PDF…" : "Building the workbook…";
     const name = `${fileBase(state)}_Professional_Fee_${feeStamp()}`;
     if(kind==="pdf"){ const data = await feePdf(); await saveFile(name + ".pdf", new Uint8Array(data), "application/pdf"); msg.textContent = "PDF saved: Folio (8.5 × 13 in), portrait."; }
@@ -5582,13 +5586,14 @@ function teamMsg(m, ids){
   const who = m ? m.name : "there";
   return `Hi ${who}! Please fill in the ${m ? discName(m.disc).toLowerCase() : ""} part of "${projTitle()}" in Building Estimator.\n1. Open ${APP_URL}\n2. Projects → Open project file → choose the file I sent.\n3. Fill in your works: ${ids.map(scName).join(", ")}.\n4. Press "Send back my part" and send me the file it saves.\nThank you!`;
 }
+function teamGroupLine(){ return (typeof lic!=="undefined" && lic && lic.gn && !lic.expired) ? `<p class="hint teamgrp">Your group license: <b>${esc(lic.gn)}</b> · seat ${+lic.s||1} of ${+lic.of||1}. Team members with keys from the same group order have Pro Max too.</p>` : ""; }
 function teamRender(){
   const P = $("teamPanel"); if(!P) return;
   const team = teamGet(), m = team.find(x => x.id===teamSel.m) || null;
   if(m && !teamSel.scopes) teamSel.scopes = teamDefaultScopes(m.disc);
   const sel = new Set(teamSel.scopes || []), T = state.team || {}, sent = T.sent || [], merged = T.merged || [];
   const pick = id => `<label class="pick${sel.has(id)?" on":""}"><input type="checkbox" data-tsc="${esc(id)}"${sel.has(id)?" checked":""}> ${esc(scName(id))}${state.scopes[id] && !state.scopes[id].on ? ' <span class="hint" style="margin:0">(not in project yet)</span>' : ""}</label>`;
-  P.innerHTML = `<h2>Team cowork <span class="tag pro">Pro</span></h2>
+  P.innerHTML = `<h2>Team cowork <span class="tag pro">Pro Max</span></h2>${teamGroupLine()}
     <p class="hint" style="margin-top:0">Send each discipline their part of this project as a file (Messenger, Viber, email). They fill in their works in their own Building Estimator and send a file back; you merge it here. Only their works are replaced, and you can undo a merge. Nothing is uploaded anywhere.</p>
     <h3>1. Your team</h3>
     <div class="grid2"><label>Your name (shown to your team)<input id="tmMe" value="${esc(teamMe())}" placeholder="e.g. Engr. Juan dela Cruz"></label></div>
@@ -5854,7 +5859,7 @@ instUi();
 function wizJobSel(){ return `    <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
       <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
       <option value="pnon"${state.g.job==="pnon"?" selected":""}>Private client, non-VAT contractor</option>
-      <option value="gov"${state.g.job==="gov"?" selected":""}${tier!=="pro"?" disabled":""}>Government project (approved budget, ABC)</option></select></label>`; }
+      <option value="gov"${state.g.job==="gov"?" selected":""}${!isProT()?" disabled":""}>Government project (approved budget, ABC)</option></select></label>`; }
 
 /* ======================= r22.5: MEPFS ESTIMATING =======================
    Rooms first: one list of rooms (floor, name, use, area) suggests the counts for every MEPFS work; you review and apply.
