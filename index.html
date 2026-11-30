@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.0.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.1.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -577,6 +577,15 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 .sitepop{max-width:min(860px,96vw)!important;max-height:88vh;overflow:auto}
 .sitetbl input{min-width:64px}
 .sitepop textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:inherit;box-sizing:border-box}
+
+/* r26 */
+.xbox{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 7%, var(--sheet))}
+.xgrid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:start}
+.ximg{max-width:100%;border:1px solid var(--rule);border-radius:8px}
+.xtbl input.mini{width:72px}
+.xtbl tr.xlo td{background:color-mix(in srgb, var(--warn) 14%, transparent)}
+.xraw{white-space:pre-wrap;font:11px var(--mono);max-height:180px;overflow:auto;background:var(--paper);padding:8px;border-radius:6px}
+@media (max-width:700px){ .xgrid{grid-template-columns:minmax(0,1fr)} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -584,7 +593,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.0.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.1.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -6356,6 +6365,103 @@ $("sitePop").addEventListener("click", async e => {
   box.innerHTML = (L.length || S.length) ? `<h3>Site updates</h3><ul class="notes">${L.map(x => `<li><b>${esc(x.who)}</b>, status ${esc(fdate(new Date(x.date+"T00:00:00Z")))}: ${x.n} activit${x.n===1?"y":"ies"} updated${x.note ? ` · “${esc(x.note)}”` : ""} <span class="hint" style="margin:0">(merged ${esc(when(x.at))})</span></li>`).join("")}${S.filter(s => !L.some(x => x.who===s.to)).slice(-3).map(s => `<li class="hint">Form sent to ${esc(s.to)} ${esc(when(s.at))}, waiting for the update</li>`).join("")}</ul>` : ""; }; }
 document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("sitePop").hidden){ $("sitePop").hidden = true; } });
 calc();
+
+/* ======================= r26: EXTRACT FROM PHOTO (per scope) =======================
+   Footings, wall footings, columns, beams, slabs and doors/windows each get their own "Extract from photo".
+   A camera photo, an uploaded or pasted screenshot of the schedule is read on this device (Tesseract OCR, loaded the
+   first time it is used; afterwards from the browser cache). A reader tuned to the scope picks marks, sizes, bars and
+   quantities; every value is shown for review beside the text it came from; nothing changes until Apply (Undo works). */
+const OCR_SRC = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+const XS = {
+  ftg:{mark:/^(?:F|IF|CF|FT)[\s\-]?\d+[A-Z]?/i, n:"footing schedule"}, wftg:{mark:/^WF[\s\-]?\d+[A-Z]?/i, n:"wall footing schedule"},
+  col:{mark:/^C[\s\-]?\d+[A-Z]?/i, n:"column schedule"}, beam:{mark:/^(?:TB|GB|RB|FB|B)[\s\-]?\d+[A-Z]?/i, n:"beam schedule"},
+  slab:{mark:/^S[\s\-]?\d+[A-Z]?/i, n:"slab schedule"}, dw:{mark:/^(?:D|W)[\s\-]?\d+[A-Z]?/i, n:"door and window schedule"}};
+let ocrLib = null;
+function ocrLoad(){ if(window.Tesseract) return Promise.resolve(window.Tesseract); if(ocrLib) return ocrLib;
+  ocrLib = new Promise((res, rej) => { const s = document.createElement("script"); s.src = OCR_SRC; s.onload = () => res(window.Tesseract); s.onerror = () => { ocrLib = null; rej(new Error("load")); }; document.head.appendChild(s); });
+  return ocrLib; }
+async function ocrPrep(blob){
+  const img = await createImageBitmap(blob), k = img.width < 1600 ? Math.min(3, 1600/img.width) : 1, c = document.createElement("canvas");
+  c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); const g = c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+  for(let i=0;i<p.length;i+=4){ const y = 0.299*p[i] + 0.587*p[i+1] + 0.114*p[i+2]; p[i] = p[i+1] = p[i+2] = y; } g.putImageData(d, 0, 0);
+  return c;
+}
+/* text → numbers: tidy common OCR slips (O→0, l→1, ø/Ø/⌀ → mm bar mark) */
+const ocrFix = s => s.replace(/[“”]/g,'"').replace(/(\d)[oO](?=\d|\b)/g,"$10").replace(/\b[oO](?=\d)/g,"0").replace(/(\d)[lI|](?=\d)/g,"$11").replace(/[øØ⌀Φφ]/g,"mm").replace(/(\d),(\d{3})\b/g,"$1$2").replace(/(\d)\s*[xX×*]\s*(?=\d)/g,"$1x");
+function ocrParse(id, lines){
+  const R = XS[id], rows = [];
+  for(const L0 of lines){
+    const raw = (L0.text||"").trim(); if(!raw) continue; const L = ocrFix(raw), m = L.match(R.mark); if(!m) continue;
+    const mark = m[0].replace(/\s+/g,"").toUpperCase(), rest = L.slice(m[0].length), v = {}, lo = (L0.confidence ?? 100) < 70;
+    const dims = (rest.match(/(\d+(?:\.\d+)?)(?:x(\d+(?:\.\d+)?))(?:x(\d+(?:\.\d+)?))?/) || []).slice(1).filter(x => x!=null).map(Number);
+    const nBars = [...rest.matchAll(/(\d{1,2})\s*-\s*(\d{2})\s*(?:mm)?/g)].map(x => [+x[1], +x[2]]);
+    const atSp = [...rest.matchAll(/(\d{2})\s*(?:mm)?\s*@\s*(\d{2,3})/g)].map(x => [+x[1], +x[2]]);
+    const lenM = rest.match(/\bL\s*=?\s*(\d+(?:\.\d+)?)/i), thk = rest.match(/\b(?:t|thk|THK)\s*=?\s*(\d+(?:\.\d+)?)/), qtyM = rest.match(/\((\d{1,3})\)|\b(\d{1,3})\s*(?:pcs|nos?|sets?|units?)\b/i);
+    const mm = x => x < 10 ? Math.round(x*1000) : Math.round(x), mt = x => x > 100 ? Math.round(x)/1000 : x;
+    if(qtyM) v.qty = +(qtyM[1] || qtyM[2]);
+    if(id==="ftg"){ if(dims.length >= 2){ v.L = mm(dims[0]); v.W = mm(dims[1]); if(dims[2]!=null) v.D = mm(dims[2]); }
+      if(atSp[0]){ v.dia = atSp[0][0]; v.sp = atSp[0][1]; } else if(nBars[0]) v.dia = nBars[0][1]; if(thk && v.D==null) v.D = mm(+thk[1]); }
+    if(id==="wftg"){ if(dims.length >= 2){ v.B = mm(dims[0]); v.D = mm(dims[1]); } if(nBars[0]){ v.nLong = nBars[0][0]; v.longDia = nBars[0][1]; } if(atSp[0]){ v.trDia = atSp[0][0]; v.trSp = atSp[0][1]; } if(lenM) v.L = +lenM[1]; }
+    if(id==="col"){ if(dims.length >= 2){ v.b = mm(dims[0]); v.h = mm(dims[1]); } if(nBars[0]){ v.nBar = nBars[0][0]; v.dia = nBars[0][1]; } if(atSp[0]){ v.tieDia = atSp[0][0]; v.tieSp = atSp[0][1]; }
+      const hM = rest.match(/\bH\s*=?\s*(\d+(?:\.\d+)?)/i); if(hM) v.H = mt(+hM[1]); }
+    if(id==="beam"){ if(dims.length >= 2){ v.b = mm(dims[0]); v.h = mm(dims[1]); } if(nBars[0]){ v.nTop = nBars[0][0]; v.topDia = nBars[0][1]; } if(nBars[1]){ v.nBot = nBars[1][0]; v.botDia = nBars[1][1]; }
+      if(atSp[0]){ v.stDia = atSp[0][0]; v.stSp = atSp[0][1]; } if(lenM) v.L = mt(+lenM[1]); }
+    if(id==="slab"){ if(dims.length >= 2){ v.Lx = mt(dims[0]); v.Ly = mt(dims[1]); } if(thk) v.t = mm(+thk[1]); else { const t2 = rest.match(/\b(1[0-9]{2}|[89]0|2[0-5]0)\s*mm\b/); if(t2) v.t = +t2[1]; }
+      if(atSp[0]){ v.dia = atSp[0][0]; v.sp = atSp[0][1]; } }
+    if(id==="dw"){ if(dims.length >= 2){ v.W = mm(dims[0]); v.H = mm(dims[1]); } }
+    if(Object.keys(v).length) rows.push({mark, v, raw, lo});
+  }
+  return rows;
+}
+const XF = {ftg:["qty","L","W","D","dia","sp"], wftg:["L","B","D","nLong","longDia","trDia","trSp"], col:["qty","b","h","H","nBar","dia","tieDia","tieSp"],
+  beam:["qty","b","h","L","nTop","topDia","nBot","botDia","stDia","stSp"], slab:["qty","Lx","Ly","t","dia","sp"], dw:["qty","W","H"]};
+let xState = null;
+function xBoxHTML(id){ return `<div class="sugbox xbox"><span><b>Extract from photo</b> <span class="hint" style="margin:0">Read the ${XS[id].n} from a camera photo or a screenshot. Works best on clear, printed tables (CAD screenshots); weak on handwriting and on sizes drawn on plans. Read on this device; you review every value.</span></span>
+  <span class="actions" style="margin:0"><button type="button" class="btn small" data-xpick="cam">Take photo</button><button type="button" class="btn small" data-xpick="file">Upload or paste</button></span>
+  <input type="file" accept="image/*" capture="environment" id="xCam" hidden><input type="file" accept="image/*" id="xFile" hidden><div id="xOut" class="sugprev" hidden></div></div>`; }
+{ const _re3 = renderEditor; renderEditor = function(){ _re3(); const id = state.active; if(!XS[id] || isCustom(id)) return;
+  const hint = $("editor").querySelector("p.hint"); if(hint) hint.insertAdjacentHTML("afterend", xBoxHTML(id)); }; }
+async function xRun(blob){
+  const id = state.active, out = $("xOut"); if(!out || !XS[id]) return; out.hidden = false;
+  out.innerHTML = `<p class="hint" id="xProg">Getting the text reader ready…</p>`;
+  let T; try { T = await ocrLoad(); } catch(e){ out.innerHTML = `<p class="flag">The text reader could not be downloaded. Connect to the internet once and try again; after that it works from the browser cache.</p>`; return; }
+  try {
+    const cv = await ocrPrep(blob);
+    const res = await T.recognize(cv, "eng", {logger: m => { const p = $("xProg"); if(p && m.status) p.textContent = `${m.status.replace(/^\w/, c => c.toUpperCase())}${m.progress ? " " + Math.round(m.progress*100) + "%" : ""}…`; }});
+    const lines = (res.data.lines && res.data.lines.length ? res.data.lines : res.data.text.split(/\n/).map(text => ({text, confidence:res.data.confidence})));
+    const rows = ocrParse(id, lines); xState = {id, rows, text:res.data.text, src:URL.createObjectURL(blob)}; xRender();
+  } catch(e){ out.innerHTML = `<p class="flag">The picture could not be read. Try a sharper, straight-on photo or a screenshot.</p>`; }
+}
+function xRender(){
+  const S = xState, out = $("xOut"); if(!S || !out) return; const d = SCOPE_BY[S.id], F = XF[S.id], lab = Object.fromEntries(d.fields.map(f => [f.k, f.l]));
+  out.innerHTML = `<div class="xgrid"><img src="${S.src}" alt="Picture being read" class="ximg"><div>
+    ${S.rows.length ? `<p class="hint">Found ${S.rows.length} mark${S.rows.length>1?"s":""}. Check each value against the picture; blank cells keep the standard value. Rows in orange were hard to read.</p>
+    <div class="tablewrap"><table class="xtbl"><thead><tr><th></th><th>Mark</th>${F.map(k => `<th class="n">${esc(lab[k] || k)}</th>`).join("")}</tr></thead><tbody>
+    ${S.rows.map((r,i) => `<tr class="${r.lo?"xlo":""}" title="${esc(r.raw)}"><td><input type="checkbox" data-xon="${i}" checked aria-label="Use ${esc(r.mark)}"></td><td><input data-xr="${i}" data-xk="mark" value="${esc(r.mark)}" class="mini"></td>
+      ${F.map(k => `<td class="n"><input type="number" class="mini" data-xr="${i}" data-xk="${k}" value="${r.v[k] ?? ""}" step="any"></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="actions"><button type="button" class="btn small primary" data-xapply="replace">Apply: replace the rows</button><button type="button" class="btn small" data-xapply="add">Add to the rows</button><button type="button" class="btn small ghost" data-xx="1">Cancel</button></div>`
+    : `<p class="flag">No ${esc(XS[S.id].n)} rows found. The reader looks for marks like ${S.id==="ftg"?"F1":S.id==="wftg"?"WF1":S.id==="col"?"C1":S.id==="beam"?"B1, TB1":S.id==="slab"?"S1":"D1, W1"} at the start of a line. Crop the picture to the schedule and try again.</p><div class="actions"><button type="button" class="btn small ghost" data-xx="1">Close</button></div>`}
+    <details style="margin-top:6px"><summary class="hint" style="margin:0">Text the reader saw</summary><pre class="xraw">${esc(S.text)}</pre></details></div></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-xpick],[data-xapply],[data-xx]"); if(!b) return;
+  if(b.dataset.xpick){ $(b.dataset.xpick==="cam" ? "xCam" : "xFile").click(); return; }
+  if(b.dataset.xx){ $("xOut").hidden = true; xState = null; return; }
+  const S = xState; if(!S) return; const d = SCOPE_BY[S.id], sc = state.scopes[S.id], use = [];
+  S.rows.forEach((r,i) => { const on = document.querySelector(`[data-xon="${i}"]`); if(on && !on.checked) return;
+    const row = {...d.blank(sc.types.length + use.length + 1)}; const mk = document.querySelector(`[data-xr="${i}"][data-xk="mark"]`); row.mark = (mk && mk.value.trim()) || r.mark;
+    for(const k of XF[S.id]){ const el = document.querySelector(`[data-xr="${i}"][data-xk="${k}"]`); if(el && el.value!=="") row[k] = +el.value; }
+    if(S.id==="dw"){ const opts = (d.fields.find(f => f.k==="typ")||{o:[]}).o; const win = /^W/i.test(row.mark), pick = opts.find(([v,l]) => win ? /window/i.test(l) : /door/i.test(l)); if(pick) row.typ = pick[0]; }
+    use.push(row); });
+  if(!use.length) return;
+  sc.types = b.dataset.xapply==="replace" ? use : [...sc.types, ...use]; sc.on = true; xState = null; renderEditor(); calc(); save();
+  if(typeof histMsg==="function") histMsg(`${use.length} row${use.length>1?"s":""} from the picture · Undo with Ctrl+Z`);
+});
+document.addEventListener("change", e => { const el = e.target; if(el.id!=="xCam" && el.id!=="xFile") return; const f = el.files && el.files[0]; el.value = ""; if(f) xRun(f); });
+document.addEventListener("input", e => { const el = e.target; if(el.dataset.xr===undefined || !xState) return; });
+document.addEventListener("paste", e => { if(!XS[state.active] || !$("editor") || !$("editor").querySelector(".xbox")) return;
+  const it = [...(e.clipboardData && e.clipboardData.items || [])].find(x => x.type.startsWith("image/")); if(!it) return; e.preventDefault(); xRun(it.getAsFile()); });
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
