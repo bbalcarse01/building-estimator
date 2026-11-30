@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.7.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.7.5", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -531,6 +531,13 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   .instbtn .lg{display:none}
   .bkbar{left:10px;right:10px;top:62px;transform:none;max-width:none}
 }
+
+/* r22.5 */
+.roomtbl td{padding:3px 4px}.roomtbl td:nth-child(1){width:96px}.roomtbl td:nth-child(3){width:190px}.roomtbl td:nth-child(4){width:96px}.roomtbl td:nth-child(5){width:40px}
+.sugbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px dashed var(--s2);border-radius:10px;background:color-mix(in srgb, var(--s2) 7%, var(--sheet))}
+.sugbox>span{flex:1 1 220px}
+.sugprev{flex:1 1 100%}
+@media (max-width:700px){ .roomtbl td:nth-child(3){width:auto} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -538,7 +545,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.7.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.7.5 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -716,6 +723,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   </div>
   <div class="win" id="win-setup" data-win="setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
     <section class="wingrid setupgrid wincontent" aria-label="Project setup">
+    <div class="panel" id="roomsPanel" style="grid-column:1/-1"></div>
     <div class="panel">
       <h2>General <span class="tag">Free</span></h2>
       <div class="grid2">
@@ -1116,6 +1124,8 @@ const RATES = {
   co1:{d:"Convenience outlet, simplex, grounding", u:"pc", r:null, rg:null, s:"Market scoping 26 Nov 2026: no matching Philippine listing found; get a supplier quotation", grp:"Electrical works", g:null, gs:null, gk:null, c:null, cs:null},
   co2:{d:"Convenience outlet, duplex, grounding", u:"pc", r:166.36, rg:166.36, s:"Median of 1 public listing: Buildwell Depot (read 2026-10-13) Escalated ×1.0021: PSA CMWPI NCR Electrical works 2.6% YoY (PSA 2026-SSO-180, Sep 2026) over 1 months to Nov 2026.", grp:"Electrical works", g:null, gs:null, gk:null, c:166.36, cs:"Median of 1 public listing: Buildwell Depot (read 2026-10-13) Escalated ×1.0021: PSA CMWPI NCR Electrical works 2.6% YoY (PSA 2026-SSO-180, Sep 2026) over 1 months to Nov 2026."},
   gfci:{d:"GFCI convenience outlet", u:"pc", r:1281.8, rg:1281.8, s:"Market scoping: Royu Electrical price list Mar 2024, duplex GFCI RMO10/DG 20 A, SRP ₱1,197 Escalated ×1.0708: PSA CMWPI NCR Electrical works 2.6% YoY (PSA 2026-SSO-180, Sep 2026) over 32 months to Nov 2026.", grp:"Electrical works", g:null, gs:null, gk:null, c:1281.8, cs:"Market scoping: Royu Electrical price list Mar 2024, duplex GFCI RMO10/DG 20 A, SRP ₱1,197 Escalated ×1.0708: PSA CMWPI NCR Electrical works 2.6% YoY (PSA 2026-SSO-180, Sep 2026) over 32 months to Nov 2026."},
+  grnd:{d:"Grounding set: copper-clad rod 16 mm × 3 m, clamp, 8.0 mm² bare wire", u:"set", r:null, rg:null, s:"Added 30 Nov 2026: get a supplier quotation", grp:"Electrical works", g:null, gs:null, gk:null, c:null, cs:null},
+  mbase:{d:"Meter base, service entrance cap, fittings", u:"lot", r:null, rg:null, s:"Added 30 Nov 2026: get a supplier quotation", grp:"Electrical works", g:null, gs:null, gk:null, c:null, cs:null},
   acu:{d:"Special-purpose outlet for aircon", u:"pc", r:null, rg:null, s:"Market scoping 26 Nov 2026: no matching Philippine listing found; get a supplier quotation", grp:"Electrical works", g:null, gs:null, gk:null, c:null, cs:null},
   pnl:{d:"Panelboard assembly, main + branch breakers", u:"assy", r:6045.0, rg:6045.0, s:"Market scoping: KHM Megatools, Royu surface center-main panel, bolt-on, 6 branches ₱6,045 (more branches cost more) (read 2026-11-26)", grp:"Electrical works", g:null, gs:null, gk:null, c:6045.0, cs:"Market scoping: KHM Megatools, Royu surface center-main panel, bolt-on, 6 branches ₱6,045 (more branches cost more) (read 2026-11-26)"},
   cond20:{d:"PVC conduit 20 mm × 3 m", u:"pc", r:81.17, rg:97.75, s:"Price guide (not a quotation): TheProjectEstimate.com (read 2026-10-13) Escalated ×1.0021: PSA CMWPI NCR Electrical works 2.6% YoY (PSA 2026-SSO-180, Sep 2026) over 1 months to Nov 2026.", grp:"Electrical works", g:97.75, gs:"DPWH CMPD NCR (verify against the current issuance) D.O. 043 s.2026 floor for government work.", gk:"cmpd", c:81.17, cs:"Price guide (not a quotation): TheProjectEstimate.com (read 2026-10-13) Escalated ×1.0021: PSA CMWPI NCR Electrical works 2.6% YoY (PSA 2026-SSO-180, Sep 2026) over 1 months to Nov 2026."},
@@ -1608,37 +1618,37 @@ const SCOPES = [
     types:[{mark:"R1",shape:"gable",L:8.0,W:8.0,oh:600,slope:30,xf:0}],
     blank:n=>({mark:"R"+n,shape:"shed",L:4.0,W:3.0,oh:600,slope:15,xf:0})},
   {id:"elec", name:"Electrical and lighting", unit:"lot", hint:"Count fixtures, switches, outlets and panelboards from the plans. Conduit, boxes and wire follow the run per point. DPWH 1100–1103.",
-    opts:[{k:"run",l:"Conduit run per point (m)",t:"n",st:0.5},{k:"feed",l:"Feeder length, 3 × 8.0 mm² (m)",t:"n",st:1}],
-    fields:[{k:"mark",l:"Mark / location",t:"s"},{k:"item",l:"Item",t:"sel",o:[["ltS","LED tube 1×18 W surface"],["ltR","LED 2×18 W recessed"],["pin","LED pin light 12 W"],["ufo","LED high bay 100 W"],["sw1","Switch 1-gang"],["sw2","Switch 2-gang"],["sw3","Switch 3-gang"],["co1","Outlet, simplex"],["co2","Outlet, duplex"],["gfci","GFCI outlet"],["acu","Aircon outlet"],["pnl","Panelboard"]]},{k:"qty",l:"Quantity (pcs)",t:"n",st:1}],
-    o:{run:6,feed:15},
+    opts:[{k:"run",l:"Conduit run per point (m)",t:"n",st:0.5},{k:"feed",l:"Feeder length, 3 × 8.0 mm² (m)",t:"n",st:1},{k:"va",l:"Load per aircon outlet (VA)",t:"n",st:100},{k:"tc",l:"Testing and equipment lines",t:"sel",o:[["1","Yes"],["0","No"]]}],
+    fields:[{k:"mark",l:"Mark / location",t:"s"},{k:"item",l:"Item",t:"sel",o:[["ltS","LED tube 1×18 W surface"],["ltR","LED 2×18 W recessed"],["pin","LED pin light 12 W"],["ufo","LED high bay 100 W"],["sw1","Switch 1-gang"],["sw2","Switch 2-gang"],["sw3","Switch 3-gang"],["co1","Outlet, simplex"],["co2","Outlet, duplex"],["gfci","GFCI outlet"],["acu","Aircon outlet"],["ded","Dedicated outlet (range, water heater, washer, pump)"],["pnl","Panelboard"],["grnd","Grounding set (rod, clamp, bare wire)"],["mbase","Meter base and service entrance"]]},{k:"qty",l:"Quantity (pcs)",t:"n",st:1}],
+    o:{run:6,feed:15,va:1500,tc:"1"},
     types:[{mark:"Lighting",item:"ltS",qty:10},{mark:"Offices",item:"ltR",qty:12},{mark:"Toilets, corridor",item:"pin",qty:8},{mark:"Switches",item:"sw1",qty:6},{mark:"Switches",item:"sw2",qty:4},
       {mark:"Outlets",item:"co2",qty:14},{mark:"Wet areas",item:"gfci",qty:2},{mark:"Aircon",item:"acu",qty:4},{mark:"Main panel",item:"pnl",qty:1}],
     blank:n=>({mark:"Item "+n,item:"co2",qty:1})},
   {id:"plmb", name:"Plumbing and sanitary", unit:"lot", hint:"Count fixtures and measure pipe runs. Fittings come in as a % allowance of pipe cost. DPWH 1001–1002.",
-    opts:[{k:"pvcA",l:"PVC fittings allowance (%)",t:"n",st:5},{k:"pprA",l:"PPR fittings allowance (%)",t:"n",st:5}],
+    opts:[{k:"pvcA",l:"PVC fittings allowance (%)",t:"n",st:5},{k:"pprA",l:"PPR fittings allowance (%)",t:"n",st:5},{k:"auto",l:"Pipe runs from fixtures",t:"sel",o:[["0","No, I enter pipe lengths"],["1","Yes, add runs per fixture and risers"]]},{k:"tc",l:"Testing and equipment lines",t:"sel",o:[["1","Yes"],["0","No"]]}],
     fields:[{k:"mark",l:"Mark / location",t:"s"},{k:"item",l:"Item",t:"sel",o:[["wc","Water closet"],["ur","Urinal"],["lav","Lavatory"],["ksink","Kitchen sink"],["fd","Floor drain"],["shw","Shower head and valve"],["fct","Faucet"],["bid","Hand bidet"],["mir","Vanity mirror"],["p100","PVC pipe 100 mm (m)"],["p50","PVC pipe 50 mm (m)"],["ppr20","PPR pipe 20 mm (m)"],["ppr15","PPR pipe 15 mm (m)"]]},{k:"qty",l:"Quantity (pcs or m)",t:"n",st:1}],
-    o:{pvcA:35,pprA:40},
+    o:{pvcA:35,pprA:40,auto:"0",tc:"1"},
     types:[{mark:"Toilets",item:"wc",qty:2},{mark:"Toilets",item:"lav",qty:2},{mark:"Toilets",item:"fd",qty:3},{mark:"Toilets",item:"shw",qty:1},{mark:"Toilets",item:"fct",qty:2},
       {mark:"Toilets",item:"bid",qty:2},{mark:"Toilets",item:"mir",qty:2},{mark:"Pantry",item:"ksink",qty:1},{mark:"Sanitary",item:"p100",qty:18},{mark:"Vent",item:"p50",qty:12},{mark:"Water line",item:"ppr20",qty:30}],
     blank:n=>({mark:"Item "+n,item:"wc",qty:1})},
   {id:"sdr", name:"Septic tank and storm drainage", unit:"lot", hint:"Septic tank and catch basins by inside size (CHB 150 walls, concrete slabs, plaster, waterproofing), storm drain and downspouts by the metre. DPWH 803, 900, 902, 1046, 1001.",
-    opts:[],
+    opts:[{k:"ds",l:"Downspouts from roof area",t:"sel",o:[["0","No"],["1","Yes"]]},{k:"dsA",l:"Roof area per downspout (m²)",t:"n",st:5}],
     fields:[{k:"mark",l:"Mark",t:"s"},{k:"item",l:"Item",t:"sel",o:[["septic","Septic tank, 2 chambers (units)"],["cb","Catch basin (pcs)"],["sd150","Storm drain PVC 150 mm (m)"],["dsp","Downspout PVC 100 mm (m)"]]},{k:"qty",l:"Quantity",t:"n",st:1},
       {k:"L",l:"Inside length (m)",t:"n",st:0.1},{k:"W",l:"Inside width (m)",t:"n",st:0.1},{k:"D",l:"Inside depth (m)",t:"n",st:0.1}],
-    o:{},
+    o:{ds:"0",dsA:80},
     types:[{mark:"ST-1",item:"septic",qty:1,L:2.4,W:1.2,D:1.5},{mark:"CB",item:"cb",qty:3,L:0.6,W:0.6,D:0.9},{mark:"Site drain",item:"sd150",qty:24,L:0,W:0,D:0},{mark:"Roof drains",item:"dsp",qty:16,L:0,W:0,D:0}],
     blank:n=>({mark:"Item "+n,item:"cb",qty:1,L:0.6,W:0.6,D:0.9})},
   {id:"fpro", name:"Fire protection and FDAS", unit:"lot", hint:"FDAS type sets the detectors, panel and cable. Auto smoke detectors = floor area from slabs ÷ area per detector. Labor: NSCA 2022 (DPWH has no FDAS norm).",
     opts:[{k:"typ",l:"FDAS type",t:"sel",o:[["conv","Conventional (zoned)"],["addr","Addressable"],["batt","Battery standalone alarms"]]},{k:"auto",l:"Smoke detectors from floor area",t:"sel",o:[["1","Yes"],["0","No"]]},
-      {k:"spc",l:"Area per smoke detector (m²)",t:"n",st:1},{k:"zones",l:"Panel zones (conventional)",t:"n",st:1},{k:"cab",l:"Cable per wired device (m)",t:"n",st:1},{k:"cond",l:"Cable in conduit",t:"sel",o:[["1","Yes"],["0","No"]]}],
+      {k:"spc",l:"Area per smoke detector (m²)",t:"n",st:1},{k:"zones",l:"Panel zones (conventional)",t:"n",st:1},{k:"cab",l:"Cable per wired device (m)",t:"n",st:1},{k:"cond",l:"Cable in conduit",t:"sel",o:[["1","Yes"],["0","No"]]},{k:"spz",l:"Sprinklers from floor area",t:"sel",o:[["0","No"],["light","Light hazard (20.9 m² per head)"],["ord","Ordinary hazard (12.1 m² per head)"]]},{k:"tc",l:"Testing and equipment lines",t:"sel",o:[["1","Yes"],["0","No"]]}],
     fields:[{k:"mark",l:"Mark / location",t:"s"},{k:"item",l:"Item",t:"sel",o:[["smk","Smoke detector (added to auto)"],["heat","Heat detector"],["pull","Manual pull station"],["hs","Horn / strobe"],["bell","Fire alarm bell"],["facp","Fire alarm control panel"],["ext","Fire extinguisher"],["eml","Emergency light"],["exit","Exit sign"],["spr","Sprinkler head"],["bip50","BI pipe 25–50 mm (m)"],["bip100","BI pipe 65–150 mm (m)"],["avc","Alarm check valve"],["osy","OS&Y gate valve"],["fhc","Fire hose cabinet"],["siam","Siamese connection"],["fpump","Fire pump set (quote)"],["jpump","Jockey pump set (quote)"]]},{k:"qty",l:"Quantity (pcs)",t:"n",st:1}],
-    o:{typ:"conv",auto:"1",spc:84,zones:4,cab:12,cond:"1"},
+    o:{typ:"conv",auto:"1",spc:84,zones:4,cab:12,cond:"1",spz:"0",tc:"1"},
     types:[{mark:"Kitchen",item:"heat",qty:1},{mark:"Exits",item:"pull",qty:2},{mark:"Corridors",item:"hs",qty:2},{mark:"Guard room",item:"facp",qty:1},{mark:"Per 200 m²",item:"ext",qty:4},{mark:"Egress",item:"eml",qty:6},{mark:"Exits",item:"exit",qty:3}],
     blank:n=>({mark:"Item "+n,item:"pull",qty:1})},
   {id:"mech", name:"Mechanical", unit:"lot", hint:"Aircon by type and capacity, exhaust fans, water tank and pump. DPWH 1200 prices aircon installation by supplier quotation; the install output here is assumed (window 4/day, split 2/day).",
-    opts:[],
+    opts:[{k:"tc",l:"Testing and equipment lines",t:"sel",o:[["1","Yes"],["0","No"]]}],
     fields:[{k:"mark",l:"Mark / location",t:"s"},{k:"item",l:"Item",t:"sel",o:[["acW10","Window aircon 1.0 HP"],["acW15","Window aircon 1.5 HP"],["acW20","Window aircon 2.0 HP"],["acS10","Split aircon 1.0 HP"],["acS15","Split aircon 1.5 HP"],["acS20","Split aircon 2.0 HP"],["acS25","Split aircon 2.5 HP"],["exf","Exhaust fan"],["pump","Water tank and booster pump (lot)"]]},{k:"qty",l:"Quantity (pcs)",t:"n",st:1}],
-    o:{},
+    o:{tc:"1"},
     types:[{mark:"Offices",item:"acS15",qty:3},{mark:"Bunk room",item:"acW10",qty:2},{mark:"Toilets",item:"exf",qty:2}],
     blank:n=>({mark:"Item "+n,item:"acS15",qty:1})},
   {id:"elv", name:"CCTV, data and PA", unit:"lot", hint:"Low-voltage systems. Cable per camera, data outlet or speaker comes from the cable length. Labor: NSCA 2022.",
@@ -1911,7 +1921,7 @@ function finishScope(S){
   if(S.haul) S.eq.push({id:"e|haul", d:`Hauling surplus soil, ${fx(S.haul.loose)} m³ loose`, q:S.haul.trips, u:"trip", r:+g.trip||0, tag:"803", rk:"trip"});
   const keepEq = [];
   S.eq.forEach(x => {
-    if(["mixer","bhoe","comp","jhm","trip","weld"].includes(x.rk) && !(x.r>0)) x.nc = true;
+    if(["mixer","bhoe","comp","jhm","trip","weld","pprf","thrd","vacp","megg","hydp"].includes(x.rk) && !(x.r>0)) x.nc = true;
     const ed = x.rk && E.eqEd[x.rk];
     if(ed && ed.off){ (S.removed = S.removed || []).push({id:x.id, kind:"e", d:x.d, q:x.q, u:x.u, rate:true}); return; }
     if(ed && String(ed.d||"").trim()){ const m = /\(([^()]*)\)\s*$/.exec(x.d); x.d = String(ed.d).trim() + (m ? " ("+m[1]+")" : ""); }
@@ -2298,6 +2308,13 @@ Object.assign(ASM, {
   co2:{l:"Convenience outlet, duplex, install", tag:"1101", crew:C2, out:1/0.3, mat:[["co2",1]], cons:0, nopay:true},
   gfci:{l:"GFCI outlet, wet areas, install", tag:"1101", crew:C2, out:1/0.3, mat:[["gfci",1]], cons:0, nopay:true},
   acu:{l:"Special-purpose outlet for aircon, install", tag:"1101", crew:C2, out:1/0.3, mat:[["acu",1]], cons:0, nopay:true},
+  ded:{l:"Dedicated outlet (range, water heater, washer, pump), install", tag:"1101", crew:C2, out:1/0.3, mat:[["acu",1]], cons:0, nopay:true},
+  grnd:{l:"Grounding set: drive rod, clamp, bond to panel (2 h assumed)", tag:"1101", crew:C2, out:0.5, mat:[["grnd",1]], cons:0, nopay:true},
+  mbase:{l:"Meter base and service entrance, install (4 h assumed)", tag:"1102", crew:C3, out:0.25, mat:[["mbase",1]], cons:0, nopay:true},
+  etest:{l:"Insulation resistance and continuity test, per circuit (0.5 h assumed; PEC 2017)", tag:"1101", crew:C2, out:2, mat:[], cons:0, nopay:true},
+  ptest:{l:"Water line pressure test and sanitary line water test, per fixture (0.25 h assumed; NPC)", tag:"1001", crew:C2, out:4, mat:[], cons:0, nopay:true},
+  ftest:{l:"FDAS and sprinkler test and commissioning, per device or head (0.1 h assumed)", tag:"FDAS", crew:C2, out:10, mat:[], cons:0, nopay:true},
+  mtest:{l:"Aircon test run and commissioning, per unit (0.5 h assumed)", tag:"1200", crew:C2, out:2, mat:[], cons:0, nopay:true},
   pnl:{l:"Panelboard with main and branch breakers, install", tag:"1102", crew:C3, out:1/5.5, mat:[["pnl",1]], cons:0},
   cond:{l:"PVC conduit 20 mm with connectors, install", tag:"1100", crew:C1, out:10.6, mat:[["cond20",0.35],["conn",0.7]], cons:0},
   box:{l:"Utility / junction box, install", tag:"1100", crew:C2, out:1/0.4, mat:[["ubox",1]], cons:0, nopay:true},
@@ -2369,7 +2386,7 @@ const XLBL = {smk:"Smoke detectors, added", heat:"Heat detectors", facp:"Fire al
 function rowsQ(S, n, unitOf){ for(const [k,q] of Object.entries(n)) qrow(S, ASM[k] ? ASM[k].l.split(/:| \(|, install/)[0] : (XLBL[k]||k), q, unitOf ? unitOf(k) : "pcs", unitOf && unitOf(k)==="m" ? 2 : 0); }
 /* Electrical: each fixture or device is a point; run = conduit length per point. Conductors: lighting 2 × 3.5 mm²,
    outlets 3 × 3.5 mm² (with ground), aircon outlet 3 × 5.5 mm², switch legs half a run with 2–4 conductors. Feeder 3 × 8.0 mm². */
-const ELEC_PT = {ltS:[2,"w35",1], ltR:[2,"w35",1], pin:[2,"w35",1], ufo:[2,"w35",1], sw1:[2,"w35",0.5], sw2:[3,"w35",0.5], sw3:[4,"w35",0.5],
+const ELEC_PT = {ded:[3,"w55",1], ltS:[2,"w35",1], ltR:[2,"w35",1], pin:[2,"w35",1], ufo:[2,"w35",1], sw1:[2,"w35",0.5], sw2:[3,"w35",0.5], sw3:[4,"w35",0.5],
   co1:[3,"w35",1], co2:[3,"w35",1], gfci:[3,"w35",1], acu:[3,"w55",1]};
 function calcElec(S,o,T){
   const n = countRows(T), R = Math.max(0,+o.run||0), wire = {w35:0, w55:0, w80:0}; let condM = 0, pts = 0;
@@ -2949,7 +2966,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 function defaultState(){
   const scopes = {}; SCOPES.forEach(s => scopes[s.id] = {on:!s.off, o:clone(s.o), types:clone(s.types), extra:[]});
   return {v:2, active:"ftg", tier:"pro", tierV2:true, win:"scope",
-    g:{prod:"auto", mobOn:"1", mobP:null, cwaste:5, stock:"6", reuse:3, wF:1359, wS:981.5, wU:755, pace:"avg", minor:10, mixer:1376, vib:null, trip:2300, weld:850, exc:"dpwh", bhoe:2990, comp:123, jhm:null, lpct:35, job:"pvat", vat:12, ocm:10, cp:10},
+    g:{prod:"auto", mobOn:"1", mobP:null, cwaste:5, stock:"6", reuse:3, wF:1359, wS:981.5, wU:755, pace:"avg", minor:10, mixer:1376, vib:null, trip:2300, weld:850, exc:"dpwh", bhoe:2990, comp:123, jhm:null, pprf:null, thrd:null, vacp:null, megg:null, hydp:null, lpct:35, job:"pvat", vat:12, ocm:10, cp:10},
     rates:Object.fromEntries(Object.entries(RATES).map(([k,v])=>[k,v.r])), scopes,
     gr:{on:true, items:clone(GR_DEFAULT)}, ovr:{}, custom:[], edLines:false,
     cm:{adv:15, ret:10, retCap:50, tax:"auto", vatReg:"1", ewt:2, fvat:5, vos:[], bills:[], mr:0}, track:{entries:[]},
@@ -3208,7 +3225,7 @@ function renderRates(){
 /* Rates > Labor and Rates > Equipment. Built-in rows drive the crews and equipment lines; rows added with + are your own
    reference rates, picked from the description box when you add a labor or equipment row in the DUPA tab. */
 const LAB_B = [["wF","f","Foreman","NCR-28 ₱755 × DPWH factor 1.80"],["wS","s","Skilled","NCR-28 ₱755 × DPWH factor 1.30"],["wU","u","Unskilled","NCR-28 ₱755 × DPWH factor 1.00"]];
-const EQ_B = [["mixer","Mixer, one-bagger","day"],["vib","Concrete vibrator (optional)","day"],["trip","Hauling, per truck trip","trip"],["weld","Welding machine","day"],["bhoe","Backhoe 0.80 m³, wet","hr"],["comp","Plate compactor 5 HP, wet","hr"],["jhm","Jackhammer + air compressor, wet","hr"]];
+const EQ_B = [["mixer","Mixer, one-bagger","day"],["vib","Concrete vibrator (optional)","day"],["trip","Hauling, per truck trip","trip"],["weld","Welding machine","day"],["bhoe","Backhoe 0.80 m³, wet","hr"],["comp","Plate compactor 5 HP, wet","hr"],["jhm","Jackhammer + air compressor, wet","hr"],["pprf","PPR fusion welding machine","day"],["thrd","Pipe threader (BI pipe)","day"],["vacp","Vacuum pump and gauges (aircon)","day"],["megg","Insulation tester (megger)","day"],["hydp","Hydrostatic test pump","day"]];
 function orderAfter(base, extra){ const out = [...base]; for(const x of extra){ const j = out.findIndex(o => o.id===x.after); if(j<0){ out.push(x); continue; } let p = j+1; while(p<out.length && out[p].user && out[p].after===x.after) p++; out.splice(p,0,x); } return out; }
 function renderLabEq(){
   const btn = (kind, id, lab, dis) => `<span class="rowbtns"><button type="button" class="rb" data-${kind}ins="${id}" title="Insert a row below" aria-label="Insert a row below ${esc(lab)}">+</button><button type="button" class="rb" data-${kind}del="${id}" title="${dis?esc(dis):"Remove"}" aria-label="Remove ${esc(lab)}"${dis?" disabled":""}>−</button></span>`;
@@ -4238,7 +4255,7 @@ function buildWorkbook(test){
   [["wF","Foreman","f"],["wS","Skilled","s"],["wU","Unskilled","u"]].forEach(([k,d,c]) => { rr[k] = RT.length+1; RT.push([k, ((st.labEd||{})[c]||{}).d || d, "day", +g[k]||0, "NCR-28 minimum × DPWH factor"]); });
   (st.userLab||[]).filter(x => x.d).forEach(x => RT.push(["", x.d, x.u||"day", x.r===""?null:+x.r, (x.src||"Your rate")+" (reference; DUPA lines carry their own value)"]));
   RT.push([]); RT.push(["","EQUIPMENT AND TOOLS"]);
-  [["mixer","Mixer, one-bagger","day"],["vib","Concrete vibrator","day"],["trip","Hauling, per truck trip","trip"],["weld","Welding machine","day"],["bhoe","Backhoe 0.80 m³, wet","hr"],["comp","Plate compactor 5 HP, wet","hr"],["jhm","Jackhammer + air compressor, wet","hr"],["minor","Minor tools","% of labor"]].forEach(([k,d,u]) => { rr[k] = RT.length+1; RT.push([k, ((st.eqEd||{})[k]||{}).off ? d+" (not used on this project)" : ((st.eqEd||{})[k]||{}).d || d, u, +g[k]||0, k==="trip"?"Transportify open truck base, Metro Manila (excludes tipping fees)":k==="weld"?"Metro Manila rental listing ₱750–850/day (dated); gov't schedule ₱577":!(+g[k]>0)&&k!=="minor"?"NEEDS CANVASS (no dated public rental price); use the DPWH equipment rental rates for gov't":"User input"]); });
+  [["mixer","Mixer, one-bagger","day"],["vib","Concrete vibrator","day"],["trip","Hauling, per truck trip","trip"],["weld","Welding machine","day"],["bhoe","Backhoe 0.80 m³, wet","hr"],["comp","Plate compactor 5 HP, wet","hr"],["jhm","Jackhammer + air compressor, wet","hr"],["pprf","PPR fusion welding machine","day"],["thrd","Pipe threader (BI pipe)","day"],["vacp","Vacuum pump and gauges (aircon)","day"],["megg","Insulation tester (megger)","day"],["hydp","Hydrostatic test pump","day"],["minor","Minor tools","% of labor"]].forEach(([k,d,u]) => { rr[k] = RT.length+1; RT.push([k, ((st.eqEd||{})[k]||{}).off ? d+" (not used on this project)" : ((st.eqEd||{})[k]||{}).d || d, u, +g[k]||0, k==="trip"?"Transportify open truck base, Metro Manila (excludes tipping fees)":k==="weld"?"Metro Manila rental listing ₱750–850/day (dated); gov't schedule ₱577":!(+g[k]>0)&&k!=="minor"?"NEEDS CANVASS (no dated public rental price); use the DPWH equipment rental rates for gov't":"User input"]); });
   (st.userEq||[]).filter(x => x.d).forEach(x => RT.push(["", x.d, x.u||"day", x.r===""?null:+x.r, (x.src||"Your rate")+" (reference; DUPA lines carry their own value)"]));
   const ref = k => `Rates!$D$${rr[k]}`, W = {f:ref("wF"), s:ref("wS"), u:ref("wU")};
   const wsR = sheetFrom(XLSX, RT, ["D"], 5); wsR["!cols"] = [{wch:9},{wch:60},{wch:11},{wch:13},{wch:44}];
@@ -4820,7 +4837,7 @@ function wizRender(){
     <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${S.done} of ${S.tot} parts fully priced${nUn ? ` · <span class="needtxt">${nUn} item${nUn>1?"s":""} still need a price</span>` : " · all priced"}</p>
     <label class="wjump"><span class="sr">Go to step</span><select id="wizJump">${steps.map((s,j) => `<option value="${j}"${j===wiz.i?" selected":""}>${j+1}. ${esc(s.n)}${mark(j)}</option>`).join("")}</select></label>
     <ol class="wcrumbs">${steps.map((s,j) => `<li><button type="button" data-wgo="${j}" class="${j===wiz.i?"cur ":""}${S.st[j]||""}" title="${esc(s.n)}${mark(j)}" aria-label="Step ${j+1}: ${esc(s.n)}${mark(j)}">${j+1}</button></li>`).join("")}</ol>`;
-  $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : st.k==="price" ? wizPrice() : wizScope(st);
+  $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : st.k==="price" ? wizPrice() : st.k==="rooms" ? wizRooms() : wizScope(st);
   if(st.k==="sc"){ state.active = st.id; renderEditor(); $("wizEd").appendChild($("editor")); save(); }
   const next = steps[wiz.i+1];
   $("wizNav").innerHTML = `<div class="wsum" id="wizSum"></div><button type="button" class="btn" id="wizBack"${wiz.i===0?" disabled":""}>← Back</button>
@@ -4836,6 +4853,7 @@ function wizStatus(steps){
     if(s.k==="info"){ const i = state.info || {}; v = ((state.proj && state.proj.name) || i.title || i.owner || i.loc) ? "done" : ""; }
     else if(s.k==="pick") v = steps.some(x => x.k==="sc") ? "done" : "";
     else if(s.k==="price") v = (state.wizSeen||{}).price ? "done" : "";
+    else if(s.k==="rooms") v = (state.rooms||[]).length ? "done" : "";
     else if(s.k==="sc"){ const k = un[names[s.id] || s.n] || 0; n[j] = k; v = k ? "need" : "done"; }
     else if(s.k==="rev") v = (allPriced || state.cowork) && steps.every((x, q) => q===j || st[q]==="done") ? "done" : "";
     st[j] = v; tot++; if(v==="done") done++; });
@@ -5716,11 +5734,12 @@ const PHASES = [["proj","Project"],["str","Structure"],["arch","Architectural"],
 const PHASE_OF = {demo:"str",ftg:"str",wftg:"str",col:"str",beam:"str",slab:"str",stair:"str",sog:"str",steel:"str",
   elec:"mepf",elv:"mepf",plmb:"mepf",sdr:"mepf",fpro:"mepf",mech:"mepf"};
 const PH_ORD = Object.fromEntries(PHASES.map(([k],i) => [k,i]));
-const phaseOf = s => s.k==="info" || s.k==="pick" ? "proj" : s.k==="price" ? "price" : s.k==="rev" ? "out" : (PHASE_OF[s.id] || "arch");
+const phaseOf = s => s.k==="info" || s.k==="pick" || s.k==="rooms" ? "proj" : s.k==="price" ? "price" : s.k==="rev" ? "out" : (PHASE_OF[s.id] || "arch");
 { const _ws = wizSteps; wizSteps = function(){
   const s = _ws(), head = s.filter(x => x.k==="info" || x.k==="pick"), sc = s.filter(x => x.k==="sc"), rev = s.filter(x => x.k==="rev");
   sc.forEach((x,i) => x._o = i); sc.sort((a,b) => PH_ORD[phaseOf(a)] - PH_ORD[phaseOf(b)] || a._o - b._o);
-  return [...head, ...sc, ...(state.cowork ? [] : [{k:"price", n:"Pricing: overhead, profit and VAT"}]), ...rev]; }; }
+  const mep = sc.some(x => PHASE_OF[x.id]==="mepf") ? [{k:"rooms", n:"Rooms (for MEPFS)"}] : [];
+  return [...head, ...mep, ...sc, ...(state.cowork ? [] : [{k:"price", n:"Pricing: overhead, profit and VAT"}]), ...rev]; }; }
 function wizPriceTiles(r){
   if(!r) return ""; const pro = tier!=="free";
   if(!pro) return tile("Materials cost", peso(r.matTotal), "Free: quantities and materials. Labor, overhead and VAT are in Basic and Pro.", true);
@@ -5836,6 +5855,201 @@ function wizJobSel(){ return `    <label><span class="lt">Who is this estimate f
       <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
       <option value="pnon"${state.g.job==="pnon"?" selected":""}>Private client, non-VAT contractor</option>
       <option value="gov"${state.g.job==="gov"?" selected":""}${tier!=="pro"?" disabled":""}>Government project (approved budget, ABC)</option></select></label>`; }
+
+/* ======================= r22.5: MEPFS ESTIMATING =======================
+   Rooms first: one list of rooms (floor, name, use, area) suggests the counts for every MEPFS work; you review and apply.
+   The works then build up the way the trades do: points and circuits with a load schedule (PEC 2017), fixture units and
+   pipe runs (NPC), sprinklers by hazard, downspouts by roof area, testing and commissioning labor, and equipment days.
+   New items carry no price until you enter a quotation: they show as "needs a price". */
+const R_USE = [["bed","Bedroom"],["living","Living room"],["dining","Dining"],["kitchen","Kitchen"],["toilet","Toilet and bath"],["laundry","Laundry / service"],
+  ["office","Office / work room"],["conf","Conference / function room"],["corr","Corridor / lobby"],["stair","Stair hall"],["store","Storage / utility"],
+  ["garage","Garage / carport"],["balc","Balcony / terrace"],["other","Other room"]];
+const R_USE_L = Object.fromEntries(R_USE);
+const roomsOf = () => (state.rooms = Array.isArray(state.rooms) ? state.rooms : []);
+const occOf = rooms => Math.max(1, Math.round(rooms.reduce((a,r) => a + (r.use==="bed" ? 2 : r.use==="office" ? (+r.area||0)/9.3 : r.use==="conf" ? (+r.area||0)/3 : 0), 0)));
+function roomsHTML(){
+  const R = roomsOf(), nF = storeysOf(), tot = R.reduce((a,r) => a + (+r.area||0), 0);
+  const rows = R.map((r,i) => `<tr><td><select data-rm="${i}" data-rk="fl" aria-label="Floor">${Array.from({length:nF},(_,k) => `<option value="${k+1}"${+r.fl===k+1?" selected":""}>${k===0?"Ground":ordinal(k+1)}</option>`).join("")}</select></td>
+    <td><input data-rm="${i}" data-rk="name" value="${esc(r.name||"")}" aria-label="Room name"></td>
+    <td><select data-rm="${i}" data-rk="use" aria-label="Use">${R_USE.map(([k,l]) => `<option value="${k}"${r.use===k?" selected":""}>${l}</option>`).join("")}</select></td>
+    <td><input data-rm="${i}" data-rk="area" type="number" min="0" step="0.5" value="${esc(r.area ?? "")}" aria-label="Area (m²)"></td>
+    <td><button type="button" class="btn small ghost" data-rmdel="${i}" aria-label="Remove ${esc(r.name||"room")}">✕</button></td></tr>`).join("");
+  return `<h2>Rooms (for MEPFS) <span class="tag">Basic</span></h2>
+    <p class="hint" style="margin-top:0">List the rooms once, from the floor plans. Each MEPFS work (electrical, plumbing, aircon, fire protection, CCTV and data, drainage) can then suggest its counts from them: lights, outlets, circuits, fixtures, aircon sizes, detectors. You review every suggestion before it goes in.</p>
+    <div class="tablewrap"><table class="roomtbl"><thead><tr><th>Floor</th><th>Room</th><th>Use</th><th class="n">Area (m²)</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="5" class="hint">No rooms yet. Add them with the buttons below.</td></tr>`}</tbody></table></div>
+    <div class="actions" style="margin-top:8px">${[["bed","+ Bedroom"],["toilet","+ Toilet"],["kitchen","+ Kitchen"],["living","+ Living"],["dining","+ Dining"],["office","+ Office"],["corr","+ Corridor"],["laundry","+ Laundry"],["garage","+ Garage"],["other","+ Other"]].map(([k,l]) => `<button type="button" class="btn small" data-rmadd="${k}">${l}</button>`).join("")}</div>
+    <p class="hint">${R.length} room${R.length===1?"":"s"} · ${fx(tot,1)} m² · about ${occOf(R)} occupants (2 per bedroom, 9.3 m² per office person)</p>`;
+}
+function wizRooms(){ return `<div class="panel" id="wizRoomsP">${roomsHTML()}</div>`; }
+function roomsRedraw(){ if($("roomsPanel")) $("roomsPanel").innerHTML = roomsHTML(); if($("wizRoomsP")) $("wizRoomsP").innerHTML = roomsHTML(); }
+document.addEventListener("input", e => { const el = e.target; if(el.dataset.rm===undefined) return; const r = roomsOf()[+el.dataset.rm]; if(!r) return;
+  const k = el.dataset.rk; r[k] = k==="area" ? (el.value==="" ? "" : parseFloat(el.value)||0) : k==="fl" ? +el.value : el.value; save(); });
+document.addEventListener("change", e => { const el = e.target; if(el.dataset.rm===undefined || el.dataset.rk==="area" || el.dataset.rk==="name") return; save(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-rmadd]"), d = e.target.closest("[data-rmdel]"); if(!a && !d) return;
+  const R = roomsOf();
+  if(a){ const u = a.dataset.rmadd, n = R.filter(r => r.use===u).length + 1, A = {bed:12,toilet:4,kitchen:9,living:18,dining:10,office:15,corr:8,laundry:5,garage:18,other:10}[u] || 10;
+    const fl = R.length ? (+R[R.length-1].fl || 1) : 1; R.push({fl, name:`${R_USE_L[u]}${n>1||u==="bed"||u==="toilet"?" "+n:""}`, use:u, area:A}); }
+  else R.splice(+d.dataset.rmdel, 1);
+  save(); roomsRedraw(); if(document.body.classList.contains("guided")){ const S = wizStatus(wizSteps()); void S; }
+});
+{ const _sw = showWin; showWin = function(w){ _sw(w); if(w==="setup") roomsRedraw(); }; }
+{ const _po2 = projOpenState; projOpenState = function(s, m){ _po2(s, m); roomsRedraw(); }; }
+
+/* suggestions per MEPFS work, from the rooms */
+function acUnits(r){ const A = +r.area||0, hi = r.use==="office" || r.use==="conf";
+  const steps = hi ? [[10,"acS10"],[15,"acS15"],[20,"acS20"],[26,"acS25"]] : [[12,"acS10"],[18,"acS15"],[25,"acS20"],[32,"acS25"]];
+  for(const [lim,k] of steps) if(A <= lim) return [[k,1]];
+  return [["acS25", Math.ceil(A / steps[3][0])]]; }
+function mepSuggest(id){
+  const R = roomsOf().filter(r => (+r.area||0) > 0), nF = storeysOf(), add = {}, why = {};
+  const put = (k, q, w) => { if(!(q>0)) return; add[k] = (add[k]||0) + q; (why[k] = why[k] || new Set()).add(w); };
+  const totA = R.reduce((a,r) => a + (+r.area||0), 0), uses = u => R.filter(r => r.use===u);
+  const opts = {};
+  if(id==="elec"){
+    const LT = {bed:["ltS",9],living:["ltS",8],dining:["ltS",8],kitchen:["ltS",6],toilet:["pin",3],laundry:["ltS",8],office:["ltR",7],conf:["ltR",6],corr:["pin",6],stair:["pin",6],store:["ltS",10],garage:["ltS",12],balc:["pin",6],other:["ltS",9]};
+    const CO = {bed:[2,6],living:[3,5],dining:[2,99],kitchen:[3,3],office:[2,4],conf:[2,6],garage:[1,99],store:[1,99],corr:[1,99],balc:[1,99],other:[1,99]};
+    for(const r of R){ const A = +r.area, u = r.use, nm = r.name || R_USE_L[u];
+      const [lk, apl] = LT[u] || LT.other, nl = Math.max(1, Math.ceil(A/apl - 1e-9)); put(lk, nl, nm);
+      if(CO[u]) put("co2", Math.max(CO[u][0], Math.ceil(A/CO[u][1] - 1e-9)), nm);
+      if(["toilet","kitchen","laundry","balc"].includes(u)) put("gfci", 1, nm);
+      put(["stair","corr"].includes(u) ? "sw3" : ["living","office","conf"].includes(u) ? "sw2" : "sw1", nl > 6 ? 2 : 1, nm);
+      if(["bed","living","office","conf"].includes(u)) put("acu", acUnits(r).reduce((a,[,q]) => a+q, 0), nm);
+      if(["kitchen","laundry"].includes(u) || (u==="toilet" && A >= 3)) put("ded", 1, nm + (u==="kitchen" ? " (range)" : u==="laundry" ? " (washer)" : " (water heater)"));
+    }
+    put("pnl", nF >= 3 ? nF : 1, nF >= 3 ? "one per floor" : "main panel"); put("grnd", 1, "panel grounding"); put("mbase", 1, "service entrance");
+  }
+  if(id==="plmb"){
+    for(const r of uses("toilet")){ const nm = r.name || "Toilet"; put("wc",1,nm); put("lav",1,nm); put("fd",1,nm); put("fct",1,nm); put("bid",1,nm); put("mir",1,nm); if((+r.area||0) >= 2.5) put("shw",1,nm); }
+    for(const r of uses("kitchen")){ const nm = r.name || "Kitchen"; put("ksink",1,nm); put("fct",1,nm); }
+    for(const r of uses("laundry")){ const nm = r.name || "Laundry"; put("fd",1,nm); put("fct",1,nm); }
+    for(const r of uses("balc")) put("fd",1,r.name || "Balcony");
+    opts.auto = "1";
+  }
+  if(id==="mech"){
+    for(const r of R){ const nm = r.name || R_USE_L[r.use];
+      if(["bed","living","office","conf"].includes(r.use)) for(const [k,q] of acUnits(r)) put(k, q, `${nm}, ${fx(+r.area,1)} m²`);
+      if(["toilet","kitchen"].includes(r.use)) put("exf", 1, nm); }
+    put("pump", 1, `${occOf(R)} occupants × 150 L/day`);
+  }
+  if(id==="fpro"){
+    for(const r of uses("kitchen")) put("heat", 1, r.name || "Kitchen");
+    put("facp", 1, "panel"); put("pull", nF, "one per floor at the exit"); put("hs", nF, "one per floor");
+    put("ext", Math.max(nF, Math.ceil(totA/200 - 1e-9)), "one per 200 m², at least one per floor");
+    const eg = uses("corr").length + uses("stair").length; put("eml", eg + nF, "corridors, stairs and one per floor"); put("exit", nF + uses("stair").length, "exits and stairs");
+  }
+  if(id==="elv"){
+    for(const r of R){ const nm = r.name || R_USE_L[r.use], A = +r.area;
+      if(r.use==="office") put("drop", Math.max(1, Math.ceil(A/8 - 1e-9)), nm); else if(["bed","living"].includes(r.use)) put("drop", 1, nm); else if(r.use==="conf") put("drop", 2, nm);
+      if(["corr","living"].includes(r.use)) put("camI", 1, nm); if(r.use==="garage") put("camO", 1, nm); }
+    put("camO", 2, "perimeter, front and back");
+    const cams = (add.camI||0) + (add.camO||0); if(cams){ put(cams > 8 ? "nvr16" : "nvr8", 1, `${cams} cameras`); put("hdd",1,"recorder"); put("mon",1,"viewing"); put("sign",1,"entrance (NPC notice)"); }
+    if((add.drop||0) > 0){ put("rack",1,"network cabinet"); if(add.drop > 6) put("pp24", Math.ceil(add.drop/24 - 1e-9), `${add.drop} data outlets`); }
+  }
+  if(id==="sdr"){
+    const occ = occOf(R), L = occ <= 6 ? 2.0 : occ <= 12 ? 2.4 : 3.0;
+    put("septic", 1, `${occ} occupants`); put("cb", Math.max(2, nF + 1), "yard and roof drains"); put("sd150", 15, "site drain to the street (check the site plan)");
+    opts.ds = "1"; opts._septic = {L, W:L/2, D:1.5};
+  }
+  return {add, why, opts};
+}
+function sugRows(id, S){
+  const d = SCOPE_BY[id], lab = Object.fromEntries((d.fields.find(f => f.k==="item")||{o:[]}).o), out = [];
+  for(const [k,q] of Object.entries(S.add)){ const row = {mark:"From rooms: " + [...S.why[k]].slice(0,3).join(", ") + (S.why[k].size>3 ? "…" : ""), item:k, qty:Math.round(q*100)/100};
+    if(id==="sdr"){ Object.assign(row, k==="septic" ? S.opts._septic : k==="cb" ? {L:0.6,W:0.6,D:0.9} : {L:0,W:0,D:0}); }
+    out.push({row, l:lab[k] || k}); }
+  return out;
+}
+const MEP_IDS = new Set(["elec","plmb","mech","fpro","elv","sdr"]);
+{ const _re2 = renderEditor; renderEditor = function(){ _re2();
+  const id = state.active; if(!MEP_IDS.has(id) || isCustom(id)) return;
+  const R = roomsOf(), hint = $("editor").querySelector("p.hint"); if(!hint) return;
+  hint.insertAdjacentHTML("afterend", `<div class="sugbox"><span><b>Suggest from rooms</b> <span class="hint" style="margin:0">${R.length ? `${R.length} room${R.length>1?"s":""}, ${fx(R.reduce((a,r)=>a+(+r.area||0),0),1)} m²` : "no rooms yet: list them in Project setup (or step Rooms)"}</span></span>
+    <button type="button" class="btn small" data-sug="${id}"${R.length?"":" disabled"}>Suggest counts</button><div id="sugPrev" class="sugprev" hidden></div></div>`); }; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sug],[data-sugok],[data-sugx]"); if(!b) return;
+  const pv = $("sugPrev"); if(!pv) return;
+  if(b.dataset.sugx!==undefined){ pv.hidden = true; return; }
+  const id = b.dataset.sug || b.dataset.sugok, S = mepSuggest(id), rows = sugRows(id, S);
+  if(b.dataset.sug){
+    pv.hidden = false;
+    pv.innerHTML = rows.length ? `<div class="tablewrap"><table><thead><tr><th>Item</th><th class="n">Qty</th><th>From</th></tr></thead><tbody>${rows.map(x => `<tr><td>${esc(x.l)}</td><td class="n">${fx(x.row.qty, x.row.qty%1 ? 1 : 0)}</td><td class="hint" style="margin:0">${esc(x.row.mark.replace(/^From rooms: /,""))}</td></tr>`).join("")}</tbody></table></div>
+      ${Object.keys(S.opts).filter(k => k[0]!=="_").length ? `<p class="hint">Also turns on: ${S.opts.auto ? "pipe runs from fixtures" : ""}${S.opts.ds ? "downspouts from roof area" : ""}.</p>` : ""}
+      <div class="actions"><button type="button" class="btn small primary" data-sugok="${id}">Apply: replace this work's rows</button><button type="button" class="btn small ghost" data-sugx="1">Cancel</button></div>
+      <p class="hint">Rule-of-thumb counts for a first estimate. Check them against the electrical, plumbing and mechanical plans. Undo works.</p>`
+      : `<p class="hint">These rooms suggest nothing for this work (for example no toilets or kitchens for plumbing).</p><div class="actions"><button type="button" class="btn small ghost" data-sugx="1">Close</button></div>`;
+    return; }
+  const sc = state.scopes[id]; if(!sc || !rows.length) return;
+  sc.types = rows.map(x => x.row); for(const [k,v] of Object.entries(S.opts)) if(k[0]!=="_") sc.o[k] = v;
+  if(sc.o.tc===undefined && SCOPE_BY[id].o.tc) sc.o.tc = "1";
+  sc.on = true; renderEditor(); calc(); save(); if(typeof histMsg==="function") histMsg(`Applied ${rows.length} rows from rooms · Undo with Ctrl+Z`);
+});
+
+/* better takeoff on top of the existing works */
+const cnt = T => { const m = {}; for(const r of (T||[])){ const q = Math.max(0, +r.qty||0); if(q>0) m[r.item] = (m[r.item]||0) + q; } return m; };
+const eqLine = (S, rk, d, days, tag) => { if(days > 0) S.eq.push({id:"e|"+rk, d, q:Math.round(days*100)/100, u:"day", r:+E.g[rk]||0, tag, rk}); };
+const STD_A = [30,40,50,60,70,80,100,125,150,175,200,225,250,300];
+const FEED = [[8,50],[14,65],[22,85],[30,100],[38,115],[50,130],[60,150],[80,175],[100,200],[125,230],[150,255]];
+{ const _ce = CALC.elec; CALC.elec = function(S,o,T,ctx){ _ce(S,o,T,ctx);
+  const n = cnt(T), lt = (n.ltS||0)+(n.ltR||0)+(n.pin||0)+(n.ufo||0), co = (n.co1||0)+(n.co2||0)+(n.gfci||0), ac = n.acu||0, dd = n.ded||0;
+  if(!(lt+co+ac+dd)) return;
+  const cL = Math.ceil(lt/10 - 1e-9), cO = Math.ceil(co/8 - 1e-9), circ = cL + cO + ac + dd;
+  const vaL = (n.ltS||0)*20 + (n.ltR||0)*40 + (n.pin||0)*12 + (n.ufo||0)*100, vaO = co*180, vaA = ac*Math.max(0, +o.va||1500), vaD = dd*2000;
+  const gen = vaL/0.9 + vaO, dem = Math.min(gen, 3000) + Math.max(0, gen-3000)*0.35 + vaA + vaD, amp = dem/230;
+  const mainA = STD_A.find(a => a >= amp*1.25) || 300, feed = (FEED.find(([,a]) => a >= mainA) || FEED[FEED.length-1])[0];
+  qrow(S, `Circuits: ${cL} lighting (≤10 points), ${cO} outlet (≤8), ${ac} aircon, ${dd} dedicated`, circ, "circuits", 0);
+  qrow(S, "Connected load", Math.round(vaL/0.9 + vaO + vaA + vaD), "VA", 0); qrow(S, "Demand load (PEC 220: first 3,000 VA at 100%, rest at 35%; aircon and dedicated at 100%)", Math.round(dem), "VA", 0);
+  qrow(S, "Main breaker", mainA, "A", 0); qrow(S, "Feeder, THHN copper (75 °C)", feed, "mm²", 0);
+  if(feed > 8 && n.pnl) S.flags.push(`This load needs a ${feed} mm² feeder and a ${mainA} A main breaker; the feeder is priced as 8.0 mm². Price the larger wire as an added line.`);
+  if(n.pnl && circ + Math.ceil(circ*0.2) > 6*n.pnl) S.flags.push(`${circ} circuits plus 20% spare need about ${circ + Math.ceil(circ*0.2)} branch breakers; the panelboard price is for 6 branches. Price a bigger panel.`);
+  if(!n.grnd && n.pnl) S.flags.push("No grounding set entered (PEC 2017 Art. 2.50). Add one per service.");
+  if(o.tc==="1"){ applyAsm(S, "etest", circ, "circuit"); eqLine(S, "megg", "Insulation tester (megger)", Math.max(0.5, circ*0.5/8), "1101"); }
+}; }
+{ const _cp = CALC.plmb; CALC.plmb = function(S,o,T,ctx){
+  const n = cnt(T), fx_ = ["wc","ur","lav","ksink","shw","fct","bid","fd"].reduce((a,k) => a + (n[k]||0), 0), nF = Math.max(1, +(CUR_ST && CUR_ST.sched && CUR_ST.sched.storeys) || 1);
+  let rows = T;
+  if(o.auto==="1" && fx_ > 0){
+    const wat = ["wc","ur","lav","ksink","shw","fct","bid"].reduce((a,k) => a + (n[k]||0), 0), stacks = Math.max(1, Math.ceil((n.wc||0)/2 - 1e-9)), rise = (nF-1)*3.0*stacks;
+    const p100 = (n.wc||0)*3 + rise + 6, p50 = ((n.lav||0)+(n.ksink||0)+(n.fd||0)+(n.shw||0)+(n.ur||0))*2.5 + fx_*1.5 + rise, ppr = wat*3.5 + rise + 6;
+    rows = [...T, {mark:"Auto runs", item:"p100", qty:Math.round(p100*10)/10}, {mark:"Auto runs", item:"p50", qty:Math.round(p50*10)/10}, {mark:"Auto runs", item:"ppr20", qty:Math.round(ppr*10)/10}];
+  }
+  _cp(S,o,rows,ctx);
+  if(!fx_) return;
+  const WS = {wc:3, ur:3, lav:1, ksink:2, shw:2, fct:1, bid:1}, DF = {wc:4, ur:2, lav:1, ksink:2, shw:2, fd:2, bid:1};
+  const ws = Object.entries(WS).reduce((a,[k,v]) => a + v*(n[k]||0), 0), df = Object.entries(DF).reduce((a,[k,v]) => a + v*(n[k]||0), 0);
+  const sup = ws <= 10 ? 20 : ws <= 20 ? 25 : ws <= 40 ? 32 : ws <= 80 ? 40 : 50, drn = df > 180 || (n.wc||0) > 20 ? 150 : n.wc ? 100 : df <= 6 ? 75 : 100;
+  qrow(S, "Water supply fixture units (NPC, private use)", ws, "WSFU", 0); qrow(S, "Drainage fixture units (NPC)", df, "DFU", 0);
+  qrow(S, "Water service / main supply pipe", sup, "mm", 0); qrow(S, "Building drain and soil stack", drn, "mm", 0);
+  if(o.auto==="1") S.flags.push("Pipe runs added automatically: 3.5 m water line per fixture, 3 m soil pipe per water closet, 2.5 m waste plus 1.5 m vent per fixture, risers floor to floor per stack, and 6 m to the main or septic. Check against the plumbing layout.");
+  if(o.tc==="1"){ applyAsm(S, "ptest", fx_, "fixture"); const ppr = rows.filter(r => r.item==="ppr20" || r.item==="ppr15").reduce((a,r) => a + (+r.qty||0), 0);
+    eqLine(S, "pprf", "PPR fusion welding machine", ppr/3/8, "1002-3"); eqLine(S, "hydp", "Hydrostatic test pump", Math.max(0.5, fx_*0.25/8), "1001"); }
+}; }
+{ const _cf = CALC.fpro; CALC.fpro = function(S,o,T,ctx){
+  const fa = (ctx.sogArea||0) + (ctx.slabArea||0); let rows = T, heads = 0;
+  if((o.spz==="light" || o.spz==="ord") && fa > 0){ heads = Math.ceil(fa / (o.spz==="light" ? 20.9 : 12.1) - 1e-9);
+    rows = [...T, {mark:"Auto sprinklers", item:"spr", qty:heads}, {mark:"Auto sprinklers", item:"bip50", qty:Math.round(heads*3.0)}, {mark:"Auto sprinklers", item:"bip100", qty:Math.round(heads*0.6)}]; }
+  _cf(S,o,rows,ctx);
+  if(heads){ qrow(S, `Sprinkler heads from floor area: ${fx(fa)} m² ÷ ${o.spz==="light" ? "20.9" : "12.1"} m² (NFPA 13 ${o.spz==="light" ? "light" : "ordinary"} hazard)`, heads, "pcs", 0);
+    S.flags.push("Auto sprinklers: 3.0 m branch pipe and 0.6 m main pipe per head. Add riser, alarm check valve, OS&Y valves and fire department connection as rows; size by hydraulic calculation."); }
+  if(o.tc==="1"){ const n = cnt(rows), dev = ["smk","heat","pull","hs","bell"].reduce((a,k) => a + (n[k]||0), 0) + (S.q.find(q => /^Smoke detectors, auto/.test(q[0])) || [0,0])[1] + (n.spr||0);
+    if(dev > 0) applyAsm(S, "ftest", dev, "device");
+    const bi = (n.bip50||0) + (n.bip100||0); eqLine(S, "thrd", "Pipe threader (BI pipe)", bi/4.8/8, "1202"); if(n.spr) eqLine(S, "hydp", "Hydrostatic test pump", Math.max(0.5, n.spr*0.1/8), "1202"); }
+}; }
+{ const _cm = CALC.mech; CALC.mech = function(S,o,T,ctx){ _cm(S,o,T,ctx);
+  const n = cnt(T), split = Object.entries(n).filter(([k]) => k.startsWith("acS")).reduce((a,[,q]) => a+q, 0), all = split + Object.entries(n).filter(([k]) => k.startsWith("acW")).reduce((a,[,q]) => a+q, 0);
+  if(o.tc==="1" && all){ applyAsm(S, "mtest", all, "unit"); eqLine(S, "vacp", "Vacuum pump and gauges (aircon)", split/2, "1200"); }
+  const el = CUR_ST && CUR_ST.scopes && CUR_ST.scopes.elec; if(el && el.on && all){ const ac = cnt(el.types).acu || 0; if(ac !== all) S.flags.push(`${all} aircon unit${all>1?"s":""} here but ${ac} aircon outlet${ac===1?"":"s"} in Electrical. Match them.`); }
+}; }
+{ const _cs = CALC.sdr; CALC.sdr = function(S,o,T,ctx){
+  let rows = T, nds = 0; const nF = Math.max(1, +(CUR_ST && CUR_ST.sched && CUR_ST.sched.storeys) || 1);
+  if(o.ds==="1"){ const area = ctx.roofArea || ctx.slabArea / nF || ctx.sogArea; if(area > 0){ nds = Math.max(2, Math.ceil(area / Math.max(20, +o.dsA||80) - 1e-9));
+    rows = [...T, {mark:"Auto downspouts", item:"dsp", qty:Math.round(nds*(nF*3+1)*10)/10, L:0, W:0, D:0}]; } }
+  _cs(S,o,rows,ctx);
+  if(nds) qrow(S, `Downspouts from roof area, ${nds} × ${fx(nF*3+1,1)} m (one per ${fx(+o.dsA||80,0)} m² of roof)`, nds, "pcs", 0);
+}; }
+let CUR_ST = null;
+{ const _cmp = compute; compute = function(st, ...a){ CUR_ST = st; return _cmp(st, ...a); }; }
+roomsRedraw(); calc();
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
