@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.3.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.4.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -499,6 +499,17 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 .pvpages{flex:1;overflow:auto;background:#6f6f6f;border-radius:8px;padding:12px;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:200px}
 .pvpages canvas{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:100%;height:auto;flex:none}
 .pvmsg{color:#fff;font-size:14px;margin:4px 0}
+.pvdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pvdocs label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer;background:var(--input)}
+.pvdocs label:has(input:checked){border-color:var(--accent);background:var(--sel)}
+.pvdocs label.off{opacity:.55;cursor:not-allowed}
+.pvdocs .tag{font-size:11px}
+.printbar{margin:0 0 8px}
+@media (max-width:700px){#pvPop .pvdocs{max-height:84px;overflow:auto;gap:4px}#pvPop .pvdocs label{padding:2px 8px;font-size:12px;min-height:30px}#pvPop .pvdocs input{width:16px;height:16px;min-height:0;margin:0}#pvPop .pvbar .btn{min-height:36px;padding:4px 10px}}
+#apX,#buyClose,#credClose,#instPopX,#pnClose,#projClose,#pvClose,#sbX,#setClose,#siteX,#startClose,[data-sugx],[data-xx],.btn.closebtn{background:#c62828 !important;border-color:#c62828 !important;color:#fff !important}
+#apX:hover,#buyClose:hover,#credClose:hover,#instPopX:hover,#pnClose:hover,#projClose:hover,#pvClose:hover,#sbX:hover,#setClose:hover,#siteX:hover,#startClose:hover,[data-sugx]:hover,[data-xx]:hover,.btn.closebtn:hover{background:#a31f1f !important;border-color:#a31f1f !important}
+#apX:focus-visible,#pvClose:focus-visible,#setClose:focus-visible,.btn.closebtn:focus-visible{outline:3px solid #ff8a80;outline-offset:2px}
+.backtoast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:200;background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .paperpick{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600}
 .paperpick select{font:inherit;font-weight:400}
 .pnlist{max-height:62vh;overflow:auto;padding-right:4px}
@@ -610,7 +621,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.3.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.4.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -647,6 +658,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <button type="button" class="btn small primary" id="pvPdf">Download PDF</button>
     <button type="button" class="btn small" id="pvXls">Download Excel</button>
     <button type="button" class="btn small" id="pvClose">Close</button></div>
+  <div class="pvdocs" id="pvDocs" role="group" aria-label="Documents to print"></div>
   <p class="hint" style="margin:6px 0 0"><span id="pvNote"></span> <b id="pvMsg" role="status"></b></p>
   <div class="pvpages" id="pvPages"></div>
 </div>
@@ -939,6 +951,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <section class="stack wincontent" aria-label="Bill of quantities">
     <div class="panel">
       <h2>Bill of quantities, by scope <span class="tag">Free: materials</span> <span class="tag">Basic: full cost</span></h2>
+      <div class="actions printbar"><button type="button" class="btn small" data-print="boq">Preview and print</button></div>
       <div class="tablewrap"><table id="boqTable"></table></div>
       <p class="hint" id="boqHint"></p>
     </div>
@@ -946,6 +959,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
       <h2>DPWH pay items <span class="tag pro">Pro</span></h2>
       <div class="lockcard">The pay-item view (803, 804, 900, 902, 903, 1046, 1027, 1032) regroups the same costs the way a government BOQ is laid out. It is in Pro.</div>
       <div class="content">
+        <div class="actions printbar"><button type="button" class="btn small" data-print="pay">Preview and print</button></div>
         <div class="tablewrap"><table id="payTable"></table></div>
         <p class="flag">Item numbers follow the DPWH standard specifications as commonly used for buildings; check each against the DPWH standard specifications before issuing. Lean concrete cost sits inside the footing concrete item. Minor tools are spread over items by their labor.</p>
       </div>
@@ -956,6 +970,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <section class="stack wincontent" aria-label="Bill of materials">
     <div class="panel">
       <h2>Consolidated bill of materials <span class="tag">Free</span></h2>
+      <div class="actions printbar"><button type="button" class="btn small" data-print="bom">Preview and print</button></div>
       <div class="tablewrap"><table id="bomTable"></table></div>
       <p class="hint">Sums the scope DUPAs, so each scope's rounding (whole bags, half cubic metres, whole bars) is kept. Buying in one lot can come out slightly lower.</p>
     </div>
@@ -972,7 +987,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <div class="panel">
       <h2>Labor requirement and duration <span class="tag">Basic</span></h2>
       <div class="lockcard">Crew-days and duration are in Basic.</div>
-      <div class="content"><div class="tablewrap"><table id="laborTable"></table></div></div>
+      <div class="content"><div class="actions printbar"><button type="button" class="btn small" data-print="res">Preview and print</button></div><div class="tablewrap"><table id="laborTable"></table></div></div>
     </div>
     <div class="panel">
       <h2>Consolidated equipment <span class="tag">Basic</span></h2>
@@ -1060,10 +1075,11 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
         <div class="actions schedtools"><span class="legend schedleg"><span><i class="lg-ns"></i>Not started</span><span><i class="lg-ip"></i>In progress</span><span><i class="lg-dl"></i>Delayed</span><span><i class="lg-dn"></i>Done</span><span><i class="lg-cr"></i>Critical path</span><span><i class="lg-bl"></i>Baseline</span></span>
           <label class="pstatl">Project status<select id="pStat"><option value="est">Estimate</option><option value="awarded">Awarded</option><option value="ongoing">Ongoing</option><option value="done">Completed</option></select></label>
           <button type="button" class="btn small" id="siteSend" title="Send a site update form to a site engineer, foreman or teammate">Send a site update form</button><button type="button" class="btn small" id="siteOpen">Open a site update</button><input type="file" id="siteFile" accept=".json,application/json" hidden>
-          <button type="button" class="btn small" id="baseSave">Save baseline</button><button type="button" class="btn small ghost" id="baseClear" hidden>Clear baseline</button><button type="button" class="btn small ghost" id="manReset" hidden>Reset all dates to automatic</button></div>
+          <button type="button" class="btn small" data-print="gantt,scurve">Preview and print</button><button type="button" class="btn small" id="baseSave">Save baseline</button><button type="button" class="btn small ghost" id="baseClear" hidden>Clear baseline</button><button type="button" class="btn small ghost" id="manReset" hidden>Reset all dates to automatic</button></div>
         <p class="hint" style="margin:4px 0 6px">Click a bar for its details, comments and progress. On a computer you can also drag a bar to move it, or drag its right end to change the duration.</p>
         <div class="chartwrap" id="ganttWrap"></div>
         <h3>S-curve, cumulative accomplishment</h3>
+        <div class="actions printbar"><button type="button" class="btn small" data-print="scurve">Preview and print the S-curve</button></div>
         <div class="legend" id="scLegend"></div>
         <div class="chartwrap" id="scurveWrap"></div>
         <h3>Activities</h3>
@@ -1085,7 +1101,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
       <p class="hint" id="trackStatus" style="margin-top:8px"></p>
       <h3>Status dates: cumulative % complete per activity</h3>
       <div class="tablewrap"><table id="trackGrid"></table></div>
-      <div class="actions" style="margin-top:8px"><button type="button" class="btn small" id="trAdd">Add status date</button><button type="button" class="btn small" id="trDel">Remove last status date</button><button type="button" class="btn small" id="trFromBill">Copy latest billing</button></div>
+      <div class="actions" style="margin-top:8px"><button type="button" class="btn small" id="trAdd">Add status date</button><button type="button" class="btn small" id="trDel">Remove last status date</button><button type="button" class="btn small" id="trFromBill">Copy latest billing</button><button type="button" class="btn small" data-print="track">Preview and print</button></div>
       <h3>Activities behind schedule, at the latest status date</h3>
       <div class="tablewrap"><table id="trackBehind"></table></div>
       <h3>Progress history</h3>
@@ -1117,12 +1133,13 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
         <p class="hint" id="cmVoSum"></p>
         <h3>Progress billings: cumulative % complete per item</h3>
         <div class="tablewrap"><table id="cmGrid"></table></div>
-        <div class="actions" style="margin-top:8px"><button type="button" class="btn small" id="cmAddBill">Add billing</button><button type="button" class="btn small" id="cmDelBill">Remove last billing</button></div>
+        <div class="actions" style="margin-top:8px"><button type="button" class="btn small" id="cmAddBill">Add billing</button><button type="button" class="btn small" id="cmDelBill">Remove last billing</button><button type="button" class="btn small" data-print="bill">Preview and print</button></div>
         <p class="hint" id="cmStatus" style="margin-top:10px"></p>
         <div class="tablewrap"><table id="cmSum"></table></div>
         <p class="hint">Gross = change in accomplished value since the last billing. Recoupment = advance % × gross. Retention = retention % × gross until the works pass the stop-retention level, then none while on or ahead of schedule; all retention is released on the billing marked Final. Withholding is on the VAT-exclusive amount. Slippage = actual − planned on the original works: 5% warning, 10% final warning (GPPB Circular 03-2019), 15% while ongoing or 10% after the completion date is a termination ground (RA 12009 IRR Sec. 71.4). Liquidated damages are shown at 1/10 of 1% of the unperformed works per day; use the rate in your contract.</p>
         <h3>Material request by period</h3>
         <label for="cmMrSel" style="max-width:340px">Period<select id="cmMrSel"></select></label>
+        <div class="actions printbar"><button type="button" class="btn small" data-print="mr">Preview and print</button></div>
         <div class="tablewrap" style="margin-top:8px"><table id="cmMr"></table></div>
         <p class="hint">Each scope's materials, spread over its scheduled working days. Order ahead by the supplier's lead time.</p>
       </div>
@@ -3929,7 +3946,7 @@ function showWin(w){
   state.win = w;
   document.querySelectorAll(".win").forEach(el => el.hidden = el.dataset.win!==w);
   document.querySelectorAll(".tabs [data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab===w)));
-  if(location.hash.slice(1)!==w) history.replaceState(null, "", "#"+w);
+  if(location.hash.slice(1)!==w){ if(!window.__histReady || (history.state && history.state.ovl)) history.replaceState({w}, "", "#"+w); else history.pushState({w}, "", "#"+w); }
 }
 document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(b){ showWin(b.dataset.tab); save(); window.scrollTo(0,0); } });
 document.querySelector(".tablist").addEventListener("keydown", e => {
@@ -4227,6 +4244,45 @@ function paperSet(k){ if(!PAPERS[k]) return; PAPER = k; try { localStorage.setIt
 document.querySelectorAll("select[data-paper]").forEach(s => { s.innerHTML = paperOpts(); });
 document.addEventListener("change", e => { const s = e.target.closest && e.target.closest("select[data-paper]"); if(!s) return;
   paperSet(s.value); const pv = document.getElementById("pvPop"); if(pv && !pv.hidden) pvRender(); });
+/* Printable documents. need = lowest plan that includes it. tables = on-screen tables printed as they are. */
+const PRANK = {free:0, basic:1, pro:2, promax:3};
+const PDOCS = [
+  {k:"sum", t:"Summary of cost", f:"Summary", need:"basic"},
+  {k:"boq", t:"Bill of quantities", f:"BOQ", need:"free"},
+  {k:"pay", t:"DPWH pay items", f:"Pay_items", need:"pro", tables:[["payTable",""]]},
+  {k:"bom", t:"Bill of materials", f:"BOM", need:"free", tables:[["bomTable","Consolidated bill of materials"],["cutTable","Rebar cut list"],["buyTable","Bars to buy"]]},
+  {k:"res", t:"Labor and equipment", f:"Labor_equipment", need:"basic", tables:[["laborTable","Labor requirement and duration"],["eqSumTable","Equipment"]]},
+  {k:"gantt", t:"Bar chart schedule", f:"Gantt_chart", need:"pro", chart:"ganttWrap", chartHdr:38, chartRow:30, tables:[["schedTable","Activities"]],
+    sub:() => { const s = last && last.r && last.r.sched; return s ? `Contract duration ${s.calDays} calendar days (${s.workDays} working days), ${fdate(new Date(s.start+"T00:00:00Z"))} to ${fdate(s.finish)}` : ""; },
+    legend:() => "Bars: working days (outlined part = slab curing). Red outline = critical path. Thin bar below = saved baseline. Inner bar = actual progress. Percent = weight of the activity in the contract price."},
+  {k:"scurve", t:"S-curve and cash flow", f:"S-curve", need:"pro", chart:"scurveWrap", tables:[["cashTable","Accomplishment and cash flow"]],
+    sub:() => { const s = last && last.r && last.r.sched; return s ? `Planned cumulative accomplishment, ${s.unit==="week" ? "weekly" : "monthly"}, ${fdate(new Date(s.start+"T00:00:00Z"))} to ${fdate(s.finish)}` : ""; },
+    legend:() => { const L = document.getElementById("scLegend"); return L ? "Lines: " + L.textContent.replace(/\s+/g," ").trim() : ""; }},
+  {k:"track", t:"Progress report", f:"Progress_report", need:"promax", chart:"scurveWrap", tables:[["trackBehind","Activities behind schedule, at the latest status date"],["trackHist","Progress history"],["trackGrid","Cumulative % complete per activity"]],
+    sub:() => { const s = document.getElementById("trackStatus"); return s ? s.textContent.replace(/\s+/g," ").trim().slice(0,220) : ""; }},
+  {k:"bill", t:"Progress billing", f:"Progress_billing", need:"promax", tables:[["cmSum","Billing summary"],["cmGrid","Cumulative % complete per item"]],
+    sub:() => { const s = document.getElementById("cmStatus"); return s ? s.textContent.replace(/\s+/g," ").trim().slice(0,220) : ""; }},
+  {k:"mr", t:"Material request", f:"Material_request", need:"promax", tables:[["cmMr",""]],
+    sub:() => { const s = document.getElementById("cmMrSel"); return s && s.selectedOptions[0] ? "Period: " + s.selectedOptions[0].text : ""; }},
+];
+const pdocOk = k => { const d = PDOCS.find(x => x.k===k); return !!d && PRANK[tier] >= PRANK[d.need]; };
+/* An on-screen SVG chart as a canvas, drawn in the light theme with its styles written in, hover targets removed. */
+async function pdfSvg(id){
+  const svg = document.querySelector("#" + id + " svg"); if(!svg) return null;
+  const root = document.documentElement, prev = root.getAttribute("data-theme"), w = +svg.getAttribute("width"), hh = +svg.getAttribute("height");
+  let c; root.setAttribute("data-theme", "light");
+  try { c = svg.cloneNode(true); const so = svg.querySelectorAll("*"), sc = c.querySelectorAll("*");
+    const props = ["fill","stroke","stroke-width","stroke-dasharray","stroke-linecap","opacity","fill-opacity","stroke-opacity","font-size","font-weight","font-family","font-style","text-anchor"];
+    so.forEach((e,i) => { const cs = getComputedStyle(e), t = sc[i]; props.forEach(p => { const v = cs.getPropertyValue(p); if(v) t.style.setProperty(p, v); }); if(cs.display==="none" || cs.visibility==="hidden") t.setAttribute("display","none"); });
+  } finally { prev==null ? root.removeAttribute("data-theme") : root.setAttribute("data-theme", prev); }
+  c.querySelectorAll(".hit").forEach(e => e.remove());
+  c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect"); bg.setAttribute("width", w); bg.setAttribute("height", hh); bg.setAttribute("fill", "#fff"); c.insertBefore(bg, c.firstChild);
+  const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c)); });
+  const k = 2.5, cv = document.createElement("canvas"); cv.width = Math.round(w*k); cv.height = Math.round(hh*k);
+  const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+  return {w, h:hh, k, cv};
+}
 /* Load a library from the CDN on first use. */
 const libCache = {};
 function loadLib(url, test){ if(test()) return Promise.resolve(); if(libCache[url]) return libCache[url];
@@ -4292,7 +4348,7 @@ async function styledXlsx(wb, st){
   return X.xlsx.writeBuffer();
 }
 /* PDF: Summary and BOQ on Folio landscape, from the same workbook model (amounts are the cached formula values). */
-async function buildPdf(wb, st){
+async function buildPdf(wb, st, keys){
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js", () => !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable));
   const {jsPDF} = window.jspdf, PP = PAPERS[PAPER], doc = new jsPDF({orientation:"landscape", unit:"pt", format:[PP.w, PP.h]}), I = infoOf(st), W = PP.h, H = PP.w, M = PP===PAPERS.a4 ? 30 : 36, K = (W-2*M)/864, FS = K < 0.95 ? 7 : 7.5;
@@ -4337,7 +4393,69 @@ async function buildPdf(wb, st){
     ["Prepared by:","Checked by:","Approved by:"].forEach((l,k) => { doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(l, xs[k], y2);
       doc.line(xs[k], y2+30, xs[k]+Math.min(200, (W-2*M)/3-24), y2+30); doc.setFont("helvetica","bold"); doc.text(T(names[k]||""), xs[k], y2+42); doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.text(T(titles[k]||""), xs[k], y2+53); });
   };
-  page(wb.Sheets["Summary"], 7, 6); doc.addPage(); page(wb.Sheets["BOQ"], 12, null);
+  const KS = (keys && keys.length ? keys : ["sum","boq"]).filter(k => pdocOk(k)); let first = true; const np = () => { if(!first) doc.addPage(); first = false; };
+  // generic printable document: letterhead, title, project lines, then charts and the window's own tables
+  const gen = async D => {
+    let y = M; const LG = logoDims(I, 46, 170); let lb = 0;
+    if(LG){ try { doc.addImage(I.logo, "PNG", M, M-12, LG.w, LG.h); lb = M-12+LG.h+8; } catch(e){} }
+    const LX = LG ? M+LG.w+12 : W/2, LA = LG ? "left" : "center";
+    if(I.firm){ doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(T(I.firm), LX, y, {align:LA}); y += 16; }
+    if(I.firm2){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(T(I.firm2), LX, y, {align:LA}); y += 14; }
+    y = Math.max(y, lb) + 4; doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text(T(D.t.toUpperCase()), W/2, y, {align:"center"}); y += 20;
+    const sub = D.sub ? D.sub() : "";
+    [["PROJECT:", I.title], ["OWNER:", I.owner||""], ["LOCATION:", I.loc||""], ["DATE:", dateTxt(st)]].concat(sub ? [["", sub]] : []).forEach(([a,b]) => {
+      doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.text(T(a), M, y); doc.setFont("helvetica","normal"); doc.text(T(b), M+70, y, {maxWidth:W-2*M-70}); y += 13; });
+    y += 4;
+    for(const id of (D.chart ? [D.chart] : [])){
+      const im = await pdfSvg(id); if(!im) continue;
+      const sc = Math.min((W-2*M)/im.w, 1.25), hdr = D.chartHdr || 0, bottom = H-46;
+      let sy = 0; const total = im.h;
+      while(sy < total){
+        let avail = bottom - y; if(avail < 80){ doc.addPage(); y = M; avail = bottom - y; }
+        let take = Math.min(total - sy, Math.floor(avail/sc) - (sy>0 ? hdr : 0));
+        if(D.chartRow && sy + take < total){ const end = hdr + Math.floor((sy + take - hdr)/D.chartRow)*D.chartRow; if(end > sy) take = end - sy; }
+        if(take <= 20){ doc.addPage(); y = M; continue; }
+        const cv = document.createElement("canvas"), k = im.k, extra = sy>0 ? hdr : 0;
+        cv.width = Math.round(im.w*k); cv.height = Math.round((take+extra)*k); const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0,0,cv.width,cv.height);
+        if(extra) cx.drawImage(im.cv, 0, 0, im.cv.width, Math.round(hdr*k), 0, 0, cv.width, Math.round(hdr*k));
+        cx.drawImage(im.cv, 0, Math.round(sy*k), im.cv.width, Math.round(take*k), 0, Math.round(extra*k), cv.width, Math.round(take*k));
+        doc.addImage(cv.toDataURL("image/png"), "PNG", M + ((W-2*M) - im.w*sc)/2, y, im.w*sc, (take+extra)*sc);
+        y += (take+extra)*sc + 10; sy += take;
+        if(sy < total){ doc.addPage(); y = M; }
+      }
+      if(D.legend){ doc.setFont("helvetica","italic"); doc.setFontSize(8); doc.setTextColor(80); doc.text(T(D.legend()), M, y, {maxWidth:W-2*M}); doc.setTextColor(0); y += 14; }
+    }
+    for(const [id, cap] of (D.tables || [])){
+      const src = document.getElementById(id); if(!src || !src.rows || !src.rows.length) continue;
+      const c = src.cloneNode(true), oi = src.querySelectorAll("input,select,textarea"), ci = c.querySelectorAll("input,select,textarea");
+      ci.forEach((e,i) => { const o = oi[i]; const v = o.tagName==="SELECT" ? ((o.selectedOptions[0]||{}).text||"") : o.type==="checkbox" ? (o.checked ? "Yes" : "") : o.value; e.replaceWith(document.createTextNode(v)); });
+      c.querySelectorAll("button,.noprint,.src").forEach(e => e.remove());
+      const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let tn; while((tn = tw.nextNode())) tn.nodeValue = T(tn.nodeValue);
+      let cols = 0; [...c.rows].forEach(r => { let n = 0; [...r.cells].forEach(x => n += x.colSpan||1); cols = Math.max(cols, n); });
+      const fs = cols > 14 ? 6 : cols > 10 ? FS-0.5 : FS;
+      if(cap){ if(y > H-110){ doc.addPage(); y = M; } doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.text(T(cap), M, y + 6); y += 10; }
+      const hold = document.createElement("div"); hold.style.cssText = "position:fixed;left:-99999px;top:0;width:2000px"; hold.appendChild(c); document.body.appendChild(hold);
+      try {
+        doc.autoTable({html:c, startY:y+2, theme:"grid", margin:{left:M, right:M, bottom:46}, horizontalPageBreak: cols > 16, horizontalPageBreakRepeat:0,
+          styles:{font:"helvetica", fontSize:fs, cellPadding:2.2, lineColor:[150,150,150], lineWidth:0.4, overflow:"linebreak", valign:"top", textColor:20, fillColor:false},
+          headStyles:{fillColor:[217,225,242], textColor:20, fontStyle:"bold", halign:"center", valign:"middle"},
+          didParseCell: d => { const el = d.cell.raw; if(!el || !el.classList) return;
+            if(el.classList.contains("n")) d.cell.styles.halign = "right";
+            const tr = el.parentElement; if(tr && tr.classList && (tr.classList.contains("total") || tr.classList.contains("grand"))){ d.cell.styles.fontStyle = "bold"; d.cell.styles.fillColor = [255,242,204]; }
+            else if(tr && tr.classList && (tr.classList.contains("sub") || tr.classList.contains("part") || tr.classList.contains("grp"))){ d.cell.styles.fontStyle = "bold"; d.cell.styles.fillColor = [242,242,242]; }
+            if(d.section==="body" && el.tagName==="TH"){ d.cell.styles.fontStyle = "bold"; } } });
+      } finally { hold.remove(); }
+      y = doc.lastAutoTable.finalY + 16;
+    }
+    if(y + 70 > H-28){ doc.addPage(); y = M; }
+    y += 8; const xs = [M, M + (W-2*M)/3, M + 2*(W-2*M)/3], names = [I.prep, I.chk, I.appr], titles = [I.prepT, I.chkT, I.apprT];
+    ["Prepared by:","Checked by:","Approved by:"].forEach((l,k) => { doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(l, xs[k], y);
+      doc.line(xs[k], y+30, xs[k]+Math.min(200, (W-2*M)/3-24), y+30); doc.setFont("helvetica","bold"); doc.text(T(names[k]||""), xs[k], y+42); doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.text(T(titles[k]||""), xs[k], y+53); });
+  };
+  for(const k of KS){ np();
+    if(k==="sum") page(wb.Sheets["Summary"], 7, 6);
+    else if(k==="boq") page(wb.Sheets["BOQ"], 12, null);
+    else await gen(PDOCS.find(d => d.k===k)); }
   const n = doc.getNumberOfPages(), draft = last && last.r && last.r.unpriced.length;
   for(let p=1; p<=n; p++){ doc.setPage(p);
     if(draft){ try { doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.09})); doc.setFont("helvetica","bold"); doc.setFontSize(150); doc.setTextColor(190,30,30);
@@ -4570,28 +4688,42 @@ async function exportXls(){
   } catch(e){ console.error(e); $("exportMsg").textContent = e && e.code==="declined" ? "Export cancelled." : e && e.code==="lib" ? e.message : "Export failed. Try again."; }
 }
 $("exportBtn").addEventListener("click", exportXls);
-async function exportPdf(){
+async function exportPdf(keys){
+  if(!Array.isArray(keys)) keys = ["sum","boq"];
   if(tier==="free"){ $("exportMsg").textContent = "PDF export is in Basic and Pro."; return; }
   try {
     $("exportMsg").textContent = "Building the PDF…";
-    const wb = buildWorkbook(true).wb, data = await buildPdf(wb, last.st), d = new Date();
+    const ks = keys.filter(k => pdocOk(k)); if(!ks.length){ $("exportMsg").textContent = "Tick at least one document your plan includes."; return; }
+    const wb = buildWorkbook(true).wb, data = await buildPdf(wb, last.st, ks), d = new Date();
     const stamp = `${String(d.getMonth()+1).padStart(2,"0")}_${String(d.getDate()).padStart(2,"0")}_${String(d.getFullYear()).slice(2)}`;
-    await saveFile(`${fileBase(last.st)}_${stamp}.pdf`, new Uint8Array(data), "application/pdf");
-    $("exportMsg").textContent = `PDF saved: Summary and Bill of Quantities on ${PAPERS[PAPER].label}, landscape.`;
+    const tag = ks.length===1 ? "_" + PDOCS.find(x => x.k===ks[0]).f : (ks.join()==="sum,boq" ? "" : "_Documents");
+    await saveFile(`${fileBase(last.st)}${tag}_${stamp}.pdf`, new Uint8Array(data), "application/pdf");
+    $("exportMsg").textContent = `PDF saved: ${ks.map(k => PDOCS.find(x => x.k===k).t).join(", ")} on ${PAPERS[PAPER].label}, landscape.`;
   } catch(e){ console.error(e); $("exportMsg").textContent = e && e.code==="declined" ? "Export cancelled." : e && e.code==="lib" ? e.message : "PDF export failed. Try again."; }
 }
-$("pdfBtn").addEventListener("click", exportPdf);
+$("pdfBtn").addEventListener("click", () => exportPdf(["sum","boq"]));
 /* Preview: the exact PDF pages on the chosen paper, drawn with pdf.js (works on phones and offline after the first use). */
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", PDFJS_W = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-let pvKind = "est", pvSeq = 0;
+let pvKind = "est", pvSeq = 0, pvSel = ["sum","boq"], pvT = 0;
+function pvDocsRender(){
+  const box = $("pvDocs"); box.hidden = pvKind==="fee"; if(pvKind==="fee") return;
+  box.innerHTML = PDOCS.map(d => { const ok = pdocOk(d.k), plan = {free:"Free", basic:"Basic", pro:"Pro", promax:"Pro Max"}[d.need];
+    return `<label class="${ok ? "" : "off"}"${ok ? "" : ` title="In ${plan}"`}><input type="checkbox" data-pvd="${d.k}"${pvSel.includes(d.k) && ok ? " checked" : ""}${ok ? "" : " disabled"}> ${esc(d.t)}${ok ? "" : ` <span class="tag pro">${plan}</span>`}</label>`; }).join("");
+}
+$("pvDocs").addEventListener("change", e => { const c = e.target.closest("[data-pvd]"); if(!c) return;
+  pvSel = PDOCS.map(d => d.k).filter(k => { const x = $("pvDocs").querySelector(`[data-pvd="${k}"]`); return x && x.checked; });
+  clearTimeout(pvT); pvT = setTimeout(pvRender, 350); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-print]"); if(!b) return; pvOpen("est", b.dataset.print.split(",")); });
 async function pvRender(){
   const box = $("pvPages"), seq = ++pvSeq, P = PAPERS[PAPER];
   $("pvMsg").textContent = ""; box.innerHTML = '<p class="pvmsg">Building the preview…</p>';
+  const ks = pvSel.filter(k => pdocOk(k));
   $("pvNote").textContent = pvKind==="fee" ? `Professional fee proposal on ${P.label}, portrait.`
-    : `Summary and Bill of Quantities on ${P.label}, landscape. The Excel file has these plus the working sheets (Rates, DUPA, BOM, Schedule and more), each set to the same paper and fitted to the page width.`;
+    : `${P.label}, landscape. Tick the documents to print. Download Excel saves the full workbook (every sheet set to the same paper, fitted to the page width).`;
+  if(pvKind!=="fee" && !ks.length){ box.innerHTML = '<p class="pvmsg">Tick at least one document above.</p>'; return; }
   $("pvXls").hidden = false;
   try {
-    const data = pvKind==="fee" ? await feePdf() : await buildPdf(buildWorkbook(true).wb, last.st);
+    const data = pvKind==="fee" ? await feePdf() : await buildPdf(buildWorkbook(true).wb, last.st, ks);
     await loadLib(PDFJS, () => !!window.pdfjsLib);
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_W;
     const pdf = await window.pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
@@ -4608,18 +4740,20 @@ async function pvRender(){
   } catch(e){ console.error(e); if(seq !== pvSeq) return; box.innerHTML = '<p class="pvmsg"></p>';
     box.firstChild.textContent = e && e.code==="lib" ? "The preview viewer downloads once and needs internet the first time. Check your connection and try again." : "The preview could not be built. Try again."; }
 }
-function pvOpen(kind){
+function pvOpen(kind, keys){
   pvKind = kind === "fee" ? "fee" : "est";
-  $("pvTitle").textContent = pvKind==="fee" ? "Preview: professional fee" : "Preview: estimate documents";
+  if(pvKind==="est"){ const ks = (Array.isArray(keys) && keys.length ? keys : ["sum","boq"]).filter(k => pdocOk(k)); pvSel = ks.length ? ks : PDOCS.filter(d => pdocOk(d.k)).slice(0,1).map(d => d.k); }
+  pvDocsRender();
+  $("pvTitle").textContent = pvKind==="fee" ? "Preview: professional fee" : "Preview and print";
   $("pvPaper").innerHTML = paperOpts(); $("pvPop").hidden = false; $("pvClose").focus({preventScroll:true}); pvRender();
 }
-$("pvBtn").addEventListener("click", () => pvOpen("est"));
-$("setPv").addEventListener("click", () => pvOpen("est"));
+$("pvBtn").addEventListener("click", () => pvOpen("est", ["sum","boq"]));
+$("setPv").addEventListener("click", () => pvOpen("est", ["sum","boq"]));
 $("pvClose").addEventListener("click", () => { $("pvPop").hidden = true; pvSeq++; });
 document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("pvPop").hidden){ $("pvPop").hidden = true; pvSeq++; } });
 $("pvPdf").addEventListener("click", async () => { $("pvMsg").textContent = "Saving…";
   if(pvKind==="fee"){ await feeExport("pdf"); $("pvMsg").textContent = $("feeMsg") ? $("feeMsg").textContent : ""; }
-  else { await exportPdf(); $("pvMsg").textContent = $("exportMsg").textContent; } });
+  else { await exportPdf(pvSel); $("pvMsg").textContent = $("exportMsg").textContent; } });
 $("pvXls").addEventListener("click", async () => { $("pvMsg").textContent = "Saving…";
   if(pvKind==="fee"){ await feeExport("xls"); $("pvMsg").textContent = $("feeMsg") ? $("feeMsg").textContent : ""; }
   else { await exportXls(); $("pvMsg").textContent = $("exportMsg").textContent; } });
@@ -6563,7 +6697,7 @@ if(ui.start) startOpen();
 </script>
 <script>
 /* r26.1: patch notes for every version (embedded, works offline) */
-const PATCH_NOTES = [["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
+const PATCH_NOTES = [["2.4.0", "30 Nov 2026", ["Print and preview every document: Summary, Bill of quantities, Bill of materials (with rebar cut list), DPWH pay items, Labor and equipment, Bar chart schedule (Gantt), S-curve and cash flow, Progress report, Progress billing and Material request", "Preview and print button in each of those windows; tick one or several documents and download them as one PDF on A4 or 8.5 × 13", "Close buttons are red", "Android back gesture (and the browser Back button) now goes back inside the app: closes the open panel, returns to the previous step or window; the installed app asks once before closing"]], ["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
 (function(){
   const cur = (window.EST_RELEASE && window.EST_RELEASE.version) || PATCH_NOTES[0][0];
   const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -6696,6 +6830,48 @@ body.navmini .navsteps ol,body.navmini .navsteps .nsc{display:none}
   const h = location.hash.slice(1);
   showWin(h && h!=="guide" && document.querySelector(`.win[data-win="${h}"]`) ? h : "guide");
   renderEditor(); calc();
+})();
+</script>
+<script>
+/* Android back gesture and browser Back: every window, step and open panel is a history entry, so Back goes back inside the app.
+   Installed app: at the first screen, Back asks once ("swipe back again to close") before leaving. */
+(function(){
+  const SEL = ".projpop, .actpanel, #settings", OV = [...document.querySelectorAll(SEL)];
+  const openN = () => OV.filter(e => !e.hidden).length + (document.body.classList.contains("navOpen") ? 1 : 0);
+  const CLOSERS = "#pvClose,#buyClose,#credClose,#pnClose,#projClose,#setClose,#instPopX,#sbX,#siteX,#apX";
+  let depth = openN(), ignore = 0, stepH = null;
+  const sync = () => { const n = openN();
+    if(n > depth){ for(let i = depth; i < n; i++) history.pushState({ovl:1, w:state.win}, "", location.hash); }
+    else if(n < depth && history.state && history.state.ovl){ ignore++; history.back(); }
+    depth = n; };
+  const mo = new MutationObserver(sync); OV.forEach(el => mo.observe(el, {attributes:true, attributeFilter:["hidden"]})); mo.observe(document.body, {attributes:true, attributeFilter:["class"]});
+  const closeTop = () => {
+    if(document.body.classList.contains("navOpen")){ document.body.classList.remove("navOpen"); if(typeof botSync==="function") botSync(); return; }
+    const vis = OV.filter(e => !e.hidden), el = vis.find(e => e.id==="pvPop") || vis[vis.length-1]; if(!el) return;
+    const b = el.querySelector(CLOSERS); if(b) b.click(); else el.hidden = true; };
+  const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  let lastRoot = 0;
+  const toast = t => { let el = document.querySelector(".backtoast"); if(!el){ el = document.createElement("div"); el.className = "backtoast"; el.setAttribute("role","status"); document.body.appendChild(el); }
+    el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2200); };
+  window.addEventListener("popstate", e => {
+    if(ignore > 0){ ignore--; return; }
+    if(depth > 0){ closeTop(); depth = openN(); if(depth > 0 && !(history.state && history.state.ovl)) history.pushState({ovl:1, w:state.win}, "", location.hash); return; }
+    const S = e.state || {};
+    if(S.root){ if(Date.now() - lastRoot < 2500){ history.back(); return; } lastRoot = Date.now(); toast("Swipe back again to close the app"); history.pushState({w:state.win}, "", location.hash); return; }
+    if(S.step != null && typeof wiz !== "undefined"){ wiz.i = S.step; stepH = S.step; if(state.win==="guide" && location.hash.slice(1)==="guide"){ wizRender(); } }
+  });
+  if(typeof wizRender === "function"){ const _r = wizRender; wizRender = function(){ const out = _r.apply(this, arguments);
+    if(state.win==="guide" && typeof wiz !== "undefined" && wiz.i !== stepH){
+      const S = history.state || {};
+      if(stepH === null || (S.w==="guide" && S.step == null) || S.ovl) history.replaceState({w:"guide", step:wiz.i}, "", "#guide");
+      else history.pushState({w:"guide", step:wiz.i}, "", "#guide");
+      stepH = wiz.i; }
+    return out; }; }
+  // a root entry under the first screen (installed app only), then real entries from here on
+  if(standalone()){ const h0 = location.hash; history.replaceState({root:1}, "", h0); history.pushState({w:state.win, step: state.win==="guide" && typeof wiz!=="undefined" ? wiz.i : undefined}, "", h0); }
+  else history.replaceState({w:state.win, step: state.win==="guide" && typeof wiz!=="undefined" ? wiz.i : undefined}, "", location.hash);
+  if(state.win==="guide" && typeof wiz!=="undefined") stepH = wiz.i;
+  window.__histReady = true;
 })();
 </script>
 <script>

@@ -1,10 +1,11 @@
 {
- "version": "2.3.0",
+ "version": "2.4.0",
  "date": "30 Nov 2026",
- "build": "2.3.0-b8a09f43",
+ "build": "2.4.0-a24f7624",
  "whats_new": [
-  "Preview button before export: see every page of the PDF as it will print, then download the PDF or Excel from the preview",
-  "Paper size for all exports: A4 (210 x 297 mm) or 8.5 x 13 in (Folio); tables, margins, fonts and signatures fit the chosen paper, and every Excel sheet prints on it fitted to the page width",
-  "Your paper choice is remembered on this device"
+  "Print and preview every document: Summary, BOQ, Bill of materials, DPWH pay items, Labor and equipment, Bar chart schedule (Gantt), S-curve and cash flow, Progress report, Progress billing and Material request",
+  "Preview and print button in each of those windows; tick one or several documents and download one PDF on A4 or 8.5 x 13",
+  "Close buttons are red",
+  "Android back gesture and the Back button now go back inside the app (close the panel, previous step or window); the installed app asks once before closing"
  ]
 }
