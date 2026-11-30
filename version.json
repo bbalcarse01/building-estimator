@@ -1,12 +1,15 @@
 {
- "version": "1.6.2",
+ "version": "1.7.0",
  "date": "30 Nov 2026",
- "build": "1.6.2-556fcc47",
+ "build": "1.7.0-eb83e2f1",
  "whats_new": [
+  "Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)",
+  "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award",
+  "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults",
+  "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file",
+  "Install app button in the header and on the start screen",
   "Updates now always download the newest files",
   "Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline",
-  "Team cowork (Pro): send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)",
-  "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works",
-  "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"
+  "Team cowork (Pro): send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)"
  ]
 }

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.6.2", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.7.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -498,6 +498,39 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 .credbadge{flex:0 0 44px;height:44px;border-radius:50%;background:var(--accent);color:#1d1600;display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
 .credk{margin:0!important;font:700 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .credn{margin:2px 0 0!important;font:700 18px var(--display,var(--body))}
+
+/* r22 */
+input,select{background:var(--sheet)}
+input.chg,select.chg{background:var(--input);border-color:color-mix(in srgb, var(--accent) 55%, var(--rule))}
+input:disabled,select:disabled{background:var(--paper)}
+.chgkey{margin:6px 0 0;font-size:12px}
+.chgsw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--input);border:1px solid color-mix(in srgb, var(--accent) 55%, var(--rule));vertical-align:-2px}
+details.defs{margin-top:10px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:color-mix(in srgb, var(--paper) 55%, var(--sheet))}
+details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
+.wphase{list-style:none;display:flex;gap:4px;margin:0 0 8px;padding:0;flex-wrap:wrap}
+.wphase li{flex:1 1 0;min-width:0}
+.wphase button{width:100%;display:flex;gap:6px;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--sheet);color:var(--muted);border-radius:99px;padding:5px 8px;font:600 12px var(--body);cursor:pointer;white-space:nowrap;overflow:hidden}
+.wphase button .pn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--paper);font-size:11px;flex:none}
+.wphase button .pl{overflow:hidden;text-overflow:ellipsis}
+.wphase button.done{color:var(--good);border-color:color-mix(in srgb, var(--good) 45%, var(--rule))}
+.wphase button.cur{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, var(--sheet))}
+.wphase button.cur .pn{background:var(--accent);color:#1d1600}
+.wphase button:disabled{opacity:.45;cursor:default}
+.wphn{color:var(--muted)}
+.instbtn{display:inline-flex;gap:6px;align-items:center}
+.instbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.instbtn[hidden]{display:none}
+.instbox{margin-bottom:10px}
+.bkbar{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(680px,calc(100vw - 24px));background:var(--sheet);color:var(--ink);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:500 13px var(--body)}
+.bkbar[hidden]{display:none}
+#instPop{max-width:420px}
+@media (max-width:700px){
+  .wphase button .pl{display:none}
+  .wphase button.cur .pl{display:inline}
+  .wphase li:has(button.cur){flex:3 1 0}
+  .instbtn .lg{display:none}
+  .bkbar{left:10px;right:10px;top:62px;transform:none;max-width:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -505,7 +538,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.6.2 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.7.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -514,6 +547,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   </div>
   <div class="proj">
     <label for="projName" class="sr">Project name</label><input id="projName" placeholder="Project name" aria-label="Project name">
+    <button type="button" class="btn instbtn" id="instHdr" hidden title="Install Building Estimator as an app on this device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span class="lg">Install app</span></button>
     <button type="button" class="btn icon" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button type="button" class="btn icon" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     <button type="button" class="btn primary" id="projSave" title="Save this project (Ctrl+S)">Save</button>
@@ -522,6 +556,11 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
     <span class="tag" id="tierBadge">Pro</span>
   </div>
 </header>
+<div class="bkbar" id="bkBar" role="status" hidden><span id="bkTxt"></span><span class="actions" style="margin:0"><button type="button" class="btn small primary" id="bkDo">Download backup file</button><button type="button" class="btn small ghost" id="bkLater">Later</button></span></div>
+<div class="projpop" id="instPop" role="dialog" aria-labelledby="instPopT" hidden>
+  <div class="sethead"><h2 id="instPopT" style="margin:0">Install as an app</h2><button type="button" class="btn small" id="instPopX">Close</button></div>
+  <p id="instPopTxt" class="hint" style="font-size:14px"></p>
+</div>
 <div class="projpop" id="credPop" role="dialog" aria-labelledby="credTitle" hidden>
   <div class="sethead"><h2 id="credTitle" style="margin:0">Credits and thanks</h2><button type="button" class="btn small" id="credClose">Close</button></div>
   <div class="cred">
@@ -578,21 +617,20 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
     <button type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" title="Step-by-step estimate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><circle cx="4" cy="18" r="1.5"/></svg><span class="lbl">Step by step</span></button>
     <button type="button" role="tab" id="tab-scope" data-tab="scope" aria-selected="true" title="Scope of works"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M17 15l2 2 3-4"/></svg><span class="lbl">Scope of works</span></button>
     <button type="button" role="tab" id="tab-setup" data-tab="setup" aria-selected="false" title="Project setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Project setup</span></button>
-    <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false" title="Team cowork: send each discipline their part"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg><span class="lbl">Team cowork</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-dupa" data-tab="dupa" aria-selected="false" title="Unit cost breakdown (DUPA): materials, labor and equipment for one unit of work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">Unit cost breakdown</span></button>
-    <p class="navgrp">Documents</p>
+    <p class="navgrp">Pricing</p>
+    <button type="button" role="tab" id="tab-rates" data-tab="rates" aria-selected="false" title="Rates and comparison"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="lbl">Rates and comparison</span> <span class="tag pro">Pro</span></button>
+    <p class="navgrp">Outputs</p>
     <button type="button" role="tab" id="tab-sum" data-tab="sum" aria-selected="false" title="Summary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="lbl">Summary</span> <span class="tag">Basic</span></button>
     <button type="button" role="tab" id="tab-boq" data-tab="boq" aria-selected="false" title="Bill of quantities (BOQ)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="lbl">Bill of quantities</span></button>
     <button type="button" role="tab" id="tab-bom" data-tab="bom" aria-selected="false" title="Materials list (bill of materials, BOM)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span class="lbl">Materials list</span></button>
     <button type="button" role="tab" id="tab-res" data-tab="res" aria-selected="false" title="Labor and equipment needed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2-2 3 3-2 2zM14 13l2 2"/></svg><span class="lbl">Labor and equipment</span> <span class="tag">Basic</span></button>
-    <p class="navgrp">Rates</p>
-    <button type="button" role="tab" id="tab-rates" data-tab="rates" aria-selected="false" title="Rates and comparison"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="lbl">Rates and comparison</span> <span class="tag pro">Pro</span></button>
-    <p class="navgrp">Construction</p>
+    <button type="button" role="tab" id="tab-fee" data-tab="fee" aria-selected="false" title="Professional fee proposal for architects and engineers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3M4 20h16"/></svg><span class="lbl">Professional fee</span> <span class="tag pro">Pro</span></button>
+    <p class="navgrp">After award</p>
     <button type="button" role="tab" id="tab-sched" data-tab="sched" aria-selected="false" title="Schedule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h8"/></svg><span class="lbl">Schedule</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-track" data-tab="track" aria-selected="false" title="Progress tracker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg><span class="lbl">Progress tracker</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-selected="false" title="Billing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Billing</span> <span class="tag pro">Pro</span></button>
-    <p class="navgrp">Design</p>
-    <button type="button" role="tab" id="tab-fee" data-tab="fee" aria-selected="false" title="Professional fee proposal for architects and engineers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3M4 20h16"/></svg><span class="lbl">Professional fee</span> <span class="tag pro">Pro</span></button>
+    <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false" title="Team cowork: send each discipline their part"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg><span class="lbl">Team cowork</span> <span class="tag pro">Pro</span></button>
   </div>
   <div class="navfoot">
     <button type="button" id="setBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" title="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Settings</span></button>
@@ -604,6 +642,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   <h3>Display</h3>
   <div class="setrow"><span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-ui="theme" data-v="system">System</button><button type="button" data-ui="theme" data-v="light">Light</button><button type="button" data-ui="theme" data-v="dark">Dark</button></div></div>
   <div class="setrow"><span>Density</span><div class="seg" role="group" aria-label="Density"><button type="button" data-ui="density" data-v="comfortable">Comfortable</button><button type="button" data-ui="density" data-v="compact">Compact</button></div></div>
+  <div class="setrow"><span>Autosave</span><label class="toggle" style="margin:0"><input type="checkbox" id="autoOn"> Save a saved project automatically after each change</label></div>
   <div class="setrow"><span>Text size</span><div class="seg" role="group" aria-label="Text size"><button type="button" data-ui="text" data-v="normal">Normal</button><button type="button" data-ui="text" data-v="large">Large</button></div></div>
   <div class="setrow"><span>Sidebar</span><div class="seg" role="group" aria-label="Sidebar"><button type="button" data-ui="nav" data-v="open">Expanded</button><button type="button" data-ui="nav" data-v="mini">Icons only</button></div></div>
   <div id="licBox" hidden>
@@ -701,7 +740,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
           <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
           <p class="hint" id="logoMsg">PNG or JPG; a transparent PNG looks best. It prints at the top left of every PDF and Excel export, and new projects start with it.</p>
         </div>
-        <label for="i_title">Project<input id="i_title" data-info="title" placeholder="Uses the project name when blank"></label>
+        <label for="i_title">Report title (only if different from the project name)<input id="i_title" data-info="title" placeholder="Blank = the project name"></label>
         <label for="i_owner">Owner / client<input id="i_owner" data-info="owner"></label>
         <label for="i_loc">Location<input id="i_loc" data-info="loc"></label>
         <label for="i_date">Date of estimate<input id="i_date" data-info="date" type="date"></label>
@@ -3041,7 +3080,10 @@ function renderEditor(){
   $("editor").innerHTML = `<h2>${d.name} <span class="tag">Basic</span></h2>
     <label class="toggle"><input type="checkbox" id="edOn" ${sc.on?"checked":""}> Include in this estimate</label>
     <p class="hint">${d.hint}</p>
-    ${d.opts.length?`<div class="grid3" style="margin-top:10px">${d.opts.map(f=>fieldHTML("o",0,f,sc.o[f.k])).join("")}</div>`:""}
+    ${d.opts.length?(() => { const nC = d.opts.filter(f => String(sc.o[f.k])!==String(d.o[f.k])).length;
+      return `<details class="defs" id="edDefs"${ui.defOpen?" open":""}><summary>Defaults and assumptions <span class="hint" style="margin:0">· ${d.opts.length} setting${d.opts.length>1?"s":""}${nC?`, <b>${nC} changed</b>`:", all standard"}</span></summary>
+      <div class="grid3" style="margin-top:8px">${d.opts.map(f=>fieldHTML("o",0,f,sc.o[f.k])).join("")}</div></details>`; })():""}
+    <p class="hint chgkey"><span class="chgsw" aria-hidden="true"></span> Yellow = a value you changed from the standard or sample.</p>
     <div>${sc.types.map((t,i)=>`<div class="ftype">
       <div class="row">${fieldHTML("t",i,d.fields[0],t[d.fields[0].k])}${sc.types.length>1?`<button type="button" class="btn small" data-del="${i}" aria-label="Remove ${esc(t.mark)}">Remove</button>`:""}</div>
       <div class="grid3">${d.fields.slice(1).map(f=>fieldHTML("t",i,f,t[f.k])).join("")}</div></div>`).join("")}</div>
@@ -4778,7 +4820,7 @@ function wizRender(){
     <p class="wstep">Step ${wiz.i+1} of ${steps.length}: <b>${esc(st.n)}</b> · ${S.done} of ${S.tot} parts fully priced${nUn ? ` · <span class="needtxt">${nUn} item${nUn>1?"s":""} still need a price</span>` : " · all priced"}</p>
     <label class="wjump"><span class="sr">Go to step</span><select id="wizJump">${steps.map((s,j) => `<option value="${j}"${j===wiz.i?" selected":""}>${j+1}. ${esc(s.n)}${mark(j)}</option>`).join("")}</select></label>
     <ol class="wcrumbs">${steps.map((s,j) => `<li><button type="button" data-wgo="${j}" class="${j===wiz.i?"cur ":""}${S.st[j]||""}" title="${esc(s.n)}${mark(j)}" aria-label="Step ${j+1}: ${esc(s.n)}${mark(j)}">${j+1}</button></li>`).join("")}</ol>`;
-  $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : wizScope(st);
+  $("wizBody").innerHTML = st.k==="info" ? wizInfo() : st.k==="pick" ? wizPick() : st.k==="rev" ? wizReview() : st.k==="price" ? wizPrice() : wizScope(st);
   if(st.k==="sc"){ state.active = st.id; renderEditor(); $("wizEd").appendChild($("editor")); save(); }
   const next = steps[wiz.i+1];
   $("wizNav").innerHTML = `<div class="wsum" id="wizSum"></div><button type="button" class="btn" id="wizBack"${wiz.i===0?" disabled":""}>← Back</button>
@@ -4793,6 +4835,7 @@ function wizStatus(steps){
   steps.forEach((s, j) => { let v = "";
     if(s.k==="info"){ const i = state.info || {}; v = ((state.proj && state.proj.name) || i.title || i.owner || i.loc) ? "done" : ""; }
     else if(s.k==="pick") v = steps.some(x => x.k==="sc") ? "done" : "";
+    else if(s.k==="price") v = (state.wizSeen||{}).price ? "done" : "";
     else if(s.k==="sc"){ const k = un[names[s.id] || s.n] || 0; n[j] = k; v = k ? "need" : "done"; }
     else if(s.k==="rev") v = (allPriced || state.cowork) && steps.every((x, q) => q===j || st[q]==="done") ? "done" : "";
     st[j] = v; tot++; if(v==="done") done++; });
@@ -4817,6 +4860,7 @@ function wizOnCalc(r){
   if(!document.body.classList.contains("guided")) return;
   const steps = wizSteps(), st = steps[wiz.i]; if(!st) return;
   if(st.k==="sc") wizLive(r); else if(st.k==="rev"){ wizParkEditor(); $("wizBody").innerHTML = wizReview(); }
+  else if(st.k==="price" && $("wpTiles")) $("wpTiles").innerHTML = wizPriceTiles(r);
 }
 function wizInfo(){
   const i = state.info || {}, f = (k,l,ph,type) => `<label><span class="lt">${l}</span><input data-winfo="${k}" value="${esc(i[k]||"")}"${ph?` placeholder="${esc(ph)}"`:""}${type?` type="${type}"`:""}></label>`;
@@ -4828,10 +4872,7 @@ function wizInfo(){
     ${roofTypeOf()==="both" ? `<label><span class="lt">Roofed part of the roof (%)${tipHTML("How much of the roof area has a roof over it, e.g. 25 for a roofed stair and laundry area. The rest is open roof deck.")}</span><input id="wizRoofPct" type="number" min="10" max="90" step="5" value="${roofPctOf()}"></label>` : ""}
     ${roofHint()}
     ${f("firm","Company or school (letterhead)","e.g. ABC Construction")}${f("prep","Prepared by","Your name")}
-    <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
-      <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
-      <option value="pnon"${state.g.job==="pnon"?" selected":""}>Private client, non-VAT contractor</option>
-      <option value="gov"${state.g.job==="gov"?" selected":""}${tier!=="pro"?" disabled":""}>Government project (approved budget, ABC)</option></select></label></div></div>`;
+</div></div>`;
 }
 /* what to tick for the chosen roof, so the estimate matches the picture */
 function roofHint(){
@@ -5667,6 +5708,134 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instEv
 window.addEventListener("appinstalled", () => { instEvt = null; instUi(); if(typeof histMsg==="function") histMsg("Installed. Open Building Estimator from your desktop or Start menu."); });
 if($("instBtn")) $("instBtn").addEventListener("click", async () => { if(!instEvt) return; instEvt.prompt(); try { await instEvt.userChoice; } catch(e){} instEvt = null; instUi(); });
 instUi();
+
+/* ======================= r22: WORKFLOW PHASES, DEFAULTS, CHANGED VALUES, AUTOSAVE, BACKUP, INSTALL =======================
+   Step by step runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs.
+   After award: Schedule, Progress, Billing and Team (sidebar group "After award"). */
+const PHASES = [["proj","Project"],["str","Structure"],["arch","Architectural"],["mepf","MEPFS"],["price","Pricing"],["out","Outputs"]];
+const PHASE_OF = {demo:"str",ftg:"str",wftg:"str",col:"str",beam:"str",slab:"str",stair:"str",sog:"str",steel:"str",
+  elec:"mepf",elv:"mepf",plmb:"mepf",sdr:"mepf",fpro:"mepf",mech:"mepf"};
+const PH_ORD = Object.fromEntries(PHASES.map(([k],i) => [k,i]));
+const phaseOf = s => s.k==="info" || s.k==="pick" ? "proj" : s.k==="price" ? "price" : s.k==="rev" ? "out" : (PHASE_OF[s.id] || "arch");
+{ const _ws = wizSteps; wizSteps = function(){
+  const s = _ws(), head = s.filter(x => x.k==="info" || x.k==="pick"), sc = s.filter(x => x.k==="sc"), rev = s.filter(x => x.k==="rev");
+  sc.forEach((x,i) => x._o = i); sc.sort((a,b) => PH_ORD[phaseOf(a)] - PH_ORD[phaseOf(b)] || a._o - b._o);
+  return [...head, ...sc, ...(state.cowork ? [] : [{k:"price", n:"Pricing: overhead, profit and VAT"}]), ...rev]; }; }
+function wizPriceTiles(r){
+  if(!r) return ""; const pro = tier!=="free";
+  if(!pro) return tile("Materials cost", peso(r.matTotal), "Free: quantities and materials. Labor, overhead and VAT are in Basic and Pro.", true);
+  return tile("Total contract price" + incBadge(r.unpriced.length), peso(r.total), `direct cost × ${fx(r.factor,4)}`, true) + tile("Direct cost", peso(r.edc), "materials + labor + equipment")
+    + tile("Overhead and contingencies", fx(r.ocmP,1)+"%", "of direct cost") + tile("Contractor's profit", fx(r.cpP,1)+"%", "of direct cost") + tile("VAT", fx(r.vatP,0)+"%", state.g.job==="gov" ? "VAT component (DPWH)" : "of direct cost + overhead + profit");
+}
+function wizPrice(){
+  if(!(state.wizSeen||{}).price){ state.wizSeen = {...(state.wizSeen||{}), price:true}; setTimeout(save, 0); }
+  const gov = state.g.job==="gov", num = (k,l,st) => `<label><span class="lt">${l}</span><input data-wg="${k}" type="number" min="0" step="${st}" value="${esc(state.g[k] ?? "")}"${gov?" disabled":""}></label>`;
+  return `<div class="panel"><h2>Pricing</h2><p class="hint" style="margin-top:0">How the direct cost (materials, labor and equipment of every work) becomes the contract price.</p>
+    <div class="grid2">${wizJobSel()}
+    ${num("ocm","Overhead and contingencies (% of direct cost)",0.5)}${num("cp","Contractor's profit (% of direct cost)",0.5)}</div>
+    <p class="hint">${gov ? "Government project: overhead, profit and VAT follow the DPWH table (D.O. 030 s.2025) by the size of the direct cost." : state.g.job==="pvat" ? "VAT-registered contractor: VAT 12% of direct cost + overhead + profit." : "Non-VAT contractor: no VAT is added."}</p>
+    <div class="tiles" id="wpTiles" style="margin-top:10px">${wizPriceTiles(last && last.r)}</div>
+    <h3>Check before you print</h3>
+    <div class="actions"><button type="button" class="btn small" data-wwin="rates">Rates: materials, labor and equipment prices</button><button type="button" class="btn small" data-wwin="setup">Project setup: general requirements, mobilization, wages</button></div>
+    <p class="hint">Rates are public references. Replace them with your own supplier quotations where you have them; changed rates show in yellow.</p></div>`;
+}
+$("wizBody").addEventListener("input", e => { const el = e.target; if(el.dataset.wg===undefined) return;
+  const k = el.dataset.wg; state.g[k] = el.value==="" ? "" : parseFloat(el.value) || 0; if($("g_"+k)) $("g_"+k).value = el.value; calc(); });
+$("wizBody").addEventListener("click", e => { const b = e.target.closest("[data-wwin]"); if(!b) return; setMode("expert"); showWin(b.dataset.wwin); save(); window.scrollTo(0,0); });
+/* phase bar over the step crumbs; the jump list grouped by phase */
+{ const _wr = wizRender; wizRender = function(){
+  _wr();
+  const steps = wizSteps(), S = wizStatus(steps), cur = phaseOf(steps[wiz.i] || {}), cnt = PHASES.map(() => ({first:-1, n:0, done:0}));
+  steps.forEach((s,j) => { const p = cnt[PH_ORD[phaseOf(s)]]; if(p.first<0) p.first = j; p.n++; if(S.st[j]==="done") p.done++; });
+  const bar = document.createElement("ol"); bar.className = "wphase"; bar.setAttribute("aria-label","Phases");
+  bar.innerHTML = PHASES.map(([k,n],i) => { const p = cnt[i], st = !p.n ? "empty" : p.done===p.n ? "done" : "";
+    return `<li><button type="button" class="${k===cur?"cur ":""}${st}"${p.n?` data-wgo="${p.first}"`:" disabled"} title="${esc(n)}${p.n?`: ${p.done} of ${p.n} done`:": nothing in this phase"}"><span class="pn">${i+1}</span><span class="pl">${esc(n)}</span>${st==="done"?' <span aria-hidden="true">✓</span>':""}</button></li>`; }).join("");
+  $("wizHead").prepend(bar);
+  const ws = $("wizHead").querySelector(".wstep"); if(ws) ws.insertAdjacentHTML("afterbegin", `<span class="wphn">Phase ${PH_ORD[cur]+1} of 6, ${esc(PHASES[PH_ORD[cur]][1])} · </span>`);
+  const sel = $("wizJump"); if(sel){ const mk = j => S.st[j]==="done" ? " ✓" : S.st[j]==="need" ? ` · ${S.n[j]} to price` : "";
+    sel.innerHTML = PHASES.map(([k,n],i) => { const js = steps.map((s,j) => [s,j]).filter(([s]) => phaseOf(s)===k); if(!js.length) return "";
+      return `<optgroup label="${i+1}. ${esc(n)}">${js.map(([s,j]) => `<option value="${j}"${j===wiz.i?" selected":""}>${j+1}. ${esc(s.n)}${mk(j)}</option>`).join("")}</optgroup>`; }).join(""); }
+}; }
+
+/* yellow only on values changed from the standard (scope defaults, sample rows, project defaults) */
+const DEF0 = defaultState();
+function chgOf(el){
+  if(el.tagName==="INPUT" && !["number","date"].includes(el.type)) return false;
+  const p = el.dataset.p, k = el.dataset.k;
+  if(p==="o" || p==="t"){ const d = SCOPE_BY[state.active]; if(!d) return false;
+    if(p==="o"){ const v = d.o[k]; return v!==undefined && String(el.value)!==String(v); }
+    const t0 = d.types[+el.dataset.i]; return !t0 || String(el.value)!==String(t0[k] ?? ""); }
+  if(el.dataset.g!==undefined){ const v = DEF0.g[el.dataset.g]; return v!=null && el.value!=="" && String(el.value)!==String(v); }
+  if(el.dataset.s!==undefined){ const v = DEF0.sched[el.dataset.s]; return v!=null && el.value!=="" && String(el.value)!==String(v); }
+  if(el.dataset.wg!==undefined){ const v = DEF0.g[el.dataset.wg]; return v!=null && String(el.value)!==String(v); }
+  return false;
+}
+function chgScan(root){ (root||document).querySelectorAll("[data-p][data-k],[data-g],[data-s],[data-wg]").forEach(el => el.classList.toggle("chg", chgOf(el))); }
+{ const _re = renderEditor; renderEditor = function(){ _re(); chgScan(document);
+  const dd = $("edDefs"); if(dd) dd.addEventListener("toggle", () => { ui.defOpen = dd.open; try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch(e){} }); }; }
+["input","change"].forEach(ev => document.addEventListener(ev, e => { const el = e.target; if(el.matches && el.matches("[data-p][data-k],[data-g],[data-s],[data-wg]")) el.classList.toggle("chg", chgOf(el));
+  if(el.dataset && el.dataset.p==="o"){ const d = SCOPE_BY[state.active], sc = state.scopes[state.active], sp = $("edDefs") && $("edDefs").querySelector("summary .hint"); if(d && sc && sp){ const nC = d.opts.filter(f => String(sc.o[f.k])!==String(d.o[f.k])).length;
+    sp.innerHTML = `· ${d.opts.length} setting${d.opts.length>1?"s":""}${nC?`, <b>${nC} changed</b>`:", all standard"}`; } } }));
+{ const _wr2 = wizRender; wizRender = function(){ _wr2(); chgScan($("wizBody")); }; }
+
+/* autosave: a project saved once is saved again 2.5 s after each change (Settings → Autosave) */
+let autoT = 0;
+function autoTick(){
+  if(ui.autosave===false || state.cowork || (typeof hist!=="undefined" && hist.busy)) return;
+  const p = state.proj; if(!p || !p.id || !p.saved) return;
+  clearTimeout(autoT); autoT = setTimeout(async () => { if(!isDirty()) return; const ok = await projSave(false); if(ok){ $("projStat").title = "Autosaved " + new Date().toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"}); bkCheck(); } }, 2500);
+}
+{ const _sv3 = save; save = function(){ _sv3(); autoTick(); }; }
+$("autoOn").checked = ui.autosave!==false;
+$("autoOn").addEventListener("change", e => { ui.autosave = e.target.checked; try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch(e){} if(e.target.checked) autoTick(); });
+
+/* backup reminder: a project not downloaded as a file for 3 days gets a gentle reminder */
+const BK_KEY = "est_backup_v1";
+const bkGet = () => { try { return JSON.parse(localStorage.getItem(BK_KEY)||"{}") || {}; } catch(e){ return {}; } };
+const bkPut = m => { try { localStorage.setItem(BK_KEY, JSON.stringify(m)); } catch(e){} };
+function bkCheck(){
+  const bar = $("bkBar"), p = state.proj; if(!bar) return;
+  if(!p || !p.id || !p.saved || state.cowork || state.demo){ bar.hidden = true; return; }
+  const m = bkGet(); let e = m[p.id]; if(!e){ e = m[p.id] = {seen:Date.now(), bk:0}; bkPut(m); }
+  const now = Date.now(), ref = Math.max(e.bk||0, e.seen||0), due = now - ref > 3*864e5 && !(e.snz && now < e.snz);
+  bar.hidden = !due; if(!due) return;
+  const d = Math.floor((now - (e.bk || e.seen)) / 864e5);
+  $("bkTxt").textContent = e.bk ? `Your last backup file of “${p.name}” is ${d} days old. Download a fresh one to keep a copy off this browser.`
+    : `“${p.name}” is only saved in this browser. Download a backup file in case the browser data is cleared.`;
+}
+function bkMark(){ const p = state.proj; if(!p || !p.id) return; const m = bkGet(); m[p.id] = {...(m[p.id]||{seen:Date.now()}), bk:Date.now(), snz:0}; bkPut(m); bkCheck(); }
+$("projDown").addEventListener("click", bkMark);
+$("bkDo").addEventListener("click", () => $("projDown").click());
+$("bkLater").addEventListener("click", () => { const p = state.proj; if(!p || !p.id) return; const m = bkGet(); m[p.id] = {...(m[p.id]||{seen:Date.now()}), snz:Date.now()+864e5}; bkPut(m); $("bkBar").hidden = true; });
+{ const _ps = projSave; projSave = async function(c){ const ok = await _ps(c); bkCheck(); return ok; }; }
+{ const _po = projOpenState; projOpenState = function(s, msg){ _po(s, msg); bkCheck(); }; }
+bkCheck();
+
+/* install: a direct button in the header and on the start screen */
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+{ const _iu = instUi; instUi = function(){ _iu();
+  const show = !isStandalone() && (!!instEvt || IOS) && (typeof STANDALONE==="undefined" || STANDALONE);
+  $("instHdr").hidden = !show;
+  const sc = $("startCont"); if(sc){ let box = $("startInst");
+    if(!box){ box = document.createElement("div"); box.id = "startInst"; sc.parentNode.insertBefore(box, sc); }
+    box.innerHTML = show ? `<div class="contbox instbox"><span><b>Install Building Estimator</b><span class="hint" style="display:block;margin:0">Its own window and icon on your ${IOS ? "home screen" : "desktop or phone"}. Works offline and updates itself.</span></span><button type="button" class="btn primary" id="instStart">Install app</button></div>` : ""; }
+}; }
+async function instGo(){
+  if(instEvt){ instEvt.prompt(); try { await instEvt.userChoice; } catch(e){} instEvt = null; instUi(); return; }
+  $("instPopTxt").innerHTML = IOS ? "On iPhone or iPad: open this page in <b>Safari</b>, tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>."
+    : "In Chrome or Edge, click the install icon at the right end of the address bar, or open the menu (⋮ or ⋯) → <b>Install Building Estimator</b> / <b>Apps → Install this site as an app</b>. On Android: menu ⋮ → <b>Install app</b>.";
+  $("instPop").hidden = false; $("instPopX").focus();
+}
+$("instHdr").addEventListener("click", instGo);
+document.addEventListener("click", e => { if(e.target.closest("#instStart")) instGo(); });
+$("instPopX").addEventListener("click", () => { $("instPop").hidden = true; });
+instUi();
+
+function wizJobSel(){ return `    <label><span class="lt">Who is this estimate for?${tipHTML("Sets overhead, profit and VAT. Government projects use the DPWH table; private jobs use your own percentages.")}</span><select id="wizJob">
+      <option value="pvat"${state.g.job==="pvat"?" selected":""}>Private client, VAT-registered contractor</option>
+      <option value="pnon"${state.g.job==="pnon"?" selected":""}>Private client, non-VAT contractor</option>
+      <option value="gov"${state.g.job==="gov"?" selected":""}${tier!=="pro"?" disabled":""}>Government project (approved budget, ABC)</option></select></label>`; }
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
