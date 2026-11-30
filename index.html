@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.2.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.3.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -492,6 +492,15 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 #teamPanel textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--input);color:inherit}
 #credPop{z-index:75}
 #pnPop{z-index:75}
+#pvPop{z-index:80;left:50%;right:auto;top:16px;transform:translateX(-50%);width:min(1040px,calc(100vw - 16px));max-height:calc(100vh - 28px);display:flex;flex-direction:column;padding:12px;overflow:hidden}
+#pvPop[hidden]{display:none}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pvbar h2{margin:0 auto 0 0;font-size:17px}
+.pvpages{flex:1;overflow:auto;background:#6f6f6f;border-radius:8px;padding:12px;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:200px}
+.pvpages canvas{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:100%;height:auto;flex:none}
+.pvmsg{color:#fff;font-size:14px;margin:4px 0}
+.paperpick{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.paperpick select{font:inherit;font-weight:400}
 .pnlist{max-height:62vh;overflow:auto;padding-right:4px}
 .pnv{border-top:1px solid var(--rule);padding:10px 0 6px}
 .pnv:first-child{border-top:0}
@@ -601,7 +610,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.2.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.3.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -631,6 +640,15 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   <div class="sethead"><h2 id="pnTitle" style="margin:0">Patch notes</h2><button type="button" class="btn small" id="pnClose">Close</button></div>
   <p class="hint" style="margin-top:0">What changed in each version, newest first.</p>
   <div id="pnList" class="pnlist"></div>
+</div>
+<div class="projpop" id="pvPop" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pvbar"><h2 id="pvTitle">Preview</h2>
+    <label class="paperpick">Paper size <select id="pvPaper" data-paper></select></label>
+    <button type="button" class="btn small primary" id="pvPdf">Download PDF</button>
+    <button type="button" class="btn small" id="pvXls">Download Excel</button>
+    <button type="button" class="btn small" id="pvClose">Close</button></div>
+  <p class="hint" style="margin:6px 0 0"><span id="pvNote"></span> <b id="pvMsg" role="status"></b></p>
+  <div class="pvpages" id="pvPages"></div>
 </div>
 <div class="projpop" id="credPop" role="dialog" aria-labelledby="credTitle" hidden>
   <div class="sethead"><h2 id="credTitle" style="margin:0">Credits and thanks</h2><button type="button" class="btn small" id="credClose">Close</button></div>
@@ -738,6 +756,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   <div class="actions">
     <button type="button" class="btn small" id="setExport">Export to Excel</button>
     <button type="button" class="btn small" id="setPdf">Export to PDF</button>
+    <button type="button" class="btn small" id="setPv">Preview documents</button>
     <button type="button" class="btn small" id="setSample">Load sample building</button>
     <button type="button" class="btn small" id="setClear">Clear my rate edits and line overrides</button>
   </div>
@@ -905,7 +924,9 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
       <div class="content">
         <div class="tablewrap"><table id="annexTable"></table></div>
         <div class="actions" style="margin-top:12px">
-          <button type="button" class="btn primary" id="exportBtn">Export to Excel (.xlsx)</button>
+          <label class="paperpick">Paper size <select data-paper aria-label="Paper size"></select></label>
+          <button type="button" class="btn primary" id="pvBtn">Preview</button>
+          <button type="button" class="btn" id="exportBtn">Export to Excel (.xlsx)</button>
           <button type="button" class="btn" id="pdfBtn">Export to PDF</button>
           <span id="exportMsg"></span>
         </div>
@@ -4197,11 +4218,20 @@ function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
   sum["!sp"] = {roles:SR, hdr, ncol:7, orient:"portrait", pct:"G"};
   return {sum, boq, blank};
 }
+/* Paper size for every export (PDF and Excel print setup). Remembered on this device. */
+const PAPERS = {a4:{w:595.28, h:841.89, xl:9, label:"A4 (210 × 297 mm)"}, folio:{w:612, h:936, xl:14, label:"8.5 × 13 in (Folio)"}};
+let PAPER = (() => { try { return localStorage.getItem("est_paper_v1"); } catch(e){ return null; } })(); if(!PAPERS[PAPER]) PAPER = "a4";
+function paperOpts(){ return Object.entries(PAPERS).map(([k,p]) => `<option value="${k}"${k===PAPER ? " selected" : ""}>${p.label}</option>`).join(""); }
+function paperSet(k){ if(!PAPERS[k]) return; PAPER = k; try { localStorage.setItem("est_paper_v1", k); } catch(e){}
+  document.querySelectorAll("select[data-paper]").forEach(s => { s.value = k; }); }
+document.querySelectorAll("select[data-paper]").forEach(s => { s.innerHTML = paperOpts(); });
+document.addEventListener("change", e => { const s = e.target.closest && e.target.closest("select[data-paper]"); if(!s) return;
+  paperSet(s.value); const pv = document.getElementById("pvPop"); if(pv && !pv.hidden) pvRender(); });
 /* Load a library from the CDN on first use. */
 const libCache = {};
 function loadLib(url, test){ if(test()) return Promise.resolve(); if(libCache[url]) return libCache[url];
   return libCache[url] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = url; s.onload = () => test() ? ok() : no({code:"lib", message:"The export library did not load. Check your connection and try again."}); s.onerror = () => { delete libCache[url]; no({code:"lib", message:"The export library did not load. Check your connection and try again."}); }; document.head.appendChild(s); }); }
-/* Styled .xlsx: every sheet on Folio (8.5 × 13 in), fit to page width, header row repeated, no gridlines, Calibri. */
+/* Styled .xlsx: every sheet on the chosen paper (A4 or 8.5 × 13 in), fit to page width, header row repeated, no gridlines, Calibri. */
 async function styledXlsx(wb, st){
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", () => !!window.ExcelJS);
   const X = new ExcelJS.Workbook(), I = infoOf(st); X.creator = "Building Estimator"; X.created = new Date(); X.calcProperties = {fullCalcOnLoad:true};
@@ -4214,7 +4244,7 @@ async function styledXlsx(wb, st){
     const hdrCols = (() => { if(sp.ncol) return sp.ncol; if(!hdr) return rg.e.c+1; let n = 0; for(let c=0;c<=rg.e.c;c++) if(ws[XLSX.utils.encode_cell({r:hdr-1,c})]) n = c+1; return n || rg.e.c+1; })();
     const wide = !sp.orient && hdrCols > 8;
     const xs = X.addWorksheet(name.slice(0,31), {views:[{showGridLines:false, state: hdr ? "frozen" : "normal", ySplit: hdr || 0}],
-      pageSetup:{paperSize:14, orientation: sp.orient || (wide ? "landscape" : "portrait"), fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true,
+      pageSetup:{paperSize:PAPERS[PAPER].xl, orientation: sp.orient || (wide ? "landscape" : "portrait"), fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true,
         margins:{left:0.25, right:0.25, top:0.55, bottom:0.6, header:0.3, footer:0.3}}});
     if(hdr) xs.pageSetup.printTitlesRow = `${hdr}:${hdr}`;
     xs.headerFooter.oddFooter = `&L&8${(I.title||"").replace(/&/g,"&&").slice(0,80)}&C&8Page &P of &N&R&8${name.replace(/&/g,"&&")} · ${dateTxt(st)}`;
@@ -4265,7 +4295,7 @@ async function styledXlsx(wb, st){
 async function buildPdf(wb, st){
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js", () => !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable));
-  const {jsPDF} = window.jspdf, doc = new jsPDF({orientation:"landscape", unit:"pt", format:[612, 936]}), I = infoOf(st), W = 936, M = 36;
+  const {jsPDF} = window.jspdf, PP = PAPERS[PAPER], doc = new jsPDF({orientation:"landscape", unit:"pt", format:[PP.w, PP.h]}), I = infoOf(st), W = PP.h, H = PP.w, M = PP===PAPERS.a4 ? 30 : 36, K = (W-2*M)/864, FS = K < 0.95 ? 7 : 7.5;
   const T = s => String(s==null ? "" : s).replace(/₱/g,"PHP ").replace(/[−–]/g,"-").replace(/[^\x00-\xFF—‘’“”•…]/g, "");
   const val = (ws, r0, c0) => { const c = ws[XLSX.utils.encode_cell({r:r0,c:c0})]; return c ? c.v : ""; };
   const num = (v, pct) => typeof v==="number" ? (pct ? (v*100).toFixed(2)+"%" : v.toLocaleString("en-PH",{minimumFractionDigits:2, maximumFractionDigits:2})) : T(v);
@@ -4294,28 +4324,28 @@ async function buildPdf(wb, st){
     }
     const hr = sp.hdr-1, headRow = []; for(let c0=0;c0<cols;c0++) headRow.push(T(val(ws, hr, c0)));
     doc.autoTable({startY:y+4, head:[headRow], body, theme:"grid", margin:{left:M, right:M, bottom:46},
-      styles:{font:"helvetica", fontSize:7.5, cellPadding:2.5, lineColor:[150,150,150], lineWidth:0.4, overflow:"linebreak", valign:"top"},
+      styles:{font:"helvetica", fontSize:FS, cellPadding: K < 0.95 ? 2.2 : 2.5, lineColor:[150,150,150], lineWidth:0.4, overflow:"linebreak", valign:"top"},
       headStyles:{fillColor:[217,225,242], textColor:20, fontStyle:"bold", halign:"center", valign:"middle"},
-      columnStyles: cols===12 ? {0:{cellWidth:40}, 1:{cellWidth:220}, 3:{cellWidth:38}} : {0:{cellWidth:56}, 1:{cellWidth:300}}});
+      columnStyles: cols===12 ? {0:{cellWidth:40*K}, 1:{cellWidth:220*K}, 3:{cellWidth:38*K}} : {0:{cellWidth:56*K}, 1:{cellWidth:300*K}}});
     // notes and signatories
     let y2 = doc.lastAutoTable.finalY + 16;
     const notes = sp.roles.map((ro,i) => ro==="note" ? [val(ws,i,0), val(ws,i,1)] : null).filter(Boolean);
     doc.setFontSize(8);
-    for(const [a,b] of notes){ const lines = doc.splitTextToSize(T(b), W-2*M-60); if(y2 + lines.length*10 > 612-60){ doc.addPage(); y2 = M; } doc.setFont("helvetica","bold"); doc.text(T(a), M, y2); doc.setFont("helvetica","normal"); doc.text(lines, M+60, y2); y2 += lines.length*10 + 3; }
-    if(y2 + 64 > 584){ doc.addPage(); y2 = M; }
+    for(const [a,b] of notes){ const lines = doc.splitTextToSize(T(b), W-2*M-60); if(y2 + lines.length*10 > H-60){ doc.addPage(); y2 = M; } doc.setFont("helvetica","bold"); doc.text(T(a), M, y2); doc.setFont("helvetica","normal"); doc.text(lines, M+60, y2); y2 += lines.length*10 + 3; }
+    if(y2 + 64 > H-28){ doc.addPage(); y2 = M; }
     y2 += 8; const xs = [M, M + (W-2*M)/3, M + 2*(W-2*M)/3], names = [I.prep, I.chk, I.appr], titles = [I.prepT, I.chkT, I.apprT];
     ["Prepared by:","Checked by:","Approved by:"].forEach((l,k) => { doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(l, xs[k], y2);
-      doc.line(xs[k], y2+30, xs[k]+200, y2+30); doc.setFont("helvetica","bold"); doc.text(T(names[k]||""), xs[k], y2+42); doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.text(T(titles[k]||""), xs[k], y2+53); });
+      doc.line(xs[k], y2+30, xs[k]+Math.min(200, (W-2*M)/3-24), y2+30); doc.setFont("helvetica","bold"); doc.text(T(names[k]||""), xs[k], y2+42); doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.text(T(titles[k]||""), xs[k], y2+53); });
   };
   page(wb.Sheets["Summary"], 7, 6); doc.addPage(); page(wb.Sheets["BOQ"], 12, null);
   const n = doc.getNumberOfPages(), draft = last && last.r && last.r.unpriced.length;
   for(let p=1; p<=n; p++){ doc.setPage(p);
     if(draft){ try { doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.09})); doc.setFont("helvetica","bold"); doc.setFontSize(150); doc.setTextColor(190,30,30);
-      doc.text("DRAFT", W/2 - 230, 612/2 + 120, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
+      doc.text("DRAFT", W/2 - 230, H/2 + 120, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
     if(tier==="free"){ try { doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.08})); doc.setFont("helvetica","bold"); doc.setFontSize(64); doc.setTextColor(60,60,60);
-      doc.text("FREE VERSION", W/2 - 230, 612/2 + 40, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
+      doc.text("FREE VERSION", W/2 - 230, H/2 + 40, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(110);
-    doc.text(T(I.title).slice(0,90) + (tier==="free" ? "  ·  Made with Building Estimator (Free version)" : ""), M, 612-22); doc.text(`Page ${p} of ${n}`, W/2, 612-22, {align:"center"}); doc.text(T(dateTxt(st)), W-M, 612-22, {align:"right"}); doc.setTextColor(0); }
+    doc.text(T(I.title).slice(0,90) + (tier==="free" ? "  ·  Made with Building Estimator (Free version)" : ""), M, H-22); doc.text(`Page ${p} of ${n}`, W/2, H-22, {align:"center"}); doc.text(T(dateTxt(st)), W-M, H-22, {align:"right"}); doc.setTextColor(0); }
   return doc.output("arraybuffer");
 }
 function buildWorkbook(test){
@@ -4529,26 +4559,70 @@ function buildWorkbook(test){
   if(test) return {wb, get};
   return wb;
 }
-$("exportBtn").addEventListener("click", async () => {
+async function exportXls(){
   if(!window.XLSX){ $("exportMsg").textContent = "The Excel library did not load. Check your connection and reload."; return; }
   try {
     $("exportMsg").textContent = "Building the workbook…";
     const wb = buildWorkbook(), buf = await styledXlsx(wb, last.st), d = new Date();
     const stamp = `${String(d.getMonth()+1).padStart(2,"0")}_${String(d.getDate()).padStart(2,"0")}_${String(d.getFullYear()).slice(2)}`;
     await saveFile(`${fileBase(last.st)}_${stamp}.xlsx`, new Uint8Array(buf), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-    $("exportMsg").textContent = "Saved. Edit the Rates sheet and the DUPA, BOM, BOQ, Pay items and Schedule all follow.";
+    $("exportMsg").textContent = `Saved (${PAPERS[PAPER].label}, every sheet fitted to the page width). Edit the Rates sheet and the DUPA, BOM, BOQ, Pay items and Schedule all follow.`;
   } catch(e){ console.error(e); $("exportMsg").textContent = e && e.code==="declined" ? "Export cancelled." : e && e.code==="lib" ? e.message : "Export failed. Try again."; }
-});
-$("pdfBtn").addEventListener("click", async () => {
+}
+$("exportBtn").addEventListener("click", exportXls);
+async function exportPdf(){
   if(tier==="free"){ $("exportMsg").textContent = "PDF export is in Basic and Pro."; return; }
   try {
     $("exportMsg").textContent = "Building the PDF…";
     const wb = buildWorkbook(true).wb, data = await buildPdf(wb, last.st), d = new Date();
     const stamp = `${String(d.getMonth()+1).padStart(2,"0")}_${String(d.getDate()).padStart(2,"0")}_${String(d.getFullYear()).slice(2)}`;
     await saveFile(`${fileBase(last.st)}_${stamp}.pdf`, new Uint8Array(data), "application/pdf");
-    $("exportMsg").textContent = "PDF saved: Summary and Bill of Quantities on Folio (8.5 × 13 in), landscape.";
+    $("exportMsg").textContent = `PDF saved: Summary and Bill of Quantities on ${PAPERS[PAPER].label}, landscape.`;
   } catch(e){ console.error(e); $("exportMsg").textContent = e && e.code==="declined" ? "Export cancelled." : e && e.code==="lib" ? e.message : "PDF export failed. Try again."; }
-});
+}
+$("pdfBtn").addEventListener("click", exportPdf);
+/* Preview: the exact PDF pages on the chosen paper, drawn with pdf.js (works on phones and offline after the first use). */
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", PDFJS_W = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+let pvKind = "est", pvSeq = 0;
+async function pvRender(){
+  const box = $("pvPages"), seq = ++pvSeq, P = PAPERS[PAPER];
+  $("pvMsg").textContent = ""; box.innerHTML = '<p class="pvmsg">Building the preview…</p>';
+  $("pvNote").textContent = pvKind==="fee" ? `Professional fee proposal on ${P.label}, portrait.`
+    : `Summary and Bill of Quantities on ${P.label}, landscape. The Excel file has these plus the working sheets (Rates, DUPA, BOM, Schedule and more), each set to the same paper and fitted to the page width.`;
+  $("pvXls").hidden = false;
+  try {
+    const data = pvKind==="fee" ? await feePdf() : await buildPdf(buildWorkbook(true).wb, last.st);
+    await loadLib(PDFJS, () => !!window.pdfjsLib);
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_W;
+    const pdf = await window.pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
+    if(seq !== pvSeq) return;
+    box.innerHTML = ""; const cnt = document.createElement("p"); cnt.className = "pvmsg"; cnt.textContent = `${pdf.numPages} page${pdf.numPages===1 ? "" : "s"} · ${P.label}`; box.appendChild(cnt);
+    const wpx = Math.max(240, Math.min(box.clientWidth - 24, 980)), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for(let i = 1; i <= pdf.numPages; i++){
+      const pg = await pdf.getPage(i); if(seq !== pvSeq) return;
+      const v1 = pg.getViewport({scale:1}), sc = wpx / v1.width, vp = pg.getViewport({scale:sc*dpr});
+      const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      c.style.width = Math.round(v1.width*sc) + "px"; c.setAttribute("role", "img"); c.setAttribute("aria-label", `Page ${i} of ${pdf.numPages}`); box.appendChild(c);
+      await pg.render({canvasContext:c.getContext("2d"), viewport:vp}).promise;
+    }
+  } catch(e){ console.error(e); if(seq !== pvSeq) return; box.innerHTML = '<p class="pvmsg"></p>';
+    box.firstChild.textContent = e && e.code==="lib" ? "The preview viewer downloads once and needs internet the first time. Check your connection and try again." : "The preview could not be built. Try again."; }
+}
+function pvOpen(kind){
+  pvKind = kind === "fee" ? "fee" : "est";
+  $("pvTitle").textContent = pvKind==="fee" ? "Preview: professional fee" : "Preview: estimate documents";
+  $("pvPaper").innerHTML = paperOpts(); $("pvPop").hidden = false; $("pvClose").focus({preventScroll:true}); pvRender();
+}
+$("pvBtn").addEventListener("click", () => pvOpen("est"));
+$("setPv").addEventListener("click", () => pvOpen("est"));
+$("pvClose").addEventListener("click", () => { $("pvPop").hidden = true; pvSeq++; });
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("pvPop").hidden){ $("pvPop").hidden = true; pvSeq++; } });
+$("pvPdf").addEventListener("click", async () => { $("pvMsg").textContent = "Saving…";
+  if(pvKind==="fee"){ await feeExport("pdf"); $("pvMsg").textContent = $("feeMsg") ? $("feeMsg").textContent : ""; }
+  else { await exportPdf(); $("pvMsg").textContent = $("exportMsg").textContent; } });
+$("pvXls").addEventListener("click", async () => { $("pvMsg").textContent = "Saving…";
+  if(pvKind==="fee"){ await feeExport("xls"); $("pvMsg").textContent = $("feeMsg") ? $("feeMsg").textContent : ""; }
+  else { await exportXls(); $("pvMsg").textContent = $("exportMsg").textContent; } });
 $("setPdf").addEventListener("click", () => { $("pdfBtn").click(); $("setMsg").textContent = "Exporting the PDF… see the message under the Summary export buttons."; });
 
 /* ======================= RELEASE: LICENSE, BUY, FEEDBACK =======================
@@ -5328,7 +5402,9 @@ function feeRender(){
     </div>
     <label class="chk"><input type="checkbox" data-fk="conf"${F.conf?" checked":""}> Add a "Conforme" line for the client (${esc(I.owner || "owner from Project setup")}) to sign</label>
     <div class="actions" style="margin-top:14px">
-      <button type="button" class="btn primary" data-fx="pdf">Export fee proposal (PDF)</button>
+      <label class="paperpick">Paper size <select data-paper aria-label="Paper size">${paperOpts()}</select></label>
+      <button type="button" class="btn primary" data-fx="preview">Preview</button>
+      <button type="button" class="btn" data-fx="pdf">Export fee proposal (PDF)</button>
       <button type="button" class="btn" data-fx="xls">Export to Excel (.xlsx)</button>
       <select id="feePreset" aria-label="Start from"><option value="arch">Architect with allied engineers (sample rates)</option><option value="blank">Blank</option></select>
       <button type="button" class="btn small" data-fx="preset">Start over from this</button>
@@ -5372,6 +5448,7 @@ $("feePanel").addEventListener("change", e => { const t = e.target; if(t.type===
 $("feePanel").addEventListener("click", async e => {
   const b = e.target.closest("[data-fx]"); if(!b) return; const x = b.dataset.fx, gi = +b.dataset.g;
   if(x==="toSetup"){ e.preventDefault(); if(typeof setMode==="function") setMode("expert"); showWin("setup"); focusEl("i_firm"); return; }
+  if(x==="preview") return pvOpen("fee");
   if(x==="pdf") return feeExport("pdf");
   if(x==="xls") return feeExport("xls");
   if(x==="preset"){ if(!feeArmed("preset", b, "Click again to replace the fee")) return; const k = $("feePreset").value, F = FEE_PRESETS[k](), old = feeGet();
@@ -5395,15 +5472,15 @@ async function feeExport(kind){
   const msg = $("feeMsg"); if(!isProT()){ msg.textContent = "The fee proposal is in Pro."; return; }
   try { msg.textContent = kind==="pdf" ? "Building the PDF…" : "Building the workbook…";
     const name = `${fileBase(state)}_Professional_Fee_${feeStamp()}`;
-    if(kind==="pdf"){ const data = await feePdf(); await saveFile(name + ".pdf", new Uint8Array(data), "application/pdf"); msg.textContent = "PDF saved: Folio (8.5 × 13 in), portrait."; }
-    else { const buf = await feeXlsx(); await saveFile(name + ".xlsx", new Uint8Array(buf), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); msg.textContent = "Saved. The totals are live formulas: edit a quantity or rate in Excel and they follow."; }
+    if(kind==="pdf"){ const data = await feePdf(); await saveFile(name + ".pdf", new Uint8Array(data), "application/pdf"); msg.textContent = `PDF saved: ${PAPERS[PAPER].label}, portrait.`; }
+    else { const buf = await feeXlsx(); await saveFile(name + ".xlsx", new Uint8Array(buf), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); msg.textContent = `Saved (${PAPERS[PAPER].label}). The totals are live formulas: edit a quantity or rate in Excel and they follow.`; }
   } catch(e){ console.error(e); msg.textContent = e && e.code==="declined" ? "Export cancelled." : e && e.code==="lib" ? e.message : "Export failed. Try again."; }
 }
 async function feePdf(){
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js", () => !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable));
   const F = feeGet(), c = feeCalc(F), I = infoOf(state), sg = F.sig || {}, {jsPDF} = window.jspdf;
-  const doc = new jsPDF({orientation:"portrait", unit:"pt", format:[612, 936]}), W = 612, H = 936, M = 40;
+  const PP = PAPERS[PAPER], doc = new jsPDF({orientation:"portrait", unit:"pt", format:[PP.w, PP.h]}), W = PP.w, H = PP.h, M = PP===PAPERS.a4 ? 36 : 40;
   const T = s => String(s==null ? "" : s).replace(/₱/g,"PHP ").replace(/²/g,"2").replace(/×/g,"x").replace(/[−–]/g,"-").replace(/[^\x00-\xFF—‘’“”•…]/g, "");
   const n2 = v => fx(v), BLUE = [217,225,242], PALE = [237,242,250], GOLD = [255,242,204];
   let y = M + 6; const LG = logoDims(I, 50, 150);
@@ -5465,7 +5542,7 @@ async function feeXlsx(){
   await loadLib("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", () => !!window.ExcelJS);
   const F = feeGet(), c = feeCalc(F), I = infoOf(state), sg = F.sig || {}, X = new ExcelJS.Workbook();
   X.creator = "Building Estimator"; X.created = new Date(); X.calcProperties = {fullCalcOnLoad:true};
-  const ws = X.addWorksheet("Professional fee", {views:[{showGridLines:false}], pageSetup:{paperSize:14, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true,
+  const ws = X.addWorksheet("Professional fee", {views:[{showGridLines:false}], pageSetup:{paperSize:PAPERS[PAPER].xl, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true,
     margins:{left:0.4, right:0.4, top:0.5, bottom:0.6, header:0.3, footer:0.3}}});
   ws.headerFooter.oddFooter = `&L&8${(I.title||"").replace(/&/g,"&&").slice(0,80)}&R&8Page &P of &N`;
   ws.columns = [{width:8}, {width:60}, {width:12}, {width:9}, {width:14}, {width:17}];
@@ -6486,7 +6563,7 @@ if(ui.start) startOpen();
 </script>
 <script>
 /* r26.1: patch notes for every version (embedded, works offline) */
-const PATCH_NOTES = [["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
+const PATCH_NOTES = [["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
 (function(){
   const cur = (window.EST_RELEASE && window.EST_RELEASE.version) || PATCH_NOTES[0][0];
   const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

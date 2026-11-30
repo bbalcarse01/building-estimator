@@ -1,13 +1,10 @@
 {
- "version": "2.2.0",
+ "version": "2.3.0",
  "date": "30 Nov 2026",
- "build": "2.2.0-3aeac65a",
+ "build": "2.3.0-b8a09f43",
  "whats_new": [
-  "One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown",
-  "Settings button in the header; Project setup keeps all settings",
-  "Locked plans show a blurred preview of the real window with See plans",
-  "New prices: Basic P49 a month, P199 a semester, P299 a year; Pro P149 a month, P999 a year; Pro Max P299 a month, P2,499 a year; group discounts; no lifetime plans",
-  "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version",
-  "Patch notes button beside Check for updates"
+  "Preview button before export: see every page of the PDF as it will print, then download the PDF or Excel from the preview",
+  "Paper size for all exports: A4 (210 x 297 mm) or 8.5 x 13 in (Folio); tables, margins, fonts and signatures fit the chosen paper, and every Excel sheet prints on it fitted to the page width",
+  "Your paper choice is remembered on this device"
  ]
 }
