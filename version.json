@@ -1,15 +1,13 @@
 {
- "version": "2.1.1",
+ "version": "2.2.0",
  "date": "30 Nov 2026",
- "build": "2.1.1-8bb690b5",
+ "build": "2.2.0-3aeac65a",
  "whats_new": [
-  "Patch notes button beside Check for updates: every version's changes in one list, newest first",
-  "Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)",
-  "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)",
-  "Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI",
-  "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)",
-  "Site updates log in the progress tracker",
-  "Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve",
-  "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)"
+  "One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown",
+  "Settings button in the header; Project setup keeps all settings",
+  "Locked plans show a blurred preview of the real window with See plans",
+  "New prices: Basic P49 a month, P199 a semester, P299 a year; Pro P149 a month, P999 a year; Pro Max P299 a month, P2,499 a year; group discounts; no lifetime plans",
+  "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version",
+  "Patch notes button beside Check for updates"
  ]
 }

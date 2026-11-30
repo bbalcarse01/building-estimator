@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.1.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.2.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@ nav.tabs button{padding:7px 10px}
 .win[hidden]{display:none!important}
 .winlock{display:none;border:1px dashed var(--accent);color:var(--muted);font-size:14px}
 .win.locked .winlock{display:block}
-.win.locked .wincontent{display:none}
+.win.locked .wincontent{pointer-events:none;user-select:none;filter:blur(2.5px);opacity:.6}
 .tabs{}
 .subtabs{display:flex;gap:6px;flex-wrap:wrap}
 .subtabs button{font:600 12.5px var(--body);border:1px solid var(--rule);background:var(--sheet);color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -162,7 +162,7 @@ td .src{display:block;font-size:11.5px;color:var(--muted)}
 td .src.ph{color:var(--warn)}
 .lockcard{display:none;border:1px dashed var(--accent);border-radius:8px;padding:14px;background:var(--sheet);color:var(--muted);font-size:13.5px}
 .locked .lockcard{display:block}
-.locked .content{display:none}
+.locked .content{pointer-events:none;user-select:none;filter:blur(2.5px);opacity:.6}
 button.pro-only.locked,button.basic-only.locked{display:none}
 input.cell{max-width:110px;text-align:right;padding:3px 6px;font-size:13px}
 tr.ovr td{background:var(--sel)}
@@ -257,9 +257,7 @@ tr.need td:first-child{box-shadow:inset 3px 0 var(--warn)}
 .qres button:hover,.qres button:focus,.qres button.on{background:var(--sel)}
 .qres .qs{display:block;font-size:11.5px;color:var(--muted)}
 .qres p{margin:6px 10px;font-size:13px;color:var(--muted)}
-body.guided{grid-template-columns:minmax(0,1fr)}
-body.guided nav.tabs,body.guided #tiles{display:none}
-body.guided main,body.guided footer{grid-column:1 / -1}
+body.guided #tiles{display:none}
 .wizard{max-width:1120px;margin:0 auto;display:grid;gap:14px}
 .wprog{height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
 .wprog span{display:block;height:100%;background:var(--accent);transition:width .3s}
@@ -316,7 +314,7 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   body.guided header.top{padding:8px 12px;gap:8px}
   body.guided .brand h1{font-size:18px}
   .hdrtools{flex-basis:100%;max-width:none}
-  body.guided main{padding:10px 12px 0}
+  body.guided main{padding:10px 12px 76px}
   .wcrumbs{display:none}
   .wjump{display:block;margin-top:6px}
   .phoneonly{display:inline}
@@ -435,19 +433,20 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
   .wsum b{color:var(--ink);font-family:var(--mono)}
   .wiznav{flex-wrap:wrap}
   /* expert view: bottom tab bar; the full list opens from More */
-  body:not(.guided) nav.tabs{display:none}
-  body:not(.guided).navOpen nav.tabs{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;position:fixed;left:8px;right:8px;bottom:68px;top:auto;height:auto;max-height:70vh;overflow:auto;z-index:55;border:1px solid var(--rule);border-radius:12px;box-shadow:0 -10px 40px rgba(0,0,0,.35);background:var(--sheet);padding:8px}
+  nav.tabs{display:none}
+  body.navOpen nav.tabs{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;position:fixed;left:8px;right:8px;bottom:68px;top:auto;height:auto;max-height:70vh;overflow:auto;z-index:55;border:1px solid var(--rule);border-radius:12px;box-shadow:0 -10px 40px rgba(0,0,0,.35);background:var(--sheet);padding:8px}
   body.navOpen nav.tabs .tablist,body.navOpen nav.tabs .navfoot{flex-direction:column;flex-wrap:nowrap}
   body.navOpen nav.tabs button{width:100%;min-height:44px}
   body.navOpen .navgrp{display:block}
-  body:not(.guided) .botbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--sheet);border-top:1px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .botbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--sheet);border-top:1px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .botbar button{all:unset;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font:600 11.5px var(--body);color:var(--muted);border-radius:8px;cursor:pointer}
   .botbar button[aria-current="true"]{color:var(--ink);background:var(--sel)}
   .botbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  body:not(.guided) main{padding-bottom:76px}
-  body:not(.guided) footer{padding-bottom:76px}
-  body.guided .undobar{bottom:110px}
-  body:not(.guided) .settings{bottom:72px;z-index:57;max-height:calc(100vh - 150px)}
+  body main{padding-bottom:76px}
+  body footer{padding-bottom:76px}
+  body.guided .undobar{bottom:160px}
+  .wiznav{bottom:60px;box-shadow:0 12px 0 var(--paper)}
+  body .settings{bottom:72px;z-index:57;max-height:calc(100vh - 150px)}
 }
 
 /* r19 */
@@ -602,12 +601,12 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.1.1 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.2.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
     <button type="button" class="btn" id="homeBtn" title="Start screen: new, saved and template projects">Home</button>
-    <button type="button" class="btn" id="modeBtn"></button>
+    <button type="button" class="btn" id="modeBtn" hidden style="display:none"></button><button type="button" class="btn" id="hdrSet" title="Settings: license, theme, updates, help">Settings</button>
   </div>
   <div class="proj">
     <label for="projName" class="sr">Project name</label><input id="projName" placeholder="Project name" aria-label="Project name">
@@ -668,7 +667,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   <div class="startbox">
     <div class="sethead"><h2 id="startTitle" style="margin:0">Welcome to Building Estimator</h2><button type="button" class="btn small" id="startClose">Close</button></div>
     <p class="hint">Start a new estimate, open one you saved, or continue where you left off.</p>
-    <div class="startmode" role="radiogroup" aria-label="How do you want to work?">
+    <div class="startmode" style="display:none" role="radiogroup" aria-label="How do you want to work?">
       <label><input type="radio" name="smode" value="guided"><span><b>Step by step</b><span>One part of the building at a time, with pictures and a progress bar. Best if you're new.</span></span></label>
       <label><input type="radio" name="smode" value="expert"><span><b>Expert view</b><span>Everything on one screen, for experienced estimators.</span></span></label>
     </div>
@@ -686,12 +685,13 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <nav class="tabs" aria-label="Windows">
   <div class="tablist" role="tablist" aria-orientation="vertical">
     <p class="navgrp" id="grpEst">Estimate</p>
-    <button type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" title="Step-by-step estimate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><circle cx="4" cy="18" r="1.5"/></svg><span class="lbl">Step by step</span></button>
-    <button type="button" role="tab" id="tab-scope" data-tab="scope" aria-selected="true" title="Scope of works"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M17 15l2 2 3-4"/></svg><span class="lbl">Scope of works</span></button>
-    <button type="button" role="tab" id="tab-setup" data-tab="setup" aria-selected="false" title="Project setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Project setup</span></button>
-    <button type="button" role="tab" id="tab-dupa" data-tab="dupa" aria-selected="false" title="Unit cost breakdown (DUPA): materials, labor and equipment for one unit of work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">Unit cost breakdown</span></button>
+    <div id="navSteps" class="navsteps" role="group" aria-label="Steps of the estimate"></div>
+    <button type="button" role="tab" id="tab-guide" data-tab="guide" data-hide="1" style="display:none" aria-selected="false" title="Step-by-step estimate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><circle cx="4" cy="18" r="1.5"/></svg><span class="lbl">Step by step</span></button>
+    <button type="button" role="tab" id="tab-scope" data-tab="scope" data-hide="1" style="display:none" aria-selected="true" title="Scope of works"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M17 15l2 2 3-4"/></svg><span class="lbl">Scope of works</span></button>
+    <button type="button" role="tab" id="tab-setup" data-tab="setup" aria-selected="false" title="Project setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Project setup (all settings)</span></button>
+    <button type="button" role="tab" id="tab-dupa" data-tab="dupa" data-hide="1" style="display:none" aria-selected="false" title="Unit cost breakdown (DUPA): materials, labor and equipment for one unit of work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">Unit cost breakdown</span></button>
     <p class="navgrp">Pricing</p>
-    <button type="button" role="tab" id="tab-rates" data-tab="rates" aria-selected="false" title="Rates and comparison"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="lbl">Rates and comparison</span> <span class="tag pro">Pro</span></button>
+    <button type="button" role="tab" id="tab-rates" data-tab="rates" aria-selected="false" title="Rates and comparison"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="lbl">Rates and comparison</span> <span class="tag">Basic</span></button>
     <p class="navgrp">Outputs</p>
     <button type="button" role="tab" id="tab-sum" data-tab="sum" aria-selected="false" title="Summary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="lbl">Summary</span> <span class="tag">Basic</span></button>
     <button type="button" role="tab" id="tab-boq" data-tab="boq" aria-selected="false" title="Bill of quantities (BOQ)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span class="lbl">Bill of quantities</span></button>
@@ -960,8 +960,8 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     </div>
     </section>
   </div>
-  <div class="win" id="win-rates" data-win="rates" data-need="pro" role="tabpanel" aria-labelledby="tab-rates" hidden>
-    <div class="winlock panel">Rates and comparison (material, labor and equipment rates; government vs canvass; PSA CMWPI escalation) is in Pro.</div><section class="stack wincontent" aria-label="Rates and comparison">
+  <div class="win" id="win-rates" data-win="rates" data-need="basic" role="tabpanel" aria-labelledby="tab-rates" hidden>
+    <div class="winlock panel">Rates (editable material, labor and equipment prices) are in Basic. Government vs canvass comparison and PSA CMWPI escalation are in Pro.</div><section class="stack wincontent" aria-label="Rates and comparison">
 
       <div class="subtabs" role="tablist" aria-label="Rate sheets">
         <button type="button" data-sub="mat" aria-selected="true">Materials</button>
@@ -971,8 +971,8 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
         <button type="button" data-sub="src" aria-selected="false">Sources</button>
       </div>
       <div class="sub" data-sub="mat"><div class="panel">
-      <h2>Material rates <span class="tag pro">Pro</span></h2>
-      <div class="lockcard">Editable material rates are in Pro.</div>
+      <h2>Material rates <span class="tag">Basic</span></h2>
+      <div class="lockcard">Editable material rates are in Basic.</div>
       <div class="content">
         <div id="rateGroups"></div>
         <p class="flag">Each rate keeps two public references: government (DPWH construction materials price data or the DPWH DUPA price summary) and canvass (dated public retailer listings or price guides). Canvass prices are escalated to the pricing month (Nov 2026) by the PSA CMWPI NCR group rate, (1 + YoY)^(months/12). Private jobs use the canvass value, else the government value; government jobs use the canvass value but never below the DPWH CMPD price (D.O. 043 s.2026). Every rate cites its source; "market scoping" rates are indicative and items with no Philippine listing need a supplier quotation. Get three written quotations before issuing a government ABC (D.O. 043 s.2026).</p>
@@ -993,12 +993,12 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
         <div class="tablewrap"><table id="eqRates"></table></div>
         <p class="flag">Hauling ₱2,300 per trip (Transportify Metro Manila open-truck base; mini dump ads from ₱1,500) excludes tipping fees. Welding machine ₱850/day (Metro Manila rental listing, dated). Excavation and backfill follow DPWH DUPA Low Rise 803(1)a (20 m³/h, 1 foreman + 3 laborers, 0.80 m³ backhoe) and 804(1)a (9.84 m³/h, backhoe and plate compactor); gravel bedding 804(4) 1.2 m³/h. Mixer ₱1,376/day, plate compactor ₱123/h and backhoe ₱2,990/h are market scoping from undated ACEL-based rental rate sheets (Scribd); the jackhammer has no public rate, so enter your canvass; for a government ABC use the DPWH equipment rental rates (D.O. 125 s.2025). Pick "Manual" for hand-dug jobs.</p>
       </div></div>
-      <div class="sub" data-sub="esc" hidden><div class="panel">
+      <div class="sub" data-sub="esc" hidden><div class="panel pro-only"><div class="lockcard">Escalation by PSA CMWPI is in Pro.</div>
         <h2>Escalation: PSA CMWPI NCR (2018 = 100) <span class="tag pro">Pro</span></h2>
         <div class="tablewrap"><table id="cmwpiTable"></table></div>
         <p class="hint">Factor = (1 + year-on-year rate)^(months ÷ 12), from each source's basis month to the pricing month. Each material escalates by its own commodity group; an index is a trend, never a price. DPWH CMPD prices are not escalated: use the latest issuance.</p>
       </div></div>
-      <div class="sub" data-sub="src" hidden><div class="panel">
+      <div class="sub" data-sub="src" hidden><div class="panel pro-only"><div class="lockcard">The sources and government vs canvass comparison are in Pro.</div>
       <h2>Sources and assumptions</h2>
       <ul class="notes">
         <li>Materials: public references only. Government: DPWH construction materials price data (CMPD NCR) or the DPWH DUPA Low Rise price summary. Canvass: dated Philippine retailer and distributor listings, price guides and market scoping, each cited on its line; canvass prices are escalated to the pricing month by the PSA CMWPI NCR group rate. Government jobs never go below the CMPD price (D.O. 043 s.2026). Items with no Philippine listing say so and need a supplier quotation.</li>
@@ -3913,7 +3913,7 @@ function showWin(w){
 document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(b){ showWin(b.dataset.tab); save(); window.scrollTo(0,0); } });
 document.querySelector(".tablist").addEventListener("keydown", e => {
   if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key)) return;
-  const tabs = [...document.querySelectorAll(".tablist [data-tab]")], i = tabs.indexOf(document.activeElement); if(i<0) return;
+  const tabs = [...document.querySelectorAll(".tablist [data-tab]:not([data-hide])")], i = tabs.indexOf(document.activeElement); if(i<0) return;
   const n = e.key==="Home" ? 0 : e.key==="End" ? tabs.length-1 : (i + (e.key==="ArrowDown" ? 1 : -1) + tabs.length) % tabs.length;
   e.preventDefault(); tabs[n].focus(); showWin(tabs[n].dataset.tab); save(); });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-popout]"); if(!b) return;
@@ -4102,7 +4102,7 @@ function presSheets(XLSX, r, st, subRows, edcRow, grRow, mobRow, tr){
     if(I.firm || I.logo){ rows.push([I.firm||""]); roles.push("letter"); }
     if(I.firm2){ rows.push([I.firm2]); roles.push("letter2"); }
     if(I.firm || I.firm2 || I.logo){ rows.push([]); roles.push("blank"); }
-    rows.push([r.unpriced.length ? title + " (DRAFT)" : title]); roles.push("title");
+    rows.push([(r.unpriced.length ? title + " (DRAFT)" : title) + (tier==="free" ? " · Free version" : "")]); roles.push("title");
     rows.push(["PROJECT:", I.title]); roles.push("info");
     rows.push(["OWNER:", I.owner||""]); roles.push("info");
     rows.push(["LOCATION:", I.loc||""]); roles.push("info");
@@ -4312,8 +4312,10 @@ async function buildPdf(wb, st){
   for(let p=1; p<=n; p++){ doc.setPage(p);
     if(draft){ try { doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.09})); doc.setFont("helvetica","bold"); doc.setFontSize(150); doc.setTextColor(190,30,30);
       doc.text("DRAFT", W/2 - 230, 612/2 + 120, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
+    if(tier==="free"){ try { doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.08})); doc.setFont("helvetica","bold"); doc.setFontSize(64); doc.setTextColor(60,60,60);
+      doc.text("FREE VERSION", W/2 - 230, 612/2 + 40, {angle:22}); doc.restoreGraphicsState(); } catch(e){} }
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(110);
-    doc.text(T(I.title).slice(0,90), M, 612-22); doc.text(`Page ${p} of ${n}`, W/2, 612-22, {align:"center"}); doc.text(T(dateTxt(st)), W-M, 612-22, {align:"right"}); doc.setTextColor(0); }
+    doc.text(T(I.title).slice(0,90) + (tier==="free" ? "  ·  Made with Building Estimator (Free version)" : ""), M, 612-22); doc.text(`Page ${p} of ${n}`, W/2, 612-22, {align:"center"}); doc.text(T(dateTxt(st)), W-M, 612-22, {align:"right"}); doc.setTextColor(0); }
   return doc.output("arraybuffer");
 }
 function buildWorkbook(test){
@@ -4609,18 +4611,18 @@ function renderBuy(){
   const pr = (t, k) => { const v = P[t]; const x = v && typeof v==="object" ? v[k] : (k==="year" ? v : ""); return x ? `₱${esc(x)}` : "—"; };
   const save = t => { const v = P[t]; if(!v || typeof v!=="object" || !(+v.month>0) || !(+v.year>0)) return ""; const pct = Math.round((1 - v.year/(v.month*12))*100); return pct>0 ? `<br><span class="src">save ${pct}%</span>` : ""; };
   $("buyBody").innerHTML = `
-    <table style="margin-top:8px"><thead><tr><th>Plan</th><th>What you get</th><th class="n">Monthly</th><th class="n">Annual</th></tr></thead><tbody>
-      <tr><td><b>Free</b></td><td>Calculator: footings, columns, beams, slabs, stairs, slab on grade, CHB, plaster</td><td class="n">₱0</td><td class="n">₱0</td></tr>
-      <tr><td><b>Basic</b></td><td>All scopes, Summary, Excel and PDF export (BOQ, Summary, DUPA, BOM)</td><td class="n">${pr("basic","month")}</td><td class="n"><b>${pr("basic","year")}</b>${save("basic")}</td></tr>
-      <tr><td><b>Pro</b></td><td>Basic + Rates and comparison, Schedule and S-curve (interactive), professional fee, government (ABC) jobs</td><td class="n">${pr("pro","month")}</td><td class="n"><b>${pr("pro","year")}</b>${save("pro")}</td></tr>
-      <tr><td><b>Pro Max</b></td><td>Pro + Team cowork, progress tracker, progress billing, tracking of awarded projects</td><td class="n">${pr("promax","month")}</td><td class="n"><b>${pr("promax","year")}</b>${save("promax")}</td></tr>
-      <tr><td><b>Group</b></td><td>Pro or Pro Max for a team or firm: one named key per member${P.group ? `. ${esc(P.group)}` : ", with a group discount. Ask through the contacts below."}</td><td class="n">—</td><td class="n">—</td></tr>
-    </tbody></table>
+    <div class="tablewrap"><table style="margin-top:8px"><thead><tr><th>Plan</th><th>What you get</th><th class="n">Monthly</th><th class="n">Semester (5 months)</th><th class="n">Annual</th></tr></thead><tbody>
+      <tr><td><b>Free</b></td><td>Quantities and materials for footings, columns, beams, slabs, stairs, slab on grade, CHB and plaster, with the building pictures. Save up to 2 projects; PDF marked "Free version"</td><td class="n">₱0</td><td class="n">—</td><td class="n">₱0</td></tr>
+      <tr><td><b>Basic</b></td><td>All works, labor and equipment, overhead, profit and contract price, editable unit prices (use your professor's or supplier's prices), Summary, unlimited projects, clean Excel and PDF (BOQ, Summary, DUPA, BOM)</td><td class="n">${pr("basic","month")}</td><td class="n">${pr("basic","semester")}</td><td class="n"><b>${pr("basic","year")}</b>${save("basic")}</td></tr>
+      <tr><td><b>Pro</b></td><td>Basic + schedule, S-curve and cash flow (interactive), Extract from photo, professional fee, government (ABC) jobs with the D.O. 030 preset and pay-item view, government vs canvass rates and PSA CMWPI escalation</td><td class="n">${pr("pro","month")}</td><td class="n">—</td><td class="n"><b>${pr("pro","year")}</b>${save("pro")}</td></tr>
+      <tr><td><b>Pro Max</b></td><td>Pro + progress tracker, progress billing and variation orders, site update forms, team cowork, tracking of awarded projects</td><td class="n">${pr("promax","month")}</td><td class="n">—</td><td class="n"><b>${pr("promax","year")}</b>${save("promax")}</td></tr>
+      <tr><td><b>Group</b></td><td>Pro or Pro Max for a team or firm: one named key per member${P.group ? `. ${esc(P.group)}` : ", with a group discount. Ask through the contacts below."}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+    </tbody></table></div>
     ${P.note ? `<p class="hint">${esc(P.note)}</p>` : ""}
     <h3>How to pay (GCash)</h3>
     ${has ? `<ol class="notes">
       <li>Send the amount by GCash to <b>${esc(pay.gcashName)}</b>, <b>${esc(pay.gcashNumber)}</b>.</li>
-      <li>Send a <b>screenshot of your GCash receipt</b> with your <b>full name</b>, <b>email</b> and the <b>plan</b> (Basic, Pro or Pro Max, monthly or annual; for a group, each member's name and email)${contactLinks().length ? `, through any of these:<div class="actions" style="margin-top:6px">${contactHtml()}</div>` : (pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}.` : ".")}</li>
+      <li>Send a <b>screenshot of your GCash receipt</b> with your <b>full name</b>, <b>email</b> and the <b>plan</b> (Basic, Pro or Pro Max; monthly, semester or annual; for a group, each member's name and email)${contactLinks().length ? `, through any of these:<div class="actions" style="margin-top:6px">${contactHtml()}</div>` : (pay.contact ? ` through ${pay.contactUrl ? `<a href="${esc(pay.contactUrl)}" target="_blank" rel="noopener">${esc(pay.contact)}</a>` : `<b>${esc(pay.contact)}</b>`}.` : ".")}</li>
       <li>You'll receive your license key${pay.turnaround ? ` ${esc(pay.turnaround)}` : ""}. Paste it in Settings → License → Activate.</li></ol>`
     : `<p class="hint">Payment details will be posted here soon.</p>`}
     <p class="hint">The key works on this device's browser; you can activate it on your other devices too. Your projects never leave your device.</p>`;
@@ -5003,7 +5005,7 @@ function wizReview(){
       <button type="button" class="btn primary" id="wizSave">Save project</button>
       <button type="button" class="btn" id="wizXls">Export to Excel</button>
       <button type="button" class="btn" id="wizPdf">Export to PDF</button>
-      <button type="button" class="btn" id="wizFull">See full details (expert view)</button></div>
+      <button type="button" class="btn" id="wizFull">Open the summary</button></div>
     <p class="hint" id="wizMsg" aria-live="polite"></p></div>`;
 }
 function wizGo(i){ wiz.i = i; wizRender(); window.scrollTo(0,0); }
@@ -5116,7 +5118,7 @@ function srchIndex(){
   (state.custom||[]).forEach(c => out.push({t:c.name || "Specialty works", s:"Specialty work", go:goScope(c.id)}));
   document.querySelectorAll("#win-setup label").forEach(l => { const inp = l.querySelector("input,select"); if(!inp || !inp.id) return;
     out.push({t:l.textContent.replace(/\s+/g," ").trim().slice(0,80), s:"Project setup", go:go(() => { setMode("expert"); showWin("setup"); focusEl(inp.id); })}); });
-  Object.values(RATES).forEach(R => out.push({t:R.d, s:"Material price", go:go(() => { setMode("expert"); showWin(isProT() ? "rates" : "bom"); setTimeout(() => hiliteText(R.d), 80); })}));
+  Object.values(RATES).forEach(R => out.push({t:R.d, s:"Material price", go:go(() => { setMode("expert"); showWin(tier!=="free" ? "rates" : "bom"); setTimeout(() => hiliteText(R.d), 80); })}));
   [["Export to Excel","exportBtn"],["Export to PDF","pdfBtn"],["Save project","projSave"],["Saved projects","projBtn"],["Start screen, new project, templates","homeBtn"],["Settings","setBtn"],["Give feedback","fbBtn"],["Add specialty / miscellaneous works","addCustom"]]
     .forEach(([tt, id]) => out.push({t:tt, s:"Action", go:go(() => { if(id==="fbBtn" || id==="setBtn") setOpen(true); if(id==="addCustom"){ setMode("expert"); showWin("scope"); } $(id).click(); })}));
   return out;
@@ -5550,7 +5552,7 @@ function undoShow(msg, fn){
   ["homeBtn","modeBtn","projBtn"].forEach(id => $(id).addEventListener("click", () => { document.body.classList.remove("hdrOpen"); m.setAttribute("aria-expanded","false"); })); }
 /* phone, expert view: bottom tab bar (Scope · Summary · BOQ · More); More opens the full window list */
 { const bar = document.createElement("nav"); bar.className = "botbar"; bar.id = "botBar"; bar.setAttribute("aria-label","Main windows");
-  const B = [["scope","Scope",'<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/>'],["sum","Summary",'<path d="M12 3a9 9 0 1 0 9 9h-9z"/>'],["boq","BOQ",'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>'],["more","More",'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']];
+  const B = [["guide","Steps",'<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/>'],["sum","Summary",'<path d="M12 3a9 9 0 1 0 9 9h-9z"/>'],["boq","BOQ",'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>'],["more","More",'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']];
   bar.innerHTML = B.map(([k, l, ic]) => `<button type="button" data-bt="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join("");
   document.body.appendChild(bar);
   const navClose = () => document.body.classList.remove("navOpen");
@@ -5561,7 +5563,7 @@ function undoShow(msg, fn){
   document.addEventListener("click", e => { if(document.body.classList.contains("navOpen") && !e.target.closest("nav.tabs") && !e.target.closest("#botBar")) { navClose(); botSync(); } });
   document.addEventListener("keydown", e => { if(e.key==="Escape" && document.body.classList.contains("navOpen")){ navClose(); botSync(); } }); }
 function botSync(){ const w = state.win, open = document.body.classList.contains("navOpen");
-  document.querySelectorAll("#botBar [data-bt]").forEach(b => { const k = b.dataset.bt; b.setAttribute("aria-current", String(open ? k==="more" : (k===w || (k==="more" && !["scope","sum","boq"].includes(w))))); }); }
+  document.querySelectorAll("#botBar [data-bt]").forEach(b => { const k = b.dataset.bt; b.setAttribute("aria-current", String(open ? k==="more" : (k===w || (k==="more" && !["guide","sum","boq"].includes(w))))); }); }
 { const _w = showWin; showWin = function(w){ _w(w); botSync(); }; }
 botSync();
 /* numbers open the decimal keypad on phones */
@@ -6476,7 +6478,7 @@ document.addEventListener("change", e => { const el = e.target; if(el.id!=="xCam
 document.addEventListener("input", e => { const el = e.target; if(el.dataset.xr===undefined || !xState) return; });
 document.addEventListener("paste", e => { if(!XS[state.active] || !$("editor") || !$("editor").querySelector(".xbox")) return;
   const it = [...(e.clipboardData && e.clipboardData.items || [])].find(x => x.type.startsWith("image/")); if(!it) return; e.preventDefault(); xRun(it.getAsFile()); });
-if(ui.mode===undefined) ui.mode = "guided";
+ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
 setMode(ui.mode);
@@ -6484,7 +6486,7 @@ if(ui.start) startOpen();
 </script>
 <script>
 /* r26.1: patch notes for every version (embedded, works offline) */
-const PATCH_NOTES = [["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
+const PATCH_NOTES = [["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
 (function(){
   const cur = (window.EST_RELEASE && window.EST_RELEASE.version) || PATCH_NOTES[0][0];
   const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -6501,6 +6503,122 @@ const PATCH_NOTES = [["2.1.1", "30 Nov 2026", ["Patch notes button beside Check 
   /* the release shows Patch notes beside Check for updates; the claude.ai copy shows it beside Credits */
   const alt = document.getElementById("pnBtnAlt"); if(alt) alt.hidden = !!window.EST_RELEASE;
   window.pnOpen = pnOpen;
+})();
+</script>
+<style>
+/* r27: one screen. The step list lives in the sidebar; Settings in the header. */
+.navsteps{display:flex;flex-direction:column;gap:2px;margin:0 0 6px}
+.navsteps .nsph .pn{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);font-size:11px}
+.navsteps .nsp.done .nsph .pn{background:color-mix(in srgb, var(--good) 18%, var(--sheet));border-color:var(--good);color:var(--good)}
+.navsteps .nsp.open .nsph{color:var(--ink)}
+.navsteps .nsp.open .nsph .pn{background:var(--accent);border-color:var(--accent);color:#1d1600}
+.navsteps .nsc{font:500 11px var(--mono);color:var(--muted)}
+.navsteps ol{list-style:none;margin:0 0 4px;padding:0 0 0 14px;border-left:1px solid var(--rule);margin-left:19px}
+nav.tabs .navsteps ol button{font:500 12.5px var(--body);padding:5px 8px;white-space:normal;line-height:1.25}
+nav.tabs .navsteps ol button.cur{color:var(--ink);background:var(--sel);border-color:var(--accent)}
+nav.tabs .navsteps ol button.done{color:var(--good)}
+.navsteps .nsn{margin-left:auto;font:600 10.5px var(--body);color:var(--warn);white-space:nowrap}
+body.navmini .navsteps ol,body.navmini .navsteps .nsc{display:none}
+@media (min-width:901px){ .wizard .wphase,.wizard .wcrumbs{display:none} }
+@media (max-width:900px){ .navsteps{display:none} body.navOpen .navsteps{display:flex} body.navOpen .navsteps .nsp{width:100%} }
+.wizard>*{min-width:0}
+@media (max-width:700px){ .wphase{flex-wrap:nowrap;gap:3px} .wphase button{padding:4px 3px;gap:3px} .wphase button:not(.cur)>span[aria-hidden]{display:none} .wphase li:has(button.cur){flex:2.4 1 0} }
+.wbreak{margin-top:12px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet)}
+.wbreak>summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:revert}
+.wbreak[open]>summary{border-bottom:1px solid var(--rule)}
+#wizBreakIn{padding:4px 12px 12px}
+#wizBreakIn>.panel{border:0;padding:0;margin:0;box-shadow:none;background:transparent}
+#wizBreakIn>.panel>h2,#wizBreakIn label[for="detailSel"]{display:none}
+.wmore{margin:8px 0 0}
+/* locked plan previews */
+.win.locked .winlock{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:7;background:var(--sel);border:1px solid var(--accent);color:var(--ink);cursor:pointer}
+.win.locked .winlock::before{content:"Preview";font:700 11px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink)}
+.win.locked .winlock::after,.locked>.lockcard::after{content:"See plans →";font-weight:700;color:var(--accent-ink);margin-left:6px}
+.locked>.lockcard{cursor:pointer}
+.pro-only.locked>:not(.lockcard):not(h2):not(.content),.basic-only.locked>:not(.lockcard):not(h2):not(.content){pointer-events:none;user-select:none;filter:blur(2.5px);opacity:.6}
+.xlock{cursor:pointer}
+</style>
+<script>
+/* ======================= r27: STEP BY STEP AND EXPERT VIEW MERGED INTO ONE SCREEN =======================
+   The sidebar lists the steps by phase; each work step shows its picture, inputs and (folded) cost breakdown.
+   Outputs, rates and after-award windows stay in the sidebar. The old "scope" and "dupa" windows open the matching step. */
+(function(){
+  const dupaPanel = document.querySelector("#win-dupa .panel"), dupaHome = dupaPanel ? dupaPanel.parentNode : null;
+  window.dupaPark = function(){ if(dupaPanel && dupaPanel.parentNode!==dupaHome) dupaHome.appendChild(dupaPanel); };
+  { const _p = wizParkEditor; wizParkEditor = function(){ _p(); dupaPark(); }; }
+
+  /* one screen: "expert" no longer switches anything; callers open the window they need */
+  setMode = function(m){ ui.mode = "guided"; if(m!=="expert") showWin("guide"); };
+
+  /* the work step: picture + inputs + folded cost breakdown; Project details link to all settings */
+  { const _ws = wizScope; wizScope = function(st){ return _ws(st) + `<details class="wbreak" id="wizBreak"${ui.breakOpen ? " open" : ""}><summary>Cost breakdown: quantities, materials, labor and equipment</summary><div id="wizBreakIn"></div></details>`; }; }
+  { const _wi = wizInfo; wizInfo = function(){ return _wi().replace(/<\/div><\/div>\s*$/, `</div><p class="wmore"><button type="button" class="btn small" data-wwin="setup">More project settings: rooms, general requirements, wages, letterhead</button></p></div>`); }; }
+
+  { const _wr = wizRender; wizRender = function(){
+    _wr();
+    const st = wizSteps()[wiz.i], box = $("wizBreakIn");
+    if(st && st.k==="sc" && box && dupaPanel){ box.appendChild(dupaPanel); }
+    navStepsRender();
+  }; }
+  document.addEventListener("toggle", e => { if(e.target && e.target.id==="wizBreak"){ ui.breakOpen = e.target.open; try { applyUi(); } catch(err){} } }, true);
+
+  /* windows: the step screen is "guide"; scope/dupa open the active work's step */
+  { const _sw = showWin; showWin = function(w){
+    w = ({est:"scope"})[w] || w; const was = state.win;
+    if(w==="scope" || w==="dupa"){
+      const steps = wizSteps(); let i = steps.findIndex(s => s.k==="sc" && s.id===state.active);
+      if(i < 0) i = steps.findIndex(s => s.k==="pick");
+      wiz.i = Math.max(0, i); if(w==="dupa") ui.breakOpen = true; w = "guide";
+    }
+    _sw(w);
+    const g = state.win==="guide"; document.body.classList.toggle("guided", g);
+    if(g) wizRender(); else { wizParkEditor(); if(was==="guide") renderEditor(); navStepsRender(); }
+  }; }
+
+  /* sidebar step list, grouped by phase; the current phase is open */
+  window.navStepsRender = function(){
+    const el = $("navSteps"); if(!el) return;
+    const steps = wizSteps(), S = wizStatus(steps), onG = state.win==="guide", curP = phaseOf(steps[wiz.i] || {});
+    el.innerHTML = PHASES.map(([k, n], pi) => {
+      const js = steps.map((s, j) => [s, j]).filter(([s]) => phaseOf(s)===k); if(!js.length) return "";
+      const done = js.filter(([, j]) => S.st[j]==="done").length, open = k===curP, all = done===js.length;
+      const items = open ? `<ol>${js.map(([s, j]) => `<li><button type="button" data-nsgo="${j}" class="${onG && j===wiz.i ? "cur " : ""}${S.st[j]||""}" title="${esc(s.n)}">${esc(s.n)}${S.st[j]==="done" ? ' <span aria-hidden="true">✓</span>' : S.st[j]==="need" ? `<span class="nsn">${S.n[j]} to price</span>` : ""}</button></li>`).join("")}</ol>` : "";
+      return `<div class="nsp${open ? " open" : ""}${all ? " done" : ""}"><button type="button" class="nsph" data-nsgo="${js[0][1]}" title="${pi+1}. ${esc(n)}: ${done} of ${js.length} done"><span class="pn">${all ? "✓" : pi+1}</span><span class="lbl">${esc(n)}</span><span class="nsc">${done}/${js.length}</span></button>${items}</div>`;
+    }).join("");
+  };
+  $("navSteps").addEventListener("click", e => { const b = e.target.closest("[data-nsgo]"); if(!b) return;
+    wiz.i = +b.dataset.nsgo; document.body.classList.remove("navOpen"); showWin("guide"); save(); window.scrollTo(0,0); });
+  { const _oc = wizOnCalc; wizOnCalc = function(r){ _oc(r); navStepsRender(); }; }
+
+  /* header Settings button */
+  $("hdrSet").addEventListener("click", e => { e.stopPropagation(); document.body.classList.remove("hdrOpen"); $("setBtn").click(); });
+
+  /* locked plans: the real window shows, blurred and read-only, under a "Preview · See plans" banner */
+  const lockSync = () => {
+    document.querySelectorAll(".win[data-need] > .wincontent").forEach(c => c.inert = c.parentNode.classList.contains("locked"));
+    document.querySelectorAll(".basic-only, .pro-only").forEach(el => { if(el.tagName==="BUTTON") return; const L = el.classList.contains("locked");
+      [...el.children].forEach(ch => { if(!ch.classList.contains("lockcard") && ch.tagName!=="H2") ch.inert = L; }); });
+  };
+  { const _st = setTier; setTier = function(t){ _st(t); lockSync(); }; }
+  lockSync();
+  document.addEventListener("click", e => { if(e.target.closest(".xlock") && typeof buyOpen==="function") buyOpen(true); });
+
+  /* Extract from photo is a Pro feature */
+  { const _xb = xBoxHTML; xBoxHTML = function(id){ return isProT() ? _xb(id)
+      : `<div class="sugbox xlock" role="button" tabindex="0"><span><b>Extract from photo</b> <span class="tag pro">Pro</span> <span class="hint" style="margin:0">Read this schedule from a camera photo or a screenshot, then review every value before it goes in. See plans →</span></span></div>`; }; }
+
+  /* Free: up to 2 saved projects */
+  { const _ps = projSave; projSave = async function(asCopy){
+    if(tier==="free" && (asCopy || !state.proj || !state.proj.id || !readLocal()[state.proj.id])){
+      const n = Object.keys(readLocal() || {}).length;
+      if(n >= 2){ $("projStat").textContent = "Free saves up to 2 projects. Delete one under Projects, or see plans for unlimited projects."; $("projStat").classList.add("dirty"); if(typeof buyOpen==="function" && STANDALONE) buyOpen(true); return false; }
+    }
+    return _ps(asCopy); }; }
+
+  /* open on the window that was last used (the steps by default) */
+  const h = location.hash.slice(1);
+  showWin(h && h!=="guide" && document.querySelector(`.win[data-win="${h}"]`) ? h : "guide");
+  renderEditor(); calc();
 })();
 </script>
 <script>
