@@ -1,15 +1,15 @@
 {
- "version": "2.1.0",
+ "version": "2.1.1",
  "date": "30 Nov 2026",
- "build": "2.1.0-02da677f",
+ "build": "2.1.1-8bb690b5",
  "whats_new": [
+  "Patch notes button beside Check for updates: every version's changes in one list, newest first",
   "Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)",
   "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)",
   "Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI",
   "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)",
   "Site updates log in the progress tracker",
   "Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve",
-  "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)",
-  "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)"
+  "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)"
  ]
 }

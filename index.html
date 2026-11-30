@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.1.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.1.1", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -492,6 +492,15 @@ label.pick.lock{opacity:.5;cursor:not-allowed}
 .teamlog{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px}
 #teamPanel textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--input);color:inherit}
 #credPop{z-index:75}
+#pnPop{z-index:75}
+.pnlist{max-height:62vh;overflow:auto;padding-right:4px}
+.pnv{border-top:1px solid var(--rule);padding:10px 0 6px}
+.pnv:first-child{border-top:0}
+.pnv h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pnv h3 small{font-weight:400;color:var(--muted)}
+.pnv .pncur{font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--sel);color:var(--accent-ink);border:1px solid var(--accent)}
+.pnv ul{margin:6px 0 0;padding-left:20px}
+.pnv li{margin:3px 0;font-size:13px}
 .cred p{margin:6px 0}
 .credmade span{color:var(--muted);font-size:13px}
 .credstar{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--accent);border-radius:12px;padding:12px;margin:12px 0;background:var(--sel)}
@@ -593,7 +602,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.1.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.1.1 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -619,6 +628,11 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <aside class="actpanel" id="actPanel" role="dialog" aria-labelledby="apTitle" hidden></aside>
 <div class="projpop" id="sbPop" role="dialog" aria-labelledby="sbTitle" hidden></div>
 <div class="projpop sitepop" id="sitePop" role="dialog" aria-labelledby="siteTitle" hidden></div>
+<div class="projpop" id="pnPop" role="dialog" aria-labelledby="pnTitle" hidden>
+  <div class="sethead"><h2 id="pnTitle" style="margin:0">Patch notes</h2><button type="button" class="btn small" id="pnClose">Close</button></div>
+  <p class="hint" style="margin-top:0">What changed in each version, newest first.</p>
+  <div id="pnList" class="pnlist"></div>
+</div>
 <div class="projpop" id="credPop" role="dialog" aria-labelledby="credTitle" hidden>
   <div class="sethead"><h2 id="credTitle" style="margin:0">Credits and thanks</h2><button type="button" class="btn small" id="credClose">Close</button></div>
   <div class="cred">
@@ -729,14 +743,14 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   </div>
   <p class="hint" id="setMsg"></p>
   <h3>Credits</h3>
-  <div class="actions"><button type="button" class="btn small" id="credBtn">Credits and thanks</button></div>
+  <div class="actions"><button type="button" class="btn small" id="credBtn">Credits and thanks</button><button type="button" class="btn small" id="pnBtnAlt" data-pn="1">Patch notes</button></div>
   <div id="relLinks" hidden>
     <h3>Desktop and phone app</h3>
     <p class="hint" style="margin-top:0" id="instTxt">Install Building Estimator as an app: its own window and icon, works offline, updates itself.</p>
     <div class="actions"><button type="button" class="btn small primary" id="instBtn" hidden>Install as an app</button></div>
     <h3>App version</h3>
     <p class="hint" style="margin-top:0" id="verNow"></p>
-    <div class="actions"><button type="button" class="btn small" id="updBtn">Check for updates</button><button type="button" class="btn small primary" id="updGo" hidden>Update now</button></div>
+    <div class="actions"><button type="button" class="btn small" id="updBtn">Check for updates</button><button type="button" class="btn small" data-pn="1">Patch notes</button><button type="button" class="btn small primary" id="updGo" hidden>Update now</button></div>
     <p class="hint" id="updMsg" role="status"></p>
     <ul class="hint" id="updNotes" hidden></ul>
     <h3>Feedback and help</h3>
@@ -6467,6 +6481,27 @@ if(ui.start===undefined) ui.start = true;
 window.__r16 = true;
 setMode(ui.mode);
 if(ui.start) startOpen();
+</script>
+<script>
+/* r26.1: patch notes for every version (embedded, works offline) */
+const PATCH_NOTES = [["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
+(function(){
+  const cur = (window.EST_RELEASE && window.EST_RELEASE.version) || PATCH_NOTES[0][0];
+  const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function pnRender(){
+    document.getElementById("pnList").innerHTML = PATCH_NOTES.map(([v, d, items]) =>
+      `<section class="pnv"><h3>Version ${e(v)} <small>${e(d)}</small>${v===cur ? '<span class="pncur">You have this</span>' : ''}</h3><ul>${items.map(i => `<li>${e(i)}</li>`).join("")}</ul></section>`).join("");
+  }
+  function pnOpen(){ pnRender(); const p = document.getElementById("pnPop"); p.hidden = false; document.getElementById("pnClose").focus({preventScroll:true}); }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-pn]"); if(b){ ev.preventDefault(); pnOpen(); return; }
+    if(ev.target.closest("#pnClose")) document.getElementById("pnPop").hidden = true;
+  });
+  document.addEventListener("keydown", ev => { if(ev.key==="Escape"){ const p = document.getElementById("pnPop"); if(p && !p.hidden) p.hidden = true; } });
+  /* the release shows Patch notes beside Check for updates; the claude.ai copy shows it beside Credits */
+  const alt = document.getElementById("pnBtnAlt"); if(alt) alt.hidden = !!window.EST_RELEASE;
+  window.pnOpen = pnOpen;
+})();
 </script>
 <script>
 if("serviceWorker" in navigator){ window.addEventListener("load", () => {
