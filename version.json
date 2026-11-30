@@ -1,16 +1,15 @@
 {
- "version": "1.9.0",
+ "version": "2.0.0",
  "date": "30 Nov 2026",
- "build": "1.9.0-8e7e95d7",
+ "build": "2.0.0-2ac68299",
  "whats_new": [
+  "Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI",
+  "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)",
+  "Site updates log in the progress tracker",
   "Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve",
   "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)",
   "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)",
   "S-curve: click a week or month to add a note or a status date",
-  "New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)",
-  "Group licenses for teams and firms: one named key per member, shown with the group name and seat",
-  "MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains",
-  "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance",
-  "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers"
+  "New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)"
  ]
 }
