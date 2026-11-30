@@ -1,12 +1,12 @@
 /* Building Estimator service worker: works offline after the first visit.
    App files are precached per version; the export libraries (cdnjs) are precached too; anything else (fonts) is cached
    the first time it loads. Project data is never touched here: it lives in the browser's own storage. */
-const VERSION = "1.6.1-c871a801", APP = "est-app-" + VERSION, RUNTIME = "est-runtime";
+const VERSION = "1.6.2-556fcc47", APP = "est-app-" + VERSION, RUNTIME = "est-runtime";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "terms.html", "privacy.html", "icons/icon-192.png", "icons/icon-512.png"], CDN = ["https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(APP);
-    await c.addAll(ASSETS);
+    await c.addAll(ASSETS.map(u => new Request(u, {cache:"reload"})));   // skip the browser's HTTP cache so a new version gets the new files
     await Promise.all(CDN.map(u => fetch(u, {mode:"cors"}).then(r => r.ok && c.put(u, r)).catch(() => {})));
   })());
 });
