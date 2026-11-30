@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.8.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "1.9.0", "prices": {"basic": {"month": "49", "year": "299"}, "pro": {"month": "99", "year": "499"}, "note": "Monthly: 1 month. Annual: 12 months with all updates included. When a license ends the app returns to Free and your projects are kept; renew anytime. Pro Max price to be announced.", "promax": {"month": "", "year": ""}}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -538,6 +538,35 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 .sugbox>span{flex:1 1 220px}
 .sugprev{flex:1 1 100%}
 @media (max-width:700px){ .roomtbl td:nth-child(3){width:auto} }
+
+/* r24 */
+.chartwrap .barst{fill:none;stroke-width:2}
+.chartwrap .barst.st-ip{stroke:var(--s2)} .chartwrap .barst.st-dl{stroke:var(--warn)} .chartwrap .barst.st-dn{stroke:var(--good)}
+.chartwrap .barst.crit{stroke:#c0392b;stroke-dasharray:none} .chartwrap .barst.crit.st-dl{stroke:var(--warn)}
+.chartwrap text.lbl.crit{font-weight:700}
+.chartwrap .ncount{fill:var(--s2);font-size:11px}
+.chartwrap .basebar{fill:var(--muted);opacity:.55}
+.chartwrap .todayline{stroke:#c0392b;stroke-width:1.2;stroke-dasharray:2 3}
+.chartwrap text.today{fill:#c0392b}
+.chartwrap .dragghost{fill:color-mix(in srgb, var(--s2) 30%, transparent);stroke:var(--s2);stroke-width:1.5;stroke-dasharray:4 2;pointer-events:none}
+.chartwrap .bnote{fill:var(--s2)}
+.chartwrap rect.hit[data-sb]{cursor:pointer}
+.schedtools{align-items:center;margin:0}
+.schedleg{flex:1 1 320px;display:flex;flex-wrap:wrap;gap:10px;font-size:12px}
+.schedleg i{display:inline-block;width:14px;height:8px;border-radius:3px;margin-right:4px;vertical-align:0;border:2px solid transparent}
+.schedleg .lg-ns{background:var(--accent)} .schedleg .lg-ip{border-color:var(--s2)} .schedleg .lg-dl{border-color:var(--warn)} .schedleg .lg-dn{border-color:var(--good)} .schedleg .lg-cr{border-color:#c0392b} .schedleg .lg-bl{background:var(--muted);height:3px;opacity:.6}
+.actpanel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:70;background:var(--sheet);color:var(--ink);border-left:1px solid var(--rule);box-shadow:-12px 0 30px rgba(0,0,0,.2);padding:14px 16px;overflow:auto}
+.actpanel[hidden]{display:none}
+.actpanel textarea,#sbPop textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:inherit;box-sizing:border-box}
+.aplist{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.aplist li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;font-size:13px}
+.aplist li .apwho{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.aplist li button{grid-row:1/3;grid-column:2}
+#sbPop{max-width:420px}
+.pmnote{display:none}
+#trackPanel.pmlocked .pmnote{display:block}
+#trackPanel.pmlocked > :not(h2):not(.pmnote){display:none}
+@media (max-width:700px){ .actpanel{top:auto;height:82vh;width:100vw;border-left:0;border-top:1px solid var(--rule);border-radius:14px 14px 0 0} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -545,7 +574,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.8.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 1.9.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -568,6 +597,8 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
   <div class="sethead"><h2 id="instPopT" style="margin:0">Install as an app</h2><button type="button" class="btn small" id="instPopX">Close</button></div>
   <p id="instPopTxt" class="hint" style="font-size:14px"></p>
 </div>
+<aside class="actpanel" id="actPanel" role="dialog" aria-labelledby="apTitle" hidden></aside>
+<div class="projpop" id="sbPop" role="dialog" aria-labelledby="sbTitle" hidden></div>
 <div class="projpop" id="credPop" role="dialog" aria-labelledby="credTitle" hidden>
   <div class="sethead"><h2 id="credTitle" style="margin:0">Credits and thanks</h2><button type="button" class="btn small" id="credClose">Close</button></div>
   <div class="cred">
@@ -634,7 +665,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <button type="button" role="tab" id="tab-res" data-tab="res" aria-selected="false" title="Labor and equipment needed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2-2 3 3-2 2zM14 13l2 2"/></svg><span class="lbl">Labor and equipment</span> <span class="tag">Basic</span></button>
     <button type="button" role="tab" id="tab-fee" data-tab="fee" aria-selected="false" title="Professional fee proposal for architects and engineers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3M4 20h16"/></svg><span class="lbl">Professional fee</span> <span class="tag pro">Pro</span></button>
     <p class="navgrp">After award</p>
-    <button type="button" role="tab" id="tab-sched" data-tab="sched" aria-selected="false" title="Schedule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h8"/></svg><span class="lbl">Schedule</span> <span class="tag pro">Pro</span></button>
+    <button type="button" role="tab" id="tab-sched" data-tab="sched" aria-selected="false" title="Schedule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h8"/></svg><span class="lbl">Schedule and progress</span> <span class="tag pro">Pro</span></button>
     <button type="button" role="tab" id="tab-track" data-tab="track" aria-selected="false" title="Progress tracker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg><span class="lbl">Progress tracker</span> <span class="tag pro">Pro Max</span></button>
     <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-selected="false" title="Billing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Billing</span> <span class="tag pro">Pro Max</span></button>
     <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false" title="Team cowork: send each discipline their part"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg><span class="lbl">Team cowork</span> <span class="tag pro">Pro Max</span></button>
@@ -971,6 +1002,9 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
         <label class="toggle" style="margin-top:8px"><input type="checkbox" id="s_hol"> Skip fixed-date holidays (1 Jan, 1 May, 12 Jun, 21 Aug, 1 Nov, 30 Nov, 8 Dec, 25 Dec, 30–31 Dec)</label>
         <div class="tiles" id="schedTiles" style="margin-top:12px"></div>
         <h3>Bar chart</h3>
+        <div class="actions schedtools"><span class="legend schedleg"><span><i class="lg-ns"></i>Not started</span><span><i class="lg-ip"></i>In progress</span><span><i class="lg-dl"></i>Delayed</span><span><i class="lg-dn"></i>Done</span><span><i class="lg-cr"></i>Critical path</span><span><i class="lg-bl"></i>Baseline</span></span>
+          <button type="button" class="btn small" id="baseSave">Save baseline</button><button type="button" class="btn small ghost" id="baseClear" hidden>Clear baseline</button><button type="button" class="btn small ghost" id="manReset" hidden>Reset all dates to automatic</button></div>
+        <p class="hint" style="margin:4px 0 6px">Click a bar for its details, comments and progress. On a computer you can also drag a bar to move it, or drag its right end to change the duration.</p>
         <div class="chartwrap" id="ganttWrap"></div>
         <h3>S-curve, cumulative accomplishment</h3>
         <div class="legend" id="scLegend"></div>
@@ -2814,10 +2848,10 @@ function schedule(st, r){
           else if(prev) preds = [prev];
           else if(k===1) preds = predsOf(F).filter(p=>T[p] && !FR.includes(p));
           else { preds = prevLast ? [prevLast] : []; ovUse = 0; }
-          let s0 = 0;
-          for(const p of preds){ const P = T[p]; s0 = Math.max(s0, P.s + Math.ceil(P.dur*(1-ovUse/100) - 1e-9), P.f - dur); }
+          let s0 = 0, drv = null;
+          for(const p of preds){ const P = T[p], c = Math.max(P.s + Math.ceil(P.dur*(1-ovUse/100) - 1e-9), P.f - dur); if(c >= s0){ s0 = c; drv = p; } }
           const tid = `${id}@${k}`, t = {id:tid, base:id, floor:k, name:`${F.name}, floor ${k}`, crewDays, crews, ov, cure, dur, s:s0, f:s0+dur, a:F.edc*r.factor/nSt, predTxt:preds.map(p=>T[p].name).join(", ")||"—"};
-          tasks.push(t); T[tid] = t; if(id!=="stair") prev = tid;
+          t.drv = drv; schedMan(st, t); tasks.push(t); T[tid] = t; if(id!=="stair") prev = tid;
         }
         prevLast = prev;
       }
@@ -2828,10 +2862,10 @@ function schedule(st, r){
     const crewDays = S.act.reduce((a,x)=>a+x.days,0), crews = crewsOf(S.id), ov = ovOf(S);
     let dur = S.durFix>0 ? S.durFix : Math.max(1, Math.ceil(crewDays/crews*(1+allow) - 1e-9));
     const cure = S.id==="slab" ? Math.max(0, Math.round(+sc.cure||0)) : 0; dur += cure;
-    let s = 0;
-    for(const p of preds){ const P = T[p]; s = Math.max(s, P.s + Math.ceil(P.dur*(1-ov/100) - 1e-9), P.f - dur); }
+    let s = 0, drv = null;
+    for(const p of preds){ const P = T[p], c = Math.max(P.s + Math.ceil(P.dur*(1-ov/100) - 1e-9), P.f - dur); if(c >= s){ s = c; drv = p; } }
     const t = {id:S.id, name:S.name, crewDays, crews, ov, cure, dur, s, f:s+dur, a:S.edc*r.factor, predTxt:preds.map(p => p.includes("@") ? T[p].name : nameOf(p)).join(", ")||"—"};
-    tasks.push(t); T[S.id] = t;
+    t.drv = drv; schedMan(st, t); tasks.push(t); T[S.id] = t;
   }
   const idx = Object.fromEntries(r.scopes.map((S,i)=>[S.id,i]));
   const fs0 = FR.length ? Math.min(...FR.map(id=>idx[id])) : 0, ordOf = t => t.base ? fs0 - 0.5 + (t.floor-1)*0.01 + FR.indexOf(t.base)*0.001 : idx[t.id];
@@ -3672,14 +3706,16 @@ function renderSched(r){
   ].join("");
 
   // Bar chart
-  const RH = 30, top = 38, H = top + s.tasks.length*RH + 10;
+  const RH = 30, top = 38, H = top + s.tasks.length*RH + 10; window.__gx = {CW, unit:s.unit, wd:s.wd, W, LW, n};
+  const SM = state.sched || {}, NOTES = SM.notes || {}, BASE = (SM.base && SM.base.t) || {};
   let g = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart schedule, ${s.tasks.length} activities over ${n} ${s.unit}s">`;
   B.forEach((b,i) => { const x = LW+i*CW; g += `<line class="grid" x1="${x}" y1="${top-6}" x2="${x}" y2="${H-6}"/><text x="${x+CW/2}" y="14" text-anchor="middle" class="lbl">${colHead(b)}</text><text x="${x+CW/2}" y="27" text-anchor="middle">${colSub(b)}</text>`; });
   g += `<line class="grid" x1="${LW+n*CW}" y1="${top-6}" x2="${LW+n*CW}" y2="${H-6}"/>`;
   const TL = r.track && r.track.last, TD = TL ? Object.fromEntries(TL.det.map(x=>[x.t.id,x])) : {};
   s.tasks.forEach((t,i) => {
-    const y = top + i*RH, nm = t.name.length>27 ? t.name.slice(0,26)+"…" : t.name;
-    g += `<line class="grid" x1="0" y1="${y+RH}" x2="${LW+n*CW}" y2="${y+RH}" opacity=".5"/><text x="10" y="${y+19}" class="lbl">${esc(nm)}</text>`;
+    const y = top + i*RH, nN = (NOTES[t.id]||[]).length, mk = (t.manual ? "✎ " : "") + (t.early ? "⚠ " : ""), nm0 = mk + t.name, nm = nm0.length>(nN?23:27) ? nm0.slice(0,nN?22:26)+"…" : nm0;
+    g += `<line class="grid" x1="0" y1="${y+RH}" x2="${LW+n*CW}" y2="${y+RH}" opacity=".5"/><text x="10" y="${y+19}" class="lbl${t.crit?" crit":""}">${esc(nm)}${nN?`<tspan class="ncount"> 💬${nN}</tspan>`:""}</text>`;
+    const bs = BASE[t.id]; if(bs && bs.sd && bs.fd){ const bx = xOf(new Date(bs.sd+"T00:00:00Z")), bx2 = xOf(dayEnd(new Date(bs.fd+"T00:00:00Z"))); g += `<rect class="basebar" x="${bx}" y="${y+23}" width="${Math.max(2,bx2-bx)}" height="3" rx="1.5"/>`; }
     if(t.dur<=0) return;
     const xs = xOf(t.sd), xe = xOf(dayEnd(t.fd)), wk = t.dur-(t.cure||0);
     const info = `${t.name}\n${fdate(t.sd)} to ${fdate(t.fd)}\n${t.dur} work days${t.cure?` (incl. ${t.cure} curing)`:""}\nWeight ${fx(t.w,2)}%${t.a?` · ₱${fx(t.a)}`:""}`;
@@ -3688,12 +3724,14 @@ function renderSched(r){
       const xm = xs + (xe-xs)*wk/t.dur;
       g += `<rect class="bar" x="${xs}" y="${y+8}" width="${Math.max(3,xm-xs-1)}" height="14" rx="3"/><rect class="bar cure" x="${xm+1}" y="${y+8.75}" width="${Math.max(2,xe-xm-2)}" height="12.5" rx="3"/>`;
     } else g += `<rect class="bar${t.w>0?"":" nil"}" x="${xs}" y="${y+8}" width="${Math.max(3,xe-xs)}" height="14" rx="3"/>`;
-    const D = TD[t.id], wkx = xs + (xe-xs)*(t.dur-(t.cure||0))/t.dur;
+    const D = TD[t.id], wkx = xs + (xe-xs)*(t.dur-(t.cure||0))/t.dur, stK = actStatus(t, D);
+    if(stK!=="ns" || t.crit) g += `<rect class="barst st-${stK}${t.crit?" crit":""}" x="${xs-1}" y="${y+7}" width="${Math.max(4,xe-xs+2)}" height="16" rx="4"/>`;
     if(D && D.ac>0) g += `<rect class="bar prog${D.pl-D.ac>0.5?" late":""}" x="${xs}" y="${y+11}" width="${Math.max(2,(wkx-xs)*D.ac/100)}" height="8" rx="2"/>`;
     g += `<text x="${xe+5}" y="${y+19}" class="val">${D && (D.ac>0 || D.pl>0) ? `${fx(D.ac,0)}% done${D.pl-D.ac>0.5?` (plan ${fx(D.pl,0)}%)`:""}` : t.w>0?fx(t.w,1)+"%":""}</text>`;
-    g += `<rect class="hit" x="0" y="${y}" width="${W}" height="${RH}" data-tip="${tip(info + (D ? `\nActual ${fx(D.ac,1)}% · planned ${fx(D.pl,1)}% at ${fdate(new Date(TL.date+"T00:00:00Z"))}` : ""))}"/>`;
+    g += `<rect class="hit" x="0" y="${y}" width="${W}" height="${RH}" data-tid="${esc(t.id)}" data-xs="${xs.toFixed(1)}" data-xe="${xe.toFixed(1)}" data-tip="${tip(info + (t.crit ? "\nOn the critical path" : "") + (t.manual ? "\nDates set by hand" : "") + (t.early ? "\nStarts before its predecessor allows" : "") + (nN ? `\n${nN} comment${nN>1?"s":""}` : "") + "\nClick for details" + (window.matchMedia("(pointer:fine)").matches ? ", drag to move, drag the end to change the duration" : "") + (D ? `\nActual ${fx(D.ac,1)}% · planned ${fx(D.pl,1)}% at ${fdate(new Date(TL.date+"T00:00:00Z"))}` : ""))}"/>`;
   });
   if(TL){ const xl = Math.min(LW+n*CW, xOf(dayEnd(new Date(TL.date+"T00:00:00Z")))); g += `<line class="statusline" x1="${xl}" y1="${top-6}" x2="${xl}" y2="${H-6}"/><text x="${xl+4}" y="${H-10}" class="val">Status ${sdate(new Date(TL.date+"T00:00:00Z"))}</text>`; }
+  { const td = new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"); if(td >= new Date(s.start+"T00:00:00Z") && td <= dayEnd(s.finish)){ const xt = xOf(td); g += `<line class="todayline" x1="${xt}" y1="${top-6}" x2="${xt}" y2="${H-6}"/><text x="${xt+3}" y="${top-8}" class="val today">Today</text>`; } }
   $("ganttWrap").innerHTML = g + "</svg>";
 
   // S-curve: one series, one axis (0–100%), points at the end of each interval, same columns as the bar chart
@@ -3723,7 +3761,8 @@ function renderSched(r){
     const [x,y] = pts[i+1], show = (i+1)%every===0 || i===n-1 || (i>0 && B[i-1].cum<50 && b.cum>=50);
     c += `<circle class="dot" cx="${x}" cy="${y}" r="4"/>`;
     if(show) c += `<text x="${x}" y="${y-9}" text-anchor="middle" class="val">${fx(b.cum,1)}</text>`;
-    c += `<rect class="hit" x="${x-CW/2}" y="${st-10}" width="${CW}" height="${ph+20}" data-tip="${tip(`${s.unit==="week"?b.label+", from "+fdate(b.from):mname(b.from)}\nThis ${s.unit}: ${fx(b.pct,2)}% · ₱${fx(b.amt)}\nCumulative: ${fx(b.cum,2)}% · ₱${fx(b.cumAmt)}`)}"/>`;
+    const bn = ((state.sched||{}).bnotes||{})[b.label]; if(bn) c += `<circle class="bnote" cx="${x}" cy="${st-4}" r="4"/>`;
+    c += `<rect class="hit" x="${x-CW/2}" y="${st-10}" width="${CW}" height="${ph+20}" data-sb="${i}" data-tip="${tip((bn ? `Note: ${bn}\n` : "") + `${s.unit==="week"?b.label+", from "+fdate(b.from):mname(b.from)}\nThis ${s.unit}: ${fx(b.pct,2)}% · ₱${fx(b.amt)}\nCumulative: ${fx(b.cum,2)}% · ₱${fx(b.cumAmt)}\nClick to add a note or a status date`)}"/>`;
   });
   $("scurveWrap").innerHTML = c + "</svg>";
 
@@ -6055,6 +6094,151 @@ const FEED = [[8,50],[14,65],[22,85],[30,100],[38,115],[50,130],[60,150],[80,175
 let CUR_ST = null;
 { const _cmp = compute; compute = function(st, ...a){ CUR_ST = st; return _cmp(st, ...a); }; }
 roomsRedraw(); calc();
+
+/* ======================= r24: SCHEDULE AND PROGRESS, INTERACTIVE =======================
+   Manual dates (state.sched.man[taskId] = {s: work-day start, dur: work days}) sit on top of the automatic schedule;
+   successors follow them. Comments (sched.notes), owner (sched.own), status (sched.stat), baseline (sched.base),
+   S-curve notes (sched.bnotes). Actual % complete (Pro Max) goes into the progress tracker's latest status date. */
+function schedMan(st, t){
+  const m = ((st.sched||{}).man||{})[t.id]; if(!m) return;
+  if(+m.dur > 0){ t.dur = Math.max(1, Math.round(+m.dur)); t.cure = Math.min(t.cure||0, t.dur-1); }
+  if(m.s != null && m.s !== ""){ const s = Math.max(0, Math.round(+m.s)); t.early = s < t.s; t.s = s; }
+  t.f = t.s + t.dur; t.manual = true;
+}
+{ const _sch = schedule; schedule = function(st, r){ const s = _sch(st, r);
+  const by = Object.fromEntries(s.tasks.map(x => [x.id, x])), work = s.tasks.filter(x => !["mob","demob","gr"].includes(x.id) && x.dur > 0);
+  const end = work.length ? Math.max(...work.map(x => x.f)) : 0, seen = new Set();
+  const walk = x => { if(!x || seen.has(x.id)) return; seen.add(x.id); x.crit = true; if(x.manual && x.early) return; const d = by[x.drv]; if(d && d.id!=="mob") walk(d); };
+  work.filter(x => x.f === end).forEach(walk);
+  return s; }; }
+const ST_L = {ns:"Not started", ip:"In progress", dl:"Delayed", dn:"Done"};
+function actStatus(t, D){
+  const m = ((state.sched||{}).stat||{})[t.id]; if(m && ST_L[m]) return m;
+  if(D){ if(D.ac >= 100) return "dn"; if(D.pl - D.ac > 5) return "dl"; if(D.ac > 0) return "ip"; }
+  const today = new Date().toISOString().slice(0,10); if(t.fd && t.fd.toISOString().slice(0,10) < today && !(D && D.ac >= 100) && tier==="promax" && state.track && (state.track.entries||[]).length) return "dl";
+  return "ns";
+}
+const SM = () => (state.sched = state.sched || {});
+const taskById = id => last && last.r && last.r.sched ? last.r.sched.tasks.find(x => x.id===id) : null;
+let apId = null;
+function apRender(){
+  const P = $("actPanel"), t = taskById(apId); if(!t){ P.hidden = true; return; }
+  const sm = SM(), m = (sm.man||{})[t.id] || {}, notes = (sm.notes||{})[t.id] || [], own = (sm.own||{})[t.id] || "", stM = (sm.stat||{})[t.id] || "";
+  const TL = last.r.track && last.r.track.last, D = TL ? TL.det.find(x => x.t.id===t.id) : null, pm = tier==="promax", fixed = ["mob","demob","gr"].includes(t.id);
+  const team = typeof teamGet==="function" ? teamGet() : [];
+  P.innerHTML = `<div class="sethead"><h2 id="apTitle" style="margin:0;font-size:17px">${esc(t.name)}</h2><button type="button" class="btn small" id="apX">Close</button></div>
+    <p class="hint" style="margin:2px 0 8px">${t.crit ? "<b>On the critical path</b>: a delay here delays completion. " : ""}After: ${esc(t.predTxt||"—")} · weight ${fx(t.w,2)}%${t.a ? ` · ₱${fx(t.a)}` : ""}</p>
+    <div class="grid2">
+      <label>Start<input type="date" id="apStart" value="${t.sd ? t.sd.toISOString().slice(0,10) : ""}"${fixed?" disabled":""}></label>
+      <label>Duration (work days)<input type="number" id="apDur" min="1" step="1" value="${t.dur}"${fixed?" disabled":""}></label>
+      <label>Finish<input type="date" value="${t.fd ? t.fd.toISOString().slice(0,10) : ""}" disabled></label>
+      <label>Status<select id="apStat">${[["","Automatic"+(D?" (from progress)":"")],...Object.entries(ST_L)].map(([k,l]) => `<option value="${k}"${stM===k?" selected":""}>${l}</option>`).join("")}</select></label>
+      <label style="grid-column:1/-1">Owner or crew<input id="apOwn" list="apOwnL" value="${esc(own)}" placeholder="e.g. Engr. Nova, Foreman Ben"><datalist id="apOwnL">${team.map(x => `<option value="${esc(x.name)}">`).join("")}</datalist></label>
+      <label style="grid-column:1/-1">% complete${pm ? (TL ? ` at status date ${fdate(new Date(TL.date+"T00:00:00Z"))}` : " (adds a status date today)") : " · Pro Max"}<input type="number" id="apPct" min="0" max="100" step="1" value="${D ? fx(D.ac,0).replace(/,/g,"") : ""}" placeholder="${D ? "planned " + fx(D.pl,0) + "%" : "0"}"${pm && !fixed ? "" : " disabled"}></label>
+    </div>
+    ${t.manual ? `<p class="flag" style="margin:8px 0">Dates set by hand${t.early ? "; it starts before its predecessor allows" : ""}. <button type="button" class="btn small" id="apReset">Reset to automatic</button></p>` : ""}
+    <h3 style="margin-top:12px">Comments</h3>
+    <ul class="aplist">${notes.length ? notes.map((c,i) => `<li><span class="apwho">${esc(c.who||"Me")} · ${esc(new Date(c.at).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</span><span>${esc(c.text)}</span><button type="button" class="btn small ghost" data-apdel="${i}" aria-label="Delete comment">✕</button></li>`).join("") : `<li class="hint">No comments yet.</li>`}</ul>
+    <textarea id="apNote" rows="2" placeholder="Add a comment: an issue, an instruction, a site note"></textarea>
+    <div class="actions"><button type="button" class="btn small primary" id="apAdd">Add comment</button></div>`;
+  P.hidden = false;
+}
+function apOpen(id){ apId = id; apRender(); const f = $("apX"); if(f) f.focus({preventScroll:true}); }
+function apSet(fn){ fn(SM()); calc(); apRender(); }
+$("actPanel").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="apX"){ $("actPanel").hidden = true; apId = null; return; }
+  if(b.id==="apReset") return apSet(sm => { if(sm.man) delete sm.man[apId]; });
+  if(b.id==="apAdd"){ const v = $("apNote").value.trim(); if(!v) return; const who = (()=>{ try { return localStorage.getItem("est_team_me") || ""; } catch(e){ return ""; } })() || "Me";
+    return apSet(sm => { sm.notes = sm.notes || {}; (sm.notes[apId] = sm.notes[apId] || []).push({who, at:new Date().toISOString(), text:v}); }); }
+  if(b.dataset.apdel!==undefined) return apSet(sm => { (sm.notes[apId]||[]).splice(+b.dataset.apdel, 1); if(!(sm.notes[apId]||[]).length) delete sm.notes[apId]; });
+});
+$("actPanel").addEventListener("change", e => {
+  const el = e.target, t = taskById(apId); if(!t) return;
+  if(el.id==="apDur") return apSet(sm => { sm.man = sm.man || {}; sm.man[apId] = {...(sm.man[apId]||{}), dur:Math.max(1, Math.round(+el.value||1))}; });
+  if(el.id==="apStart" && el.value){ const ds = last.r.sched.dates.map(d => d.toISOString().slice(0,10)); let k = ds.findIndex(d => d >= el.value); if(k < 0) k = ds.length;
+    return apSet(sm => { sm.man = sm.man || {}; sm.man[apId] = {...(sm.man[apId]||{}), s:k}; }); }
+  if(el.id==="apStat") return apSet(sm => { sm.stat = sm.stat || {}; if(el.value) sm.stat[apId] = el.value; else delete sm.stat[apId]; });
+  if(el.id==="apOwn") return apSet(sm => { sm.own = sm.own || {}; if(el.value.trim()) sm.own[apId] = el.value.trim(); else delete sm.own[apId]; });
+  if(el.id==="apPct" && tier==="promax"){ const v = el.value==="" ? null : Math.min(100, Math.max(0, +el.value||0)); const tr = state.track = state.track || {entries:[]}; tr.entries = tr.entries || [];
+    let en = tr.entries[tr.entries.length-1]; if(!en){ en = {date:new Date().toISOString().slice(0,10), pct:{}}; tr.entries.push(en); }
+    en.pct = en.pct || {}; if(v==null) delete en.pct[apId]; else en.pct[apId] = v; calc(); apRender(); }
+});
+/* drag on the bar chart (mouse / pen only); tap or click opens the panel */
+(() => {
+  const W = $("ganttWrap"); let d = null;
+  W.addEventListener("pointerdown", e => {
+    const h = e.target.closest("rect.hit[data-tid]"); if(!h) return;
+    const svg = h.ownerSVGElement, sc = svg.getBoundingClientRect().width / (+svg.getAttribute("width") || 1), x = (e.clientX - svg.getBoundingClientRect().left) / sc;
+    const xs = +h.dataset.xs, xe = +h.dataset.xe, id = h.dataset.tid, fixed = ["mob","demob","gr"].includes(id);
+    const mode = !fixed && e.pointerType !== "touch" && isProT() ? (Math.abs(x - xe) <= 7 ? "end" : (x >= xs - 2 && x <= xe + 2) ? "move" : null) : null;
+    d = {id, x0:e.clientX, sc, mode, moved:false, xs, xe, h};
+    if(mode){ h.setPointerCapture(e.pointerId); e.preventDefault(); }
+  });
+  W.addEventListener("pointermove", e => {
+    const h = e.target.closest && e.target.closest("rect.hit[data-tid]");
+    if(!d && h && window.matchMedia("(pointer:fine)").matches){ const svg = h.ownerSVGElement, sc = svg.getBoundingClientRect().width / (+svg.getAttribute("width")||1), x = (e.clientX - svg.getBoundingClientRect().left)/sc;
+      h.style.cursor = Math.abs(x - +h.dataset.xe) <= 7 ? "ew-resize" : (x >= +h.dataset.xs && x <= +h.dataset.xe) ? "grab" : "pointer"; }
+    if(!d || !d.mode) return; const dx = (e.clientX - d.x0) / d.sc; if(Math.abs(dx) > 3) d.moved = true;
+    let gh = $("dragGhost"); const svg = d.h.ownerSVGElement;
+    if(!gh){ gh = document.createElementNS("http://www.w3.org/2000/svg","rect"); gh.id = "dragGhost"; gh.setAttribute("class","dragghost"); gh.setAttribute("height","18"); gh.setAttribute("rx","4"); svg.appendChild(gh); }
+    const y = +d.h.getAttribute("y") + 6, x1 = d.mode==="move" ? d.xs + dx : d.xs, x2 = d.mode==="move" ? d.xe + dx : Math.max(d.xs + 4, d.xe + dx);
+    gh.setAttribute("x", x1); gh.setAttribute("y", y); gh.setAttribute("width", Math.max(4, x2 - x1));
+  });
+  const done = e => {
+    if(!d) return; const g = window.__gx || {CW:40, unit:"week", wd:6}, D = d; d = null; const gh = $("dragGhost"); if(gh) gh.remove();
+    if(!D.moved){ apOpen(D.id); return; }
+    const dx = (e.clientX - D.x0) / D.sc, perCal = g.unit==="week" ? g.CW/7 : g.CW/30.4, dw = Math.round(dx / perCal * g.wd / 7);
+    if(!dw) return; const t = taskById(D.id); if(!t) return;
+    const sm = SM(); sm.man = sm.man || {}; const m = {...(sm.man[D.id]||{})};
+    if(D.mode==="move") m.s = Math.max(0, t.s + dw); else m.dur = Math.max(1, t.dur + dw);
+    sm.man[D.id] = m; calc(); if(typeof histMsg==="function") histMsg(D.mode==="move" ? `Moved ${dw>0?"+":""}${dw} work days · Ctrl+Z to undo` : `Duration ${m.dur} work days · Ctrl+Z to undo`);
+  };
+  W.addEventListener("pointerup", done); W.addEventListener("pointercancel", () => { d = null; const gh = $("dragGhost"); if(gh) gh.remove(); });
+})();
+/* baseline and reset */
+$("baseSave").addEventListener("click", () => { const s = last.r.sched; SM().base = {at:new Date().toISOString(), t:Object.fromEntries(s.tasks.filter(x => x.dur>0).map(x => [x.id, {sd:x.sd.toISOString().slice(0,10), fd:x.fd.toISOString().slice(0,10)}]))}; calc(); if(typeof histMsg==="function") histMsg("Baseline saved: the current plan is drawn as a thin line under each bar"); });
+$("baseClear").addEventListener("click", () => { delete SM().base; calc(); });
+$("manReset").addEventListener("click", () => { delete SM().man; calc(); if(typeof histMsg==="function") histMsg("All dates back to automatic · Ctrl+Z to undo"); });
+/* S-curve: click a week or month for a note or a status date */
+let sbI = -1;
+$("scurveWrap").addEventListener("click", e => { const h = e.target.closest("[data-sb]"); if(!h) return; sbI = +h.dataset.sb; sbRender(); });
+function sbRender(){
+  const s = last.r.sched, b = s.buckets[sbI], P = $("sbPop"); if(!b){ P.hidden = true; return; }
+  const endD = s.unit==="week" ? new Date(b.from.getTime() + 6*864e5) : new Date(Date.UTC(b.from.getUTCFullYear(), b.from.getUTCMonth()+1, 0)), iso = endD.toISOString().slice(0,10);
+  const note = ((SM().bnotes)||{})[b.label] || "", pm = tier==="promax", has = (state.track && state.track.entries || []).some(x => x.date===iso);
+  P.innerHTML = `<div class="sethead"><h2 id="sbTitle" style="margin:0;font-size:17px">${s.unit==="week" ? `${b.label}, from ${fdate(b.from)}` : mname(b.from)}</h2><button type="button" class="btn small" id="sbX">Close</button></div>
+    <p class="hint">Planned this ${s.unit}: ${fx(b.pct,2)}% · cumulative ${fx(b.cum,2)}% (₱${fx(b.cumAmt)})</p>
+    <label>Note for this ${s.unit}<textarea id="sbNote" rows="3" placeholder="e.g. Rain delays, delivery of rebar, inspection">${esc(note)}</textarea></label>
+    <div class="actions"><button type="button" class="btn small primary" id="sbSave">Save note</button>
+    ${pm ? `<button type="button" class="btn small" id="sbStat"${has?" disabled":""}>${has ? "Status date already on " + fdate(endD) : "Add a status date on " + fdate(endD)}</button>` : `<span class="hint" style="margin:0">Actual progress: Pro Max</span>`}</div>`;
+  P.hidden = false; P.dataset.iso = iso;
+}
+$("sbPop").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const P = $("sbPop"), s = last.r.sched, B = s.buckets[sbI];
+  if(b.id==="sbX"){ P.hidden = true; return; }
+  if(b.id==="sbSave"){ const v = $("sbNote").value.trim(), sm = SM(); sm.bnotes = sm.bnotes || {}; if(v) sm.bnotes[B.label] = v; else delete sm.bnotes[B.label]; calc(); P.hidden = true; return; }
+  if(b.id==="sbStat"){ const tr = state.track = state.track || {entries:[]}; tr.entries = tr.entries || []; const prev = tr.entries[tr.entries.length-1];
+    tr.entries.push({date:P.dataset.iso, pct:{...((prev && prev.pct) || {})}}); tr.entries.sort((a,c) => a.date < c.date ? -1 : 1); calc(); P.hidden = true;
+    const g = $("trackGrid"); if(g) g.scrollIntoView({behavior:"smooth", block:"center"}); }
+});
+/* one window: the progress tracker sits under the schedule; Pro sees the plan, Pro Max adds progress */
+(() => {
+  const tp = $("trackPanel"), host = $("schedPanel"); if(!tp || !host) return;
+  host.parentNode.insertBefore(tp, host.nextSibling);
+  tp.insertAdjacentHTML("afterbegin", `<div class="pmnote lockcard">Actual progress, SPI, forecasts and the activity status from site are in <b>Pro Max</b>. The plan above (bar chart, S-curve, cash flow, comments and baseline) is in Pro.</div>`);
+  const tb = $("tab-track"); if(tb){ tb.hidden = true; tb.style.display = "none"; }
+  const ts = $("tab-sched"); if(ts) ts.title = "Schedule and progress: bar chart, S-curve, progress tracker";
+})();
+{ const _sw3 = showWin; showWin = function(w){ if(w==="track"){ _sw3("sched"); setTimeout(() => { const g = $("trackPanel"); if(g) g.scrollIntoView({block:"start"}); }, 50); return; } _sw3(w); }; }
+{ const _st = setTier; setTier = function(t){ _st(t); const tp = $("trackPanel"); if(tp) tp.classList.toggle("pmlocked", t!=="promax"); }; }
+{ const _rs = renderSched; renderSched = function(r){ _rs(r); const sm = state.sched || {};
+  $("baseClear").hidden = !sm.base; $("manReset").hidden = !(sm.man && Object.keys(sm.man).length);
+  $("baseSave").textContent = sm.base ? "Update baseline" : "Save baseline";
+  if(!$("actPanel").hidden) apRender(); }; }
+document.addEventListener("keydown", e => { if(e.key==="Escape"){ if(!$("actPanel").hidden){ $("actPanel").hidden = true; apId = null; } if(!$("sbPop").hidden) $("sbPop").hidden = true; } });
+if($("trackPanel")) $("trackPanel").classList.toggle("pmlocked", tier!=="promax");
+if(state.win==="track") showWin("sched");
+calc();
 if(ui.mode===undefined) ui.mode = "guided";
 if(ui.start===undefined) ui.start = true;
 window.__r16 = true;

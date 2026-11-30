@@ -1,15 +1,16 @@
 {
- "version": "1.8.0",
+ "version": "1.9.0",
  "date": "30 Nov 2026",
- "build": "1.8.0-8de4e839",
+ "build": "1.9.0-8e7e95d7",
  "whats_new": [
+  "Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve",
+  "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)",
+  "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)",
+  "S-curve: click a week or month to add a note or a status date",
   "New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)",
   "Group licenses for teams and firms: one named key per member, shown with the group name and seat",
   "MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains",
   "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance",
-  "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers",
-  "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area",
-  "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)",
-  "Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)"
+  "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers"
  ]
 }
