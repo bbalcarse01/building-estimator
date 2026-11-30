@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.4.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.5.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "30 Nov 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -173,6 +173,15 @@ tr.ovr td{background:var(--sel)}
 .ovgrid input.cell{max-width:none}
 @media (max-width:600px){.ovgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ftype .row label.ltype{flex:0 0 150px}
+.qcalc{border-left:3px solid var(--accent, #c9a227);padding:6px 0 2px 10px;display:grid;gap:8px}
+.qout{margin:0;font-size:13px;line-height:1.45}
+.qout b{font-size:14px}
+.qout .err{color:var(--warn)}
+.qcalc label.qchk{display:flex;align-items:center;gap:6px;flex-direction:row}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mymat{margin-top:10px}
+.mymat ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.mymat li{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--rule);padding:3px 0}
 @media (max-width:520px){.ftype .row.wrapline{flex-wrap:wrap}.ftype .row.wrapline label{flex:1 1 100%}.ftype .row.wrapline label.ltype{flex:1 1 0}}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #exportMsg{font-size:12.5px;color:var(--muted)}
@@ -621,7 +630,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.4.0 (30 Nov 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.5.0 (30 Nov 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -1979,6 +1988,45 @@ function setHaul(S,excav,backfill,o){
 }
 /* Main pay tag of a scope = the tag carrying its largest pay quantity; added lines are paid under it. */
 function mainTag(S){ const e = Object.entries(S.pay).sort((a,b)=>b[1]-a[1]); return e.length ? e[0][0] : "X:"+S.id; }
+/* r30: quantity calculator for added materials. Lengths in m, joints and laps in mm, waste in %.
+   Modes: pa pieces over an area, pl pieces along a length, cov coverage over an area, vol fill a volume, cnt per item.
+   The measure (wm) may be a formula such as 12 x 3 - 2.1. pk = base units in one sold unit (box, gallon, bundle). */
+const QM = [["","Type the quantity"],["pa","Pieces to cover an area (blocks, tiles, boards)"],["pl","Pieces along a length (moldings, pipes, trims)"],["cov","Coverage over an area (paint, sealer, adhesive)"],["vol","Fill a volume (mortar, grout, gravel)"],["cnt","Per item (count × quantity each)"]];
+const QM_U = {pa:"pc", pl:"pc", cov:"L", vol:"bag", cnt:"pc"}, QM_W = {pa:5, pl:5, cov:5, vol:5, cnt:0};
+function qexpr(v){
+  if(v==null || v==="") return 0; if(typeof v==="number") return v;
+  const t = String(v).replace(/,/g,"").replace(/[×xX]/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-").trim();
+  if(!t) return 0; if(!/^[0-9+\-*/().\s]*$/.test(t)) return NaN;
+  try { const n = Function('"use strict";return (' + t + ')')(); return isFinite(n) ? n : NaN; } catch(e){ return NaN; }
+}
+const fqc = (v,d=3) => (+v||0).toLocaleString("en-PH",{maximumFractionDigits:d});
+function qcalc(L, perUnit, sold){
+  const m = L.qm; if(!m) return null;
+  const n = v => Math.max(0, +v || 0), pc = m==="pa" || m==="pl" || m==="cnt";
+  const bu = pc ? "pc" : ((L.bu||"").trim() || QM_U[m]), pk = n(L.pk) || 1, su = (sold||"").trim() || (L.u||"").trim() || bu;
+  const M = perUnit ? 1 : qexpr(L.wm), ws = n(L.ws), co = m==="cov" ? (n(L.co) || 1) : 1, rnd = L.rnd !== false;
+  if(isNaN(M)) return {err:"The amount has a typo. Use numbers and + − × ÷ ( ) only."};
+  let y = 0, mu = "", how = "";
+  if(m==="pa"){ const a = n(L.pl), b = n(L.pw), j = n(L.pj)/1000; y = (a+j)*(b+j); mu = "m²";
+    how = `one piece covers ${fqc(a)} × ${fqc(b)} m${j ? ` + ${fqc(j*1000)} mm joint` : ""} = ${fqc(y,4)} m²`;
+    if(!(a>0 && b>0)) return {err:"Enter the piece length and width in metres (e.g. 0.30 and 0.30)."}; }
+  else if(m==="pl"){ const a = n(L.pl), lap = n(L.lap)/1000; y = a - lap; mu = "m";
+    how = `one piece gives ${fqc(a)} m${lap ? ` − ${fqc(lap*1000)} mm lap` : ""} = ${fqc(y)} m`;
+    if(!(y>0)) return {err:"Enter the piece length in metres (longer than the lap)."}; }
+  else if(m==="cov" || m==="vol"){ const c = n(L.cv); mu = m==="cov" ? "m²" : "m³";
+    if(!(c>0)) return {err:`Enter the ${m==="cov"?"coverage":"yield"} (from the product label or data sheet).`};
+    y = L.cb==="i" ? 1/c : c;
+    how = L.cb==="i" ? `${fqc(c)} ${bu} per ${mu} (= ${fqc(y)} ${mu} per ${bu})` : `${fqc(c)} ${mu} per ${bu}`; }
+  else { const c = n(L.cv); mu = "item"; if(!(c>0)) return {err:"Enter the quantity needed for each item."}; y = 1/c; how = `${fqc(c)} ${bu} per item`; }
+  if(!(M>0)) return {err:`Type the ${m==="pa"||m==="cov"?"area (m²)":m==="pl"?"total run (m)":m==="vol"?"volume (m³)":"number of items"} to get the quantity.`};
+  const base = M*co/y*(1+ws/100), q0 = base/pk, q = perUnit ? q0 : (rnd ? Math.ceil(q0 - 1e-9) : q0);
+  const mtxt = perUnit ? `1 scope unit` : `${fqc(M)} ${mu}`;
+  let note = `${how}. ${mtxt}${co>1 ? ` × ${fqc(co)} coats` : ""} ÷ ${fqc(y,4)} ${mu} per ${bu}${ws ? ` + ${fqc(ws)}% waste` : ""} = ${fqc(base,2)} ${bu}`;
+  if(pk>1) note += ` ÷ ${fqc(pk)} ${bu} per ${su}`;
+  if(!perUnit && (rnd || pk>1)) note += ` → ${rnd ? fqc(q,0) : fqc(q,2)} ${su}`;
+  const qt = perUnit ? fqc(q,4) : fqc(q, rnd ? 0 : 2);
+  return {q, u:su, base, bu, rnd, perUnit, note, res:`${qt} ${su}`, short:`${mtxt}${co>1?` × ${fqc(co)} coats`:""} ÷ ${fqc(y,4)} ${mu}/${bu}${ws?` + ${fqc(ws)}% waste`:""}${pk>1?` ÷ ${fqc(pk)}/${su}`:""}`};
+}
 /* Lines the user added to a scope. q is the total quantity (built-in scopes) or per scope unit (custom scopes, f).
    cat: mat | lab | eq | quote. A quote is a supplier or subcontract price; ls = labor share % for Annex C. */
 function addExtras(S, lines, perUnit){
@@ -1991,12 +2039,15 @@ function addExtras(S, lines, perUnit){
       if(!(w>0)) return;
       pushAct(S, {name:d, qty:k, unit:S.unit, crew, out:w*8/+L.mh, tag, user:true, li:i, after:L.after||""}); return;
     }
-    const q = Math.max(0,(+L.q||0))*k, r = Math.max(0,+L.r||0), u = L.u||"lot";
+    const QC = cat==="mat" && L.qm ? qcalc(L, perUnit, L.key && RATES[L.key] ? E.R(L.key).u : "") : null;
+    if(QC && QC.err) return;
+    let q = QC ? QC.q*k : Math.max(0,(+L.q||0))*k; const r = Math.max(0,+L.r||0), u = QC ? QC.u : (L.u||"lot");
+    if(QC && perUnit && QC.rnd) q = Math.ceil(q - 1e-9);
     if(!(q>0)) return;
     if(cat==="mat"){
-      const pos = {li:i, after:L.after||""};
-      if(L.key && RATES[L.key]){ const R = E.R(L.key); pushMat(S,{key:L.key, d:L.d||R.d, q, u:R.u, r:R.r??0, s:R.nc?"Needs canvass":R.s, nc:R.nc, tag, user:true, ...pos}); }
-      else pushMat(S,{key:"x:"+S.id+":"+(L.uid||i), d, q, u, r, s:L.src||"User input", mk:true, tag, user:true, ...pos});
+      const pos = {li:i, after:L.after||"", calc:QC ? QC.short : ""}, cs = QC ? " · Qty: " + QC.short : "";
+      if(L.key && RATES[L.key]){ const R = E.R(L.key); pushMat(S,{key:L.key, d:L.d||R.d, q, u:R.u, r:R.r??0, s:(R.nc?"Needs canvass":R.s)+cs, nc:R.nc, tag, user:true, ...pos}); }
+      else pushMat(S,{key:"x:"+S.id+":"+(L.uid||i), d, q, u, r, s:(L.src||"User input")+cs, mk:true, tag, user:true, ...pos});
       if(!perUnit){ const m = S.mat[S.mat.length-1]; pctLab(S, m.a, `Labor for added ${m.d.toLowerCase()}`, tag, L.lp); }
     } else if(cat==="lab"){
       // cost-only labor line; counts toward the schedule only when entered in crew-days
@@ -3177,12 +3228,15 @@ function lineCard(L,i,perUnit,unit){
   const per = perUnit ? ` per ${esc(unit)}` : "";
   const cat = L.cat||"mat", R = cat==="mat" && L.key && RATES[L.key] ? RATES[L.key] : null;
   let f = "";
+  let qc = "";
   if(cat==="mat"){
     f += `<label for="${id("key")}">Price from<select ${da("key")}><option value="">Own unit cost</option>${Object.entries(RATES).map(([k,v])=>`<option value="${k}"${L.key===k?" selected":""}>${esc(v.d)}</option>`).join("")}</select></label>`;
-    f += num("q","Quantity"+per,"any",L.q);
+    f += `<label for="${id("qm")}">How to get the quantity<select ${da("qm")}>${QM.map(([v,l])=>`<option value="${v}"${(L.qm||"")===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+    if(!L.qm) f += num("q","Quantity"+per,"any",L.q);
     f += R ? `<label>Unit<input value="${esc(R.u)}" disabled></label><label>Unit cost (₱)<input value="${rateOf(state,L.key).r ?? ""}" disabled title="Edit it in Rates and comparison"></label>`
-           : txt("u","Unit",L.u) + num("r","Unit cost (₱)","0.01",L.r) + txt("src","Source",L.src,"Supplier, date");
+           : txt("u", L.qm ? "Sold by (unit)" : "Unit", L.u, L.qm ? QM_U[L.qm] : "") + num("r", L.qm ? "Unit cost per sold unit (₱)" : "Unit cost (₱)","0.01",L.r) + txt("src","Source",L.src,"Supplier, date");
     if(!perUnit) f += num("lp",`Labor, % of material (blank = ${fx(+(state.g.lpct ?? 35),0)}%)`,"1",L.lp);
+    if(L.qm) qc = qcalcHTML(L, i, perUnit, unit, R ? R.u : "", num, txt, da, id);
   } else if(cat==="lab" && perUnit){
     f += num("mh","Man-hours"+per+" (workers)","0.01",L.mh) + num("cf","Foreman","1",L.cf) + num("cs","Skilled","1",L.cs) + num("cu","Laborers","1",L.cu);
   } else if(cat==="quote"){
@@ -3194,11 +3248,39 @@ function lineCard(L,i,perUnit,unit){
       <label for="${id("cat")}" class="ltype">Type<select ${da("cat")}>${CATS.map(([v,l])=>`<option value="${v}"${cat===v?" selected":""}>${l}</option>`).join("")}</select></label>
       ${txt("d","Description",L.d, R?R.d:"")}
       <button type="button" class="btn small" data-ldel="${i}" aria-label="Remove line ${i+1}">Remove</button></div>
-    <div class="grid3">${f}</div></div>`;
+    <div class="grid3">${f}</div>${qc}
+    ${cat==="mat" ? `<div class="actions" style="margin:0"><button type="button" class="btn small" data-lsave="${i}" title="Keep this material, its unit, price and sizes for other projects">Save to my materials</button></div>` : ""}</div>`;
 }
+/* Calculator fields for one material line; the result line updates as you type. */
+function qcalcHTML(L, i, perUnit, unit, rateU, num, txt, da, id){
+  const m = L.qm, sel = (k,l,opts) => `<label for="${id(k)}">${l}<select ${da(k)}>${opts.map(([v,t])=>`<option value="${v}"${(L[k]||"")===v?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const bu = (L.bu||"").trim() || QM_U[m], ex = "e.g. 12 × 3 − 2.1";
+  const meas = lab => perUnit ? "" : txt("wm", lab, L.wm, ex);
+  let g = "";
+  if(m==="pa") g = num("pl","Piece length (m)","0.001",L.pl) + num("pw","Piece width or height (m)","0.001",L.pw) + num("pj","Joint (mm)","1",L.pj) + meas("Area to cover (m²)") + num("ws","Waste (%)","0.5",L.ws) + num("pk","Pieces per box (blank = sold per piece)","1",L.pk);
+  else if(m==="pl") g = num("pl","Piece length (m)","0.01",L.pl) + num("lap","Lap or cut-off per piece (mm)","1",L.lap) + meas("Total run (m)") + num("ws","Waste (%)","0.5",L.ws) + num("pk","Pieces per bundle (blank = sold per piece)","1",L.pk);
+  else if(m==="cov") g = txt("bu","Measured in (L, kg, pc)",L.bu,"L") + num("cv","Coverage","any",L.cv) + sel("cb","Coverage is",[["","m² per "+bu],["i",bu+" per m²"]]) + num("co","Coats or layers","1",L.co) + meas("Area (m²)") + num("ws","Waste (%)","0.5",L.ws) + num("pk",`${bu} in one sold unit (e.g. 4 L per gallon; blank = 1)`,"any",L.pk);
+  else if(m==="vol") g = txt("bu","Measured in (bag, kg, L)",L.bu,"bag") + num("cv","Yield","any",L.cv) + sel("cb","Yield is",[["","m³ per "+bu],["i",bu+" per m³"]]) + meas("Volume (m³)") + num("ws","Waste (%)","0.5",L.ws) + num("pk",`${bu} in one sold unit (blank = 1)`,"any",L.pk);
+  else g = meas("Number of items") + num("cv","Quantity per item","any",L.cv) + num("ws","Waste (%)","0.5",L.ws) + num("pk","Pieces per pack (blank = 1)","1",L.pk);
+  const rnd = perUnit ? "" : `<label class="qchk" for="${id("rnd")}"><input type="checkbox" ${da("rnd")}${L.rnd!==false?" checked":""}> Round up to whole sold units</label>`;
+  const hint = perUnit ? `<p class="hint" style="margin:0">Worked out for one ${esc(unit)} of this scope; whole pieces are rounded up on the total.</p>` : `<p class="hint" style="margin:0">Type the amount as a number or a formula (${ex}). Sizes come from the product label or supplier.</p>`;
+  return `<div class="qcalc"><div class="grid3">${g}</div>${rnd}${hint}<p class="qout" id="ln_${i}_res" aria-live="polite">${qresHTML(L, perUnit, rateU)}</p></div>`;
+}
+function qresHTML(L, perUnit, rateU){
+  const c = qcalc(L, perUnit, rateU); if(!c) return "";
+  if(c.err) return `<span class="err">${esc(c.err)}</span>`;
+  return `Quantity: <b>${esc(c.res)}</b>${perUnit ? " per scope unit" : ""}<br><span class="hint" style="margin:0">${esc(c.note)}</span>`;
+}
+/* My materials: added materials kept on this device with their unit, price and calculator sizes. */
+const MYMAT_KEY = "est_mymat_v1", MYMAT_F = ["d","u","r","src","key","qm","pl","pw","pj","lap","cv","cb","co","ws","pk","bu","rnd","lp"];
+function myMats(){ try { return JSON.parse(localStorage.getItem(MYMAT_KEY)) || []; } catch(e){ return []; } }
+function myMatsSet(a){ try { localStorage.setItem(MYMAT_KEY, JSON.stringify(a)); } catch(e){} }
 function linesHTML(lines, perUnit, unit){
+  const my = tier==="free" ? [] : myMats();
   return (lines||[]).map((L,i)=>lineCard(L,i,perUnit,unit)).join("")
-    + `<div class="actions" style="margin-top:10px">${CATS.map(([v,l])=>`<button type="button" class="btn small" data-ladd="${v}">Add ${l.toLowerCase()}</button>`).join("")}</div>`;
+    + `<div class="actions" style="margin-top:10px">${CATS.map(([v,l])=>`<button type="button" class="btn small" data-ladd="${v}">Add ${l.toLowerCase()}</button>`).join("")}
+      ${my.length ? `<label class="sr-only" for="lmyAdd">Add from my materials</label><select id="lmyAdd" data-lmy="1" class="btn small"><option value="">Add from my materials (${my.length})…</option>${my.map((x,j)=>`<option value="${j}">${esc(x.d||"Material")}${x.u?` · ${esc(x.u)}`:""}${x.r?` · ₱${fx(x.r)}`:""}</option>`).join("")}</select>` : ""}</div>
+    ${my.length ? `<details class="mymat"><summary class="hint" style="margin:0">My materials on this device (${my.length})</summary><ul>${my.map((x,j)=>`<li><span>${esc(x.d||"Material")} <span class="hint" style="margin:0">${esc([x.u, x.r?"₱"+fx(x.r):"", (QM.find(q=>q[0]===(x.qm||""))||["",""])[1].split(" (")[0]].filter(Boolean).join(" · "))}</span></span><button type="button" class="btn small" data-mydel="${j}" aria-label="Remove ${esc(x.d||"material")} from my materials">Remove</button></li>`).join("")}</ul></details>` : ""}`;
 }
 function renderEditor(){
   if(!scState(state.active)) state.active = "ftg";
@@ -3237,12 +3319,14 @@ function renderCustomEditor(){
     <div class="actions" style="margin-top:14px"><button type="button" class="btn small" id="cxDel">Delete this scope</button></div>`;
 }
 const linesOfActive = () => isCustom(state.active) ? customOf(state.active).lines : (state.scopes[state.active].extra = state.scopes[state.active].extra || []);
-const NUMK = new Set(["q","r","mh","cf","cs","cu","ls","lp"]);
+const NUMK = new Set(["q","r","mh","cf","cs","cu","ls","lp","pl","pw","pj","lap","cv","co","ws","pk"]);
 $("editor").addEventListener("input", e => {
   const el=e.target;
-  if(el.dataset.lk){ const L = linesOfActive()[+el.dataset.li], k = el.dataset.lk;
-    if(k==="cat"||k==="key") return; // structural: handled on change
-    L[k] = NUMK.has(k) ? (el.value===""?"":parseFloat(el.value)||0) : el.value; calc(); return; }
+  if(el.dataset.lk){ const li = +el.dataset.li, L = linesOfActive()[li], k = el.dataset.lk;
+    if(k==="cat"||k==="key"||k==="qm"||k==="cb") return; // structural: handled on change
+    L[k] = el.type==="checkbox" ? el.checked : NUMK.has(k) ? (el.value===""?"":parseFloat(el.value)||0) : el.value; calc();
+    const res = $("ln_"+li+"_res"); if(res && L.qm) res.innerHTML = qresHTML(L, isCustom(state.active), L.key && RATES[L.key] ? RATES[L.key].u : "");
+    return; }
   if(el.dataset.ck){ const c = customOf(state.active), k = el.dataset.ck;
     if(k==="after") return;
     c[k] = ["qty","ov","dur"].includes(k) ? (parseFloat(el.value)||0) : el.value; calc(); return; }
@@ -3257,6 +3341,14 @@ $("editor").addEventListener("input", e => {
 });
 $("editor").addEventListener("change", e => {
   const el=e.target;
+  if(el.dataset.lmy){ const x = myMats()[+el.value]; if(x){ const L = {cat:"mat", uid:newUid(), q:1}; MYMAT_F.forEach(k => { if(x[k]!==undefined) L[k] = x[k]; }); linesOfActive().push(L); renderEditor(); calc(); histMsg("Added " + (x.d||"material")); } return; }
+  if(el.dataset.lk==="qm"){ const L = linesOfActive()[+el.dataset.li], m = el.value, ru = L.key && RATES[L.key] ? RATES[L.key].u : "";
+    if(!m && L.qm){ const c = qcalc(L, isCustom(state.active), ru); if(c && !c.err){ L.q = +c.q.toFixed(4); if(!ru) L.u = c.u; } }
+    L.qm = m;
+    if(m){ if(!L.key && (!L.u || L.u==="lot" || Object.values(QM_U).includes(L.u))) L.u = QM_U[m]; if(L.ws==null || L.ws==="") L.ws = QM_W[m]; if(m==="cov" && !L.co) L.co = 1; if((m==="cov"||m==="vol") && !L.bu) L.bu = QM_U[m]; if(m==="pa" && L.pj==null) L.pj = 0; }
+    renderEditor(); calc(); return; }
+  if(el.dataset.lk==="cb"){ const L = linesOfActive()[+el.dataset.li]; L.cb = el.value; renderEditor(); calc(); return; }
+  if(el.dataset.lk==="bu"){ renderEditor(); return; }
   if(el.dataset.lk==="cat" || el.dataset.lk==="key"){ const L = linesOfActive()[+el.dataset.li]; L[el.dataset.lk] = el.value;
     if(el.dataset.lk==="cat" && el.value==="lab"){ if(isCustom(state.active)){ L.mh = L.mh||1; L.cf = L.cf??1; L.cs = L.cs??2; L.cu = L.cu??1; } else L.u = "crew-day"; }
     renderEditor(); calc(); return; }
@@ -3269,6 +3361,11 @@ $("editor").addEventListener("click", e => {
     linesOfActive().push(cat==="lab" ? (cu ? {cat, d:"", mh:1, cf:1, cs:2, cu:1} : {cat, d:"", q:1, u:"crew-day", r:0}) : {cat, d:"", key:"", q:1, u:cat==="eq"?"day":"lot", r:0, ls:0});
     renderEditor(); calc(); return; }
   if(t.dataset && t.dataset.ldel!==undefined){ linesOfActive().splice(+t.dataset.ldel,1); renderEditor(); calc(); return; }
+  if(t.dataset && t.dataset.lsave!==undefined){ const L = linesOfActive()[+t.dataset.lsave]; if(!L) return;
+    const x = {}; MYMAT_F.forEach(k => { if(L[k]!==undefined && L[k]!=="") x[k] = L[k]; }); x.d = (L.d||"").trim() || (L.key && RATES[L.key] ? RATES[L.key].d : "Material");
+    const a = myMats(), j = a.findIndex(o => (o.d||"").toLowerCase()===x.d.toLowerCase()); if(j>=0) a[j] = x; else a.push(x); myMatsSet(a);
+    renderEditor(); histMsg(j>=0 ? "Updated in my materials" : "Saved to my materials"); return; }
+  if(t.dataset && t.dataset.mydel!==undefined){ const a = myMats(); a.splice(+t.dataset.mydel,1); myMatsSet(a); renderEditor(); return; }
   if(t.id==="cxDel"){ const id = state.active; state.custom = state.custom.filter(c=>c.id!==id); if(state.ovr) delete state.ovr[id]; state.active = "ftg"; renderEditor(); calc(); return; }
   if(isCustom(state.active)) return;
   const sc=state.scopes[state.active], d=SCOPE_BY[state.active];
@@ -3719,7 +3816,7 @@ $("dupaTable").addEventListener("change", e => {
     else if(k==="d"){ const v = el.value.trim(), hit = Object.keys(RATES).map(k2 => [k2, rateOf(state,k2)]).find(([,R]) => R.d===v && !R.off);
       if(hit){ L.key = hit[0]; L.d = hit[1].d; L.u = hit[1].u; } else { if(L.key && RATES[L.key]){ const R = rateOf(state,L.key); L.r = R.r ?? 0; L.u = R.u; } L.key = ""; L.d = v; } }
     else if(k==="u"){ if(L.key && RATES[L.key]){ L.r = E_rate(L.key); L.key = ""; } L.u = el.value.trim() || "lot"; }
-    else if(k==="q"){ const v = Math.max(0, parseFloat(el.value)||0), per = +$("dupaTable").dataset.per || 1; L.q = isCustom(sid) && per>0 ? v/per : v; }
+    else if(k==="q"){ const v = Math.max(0, parseFloat(el.value)||0), per = +$("dupaTable").dataset.per || 1; L.q = isCustom(sid) && per>0 ? v/per : v; if(L.qm){ L.qm = ""; histMsg("Quantity typed in; the calculator for this line is off"); } }
     else if(k==="r") L.r = Math.max(0, parseFloat(el.value)||0);
     calcKeep(); renderEditor(); return; }
   const oid = el.dataset && el.dataset.oid, k = el.dataset && el.dataset.ovk; if(!oid || !k) return;
@@ -6697,7 +6794,7 @@ if(ui.start) startOpen();
 </script>
 <script>
 /* r26.1: patch notes for every version (embedded, works offline) */
-const PATCH_NOTES = [["2.4.0", "30 Nov 2026", ["Print and preview every document: Summary, Bill of quantities, Bill of materials (with rebar cut list), DPWH pay items, Labor and equipment, Bar chart schedule (Gantt), S-curve and cash flow, Progress report, Progress billing and Material request", "Preview and print button in each of those windows; tick one or several documents and download them as one PDF on A4 or 8.5 × 13", "Close buttons are red", "Android back gesture (and the browser Back button) now goes back inside the app: closes the open panel, returns to the previous step or window; the installed app asks once before closing"]], ["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
+const PATCH_NOTES = [["2.5.0", "1 Dec 2026", ["Quantity calculator for any material you add: pieces to cover an area (decorative blocks, tiles, boards with joint size), pieces along a length (moldings, pipes), coverage over an area (paint, sealer, adhesive with coats), fill a volume (mortar, grout, gravel) or per item", "Type the area or length as a number or a formula such as 12 × 3 − 2.1; set waste %, the sold unit (box, gallon, bundle) and how much one holds, and the app rounds up to whole sold units", "Save to my materials: keep a new material with its unit, price and sizes on this device and add it to any project"]], ["2.4.0", "30 Nov 2026", ["Print and preview every document: Summary, Bill of quantities, Bill of materials (with rebar cut list), DPWH pay items, Labor and equipment, Bar chart schedule (Gantt), S-curve and cash flow, Progress report, Progress billing and Material request", "Preview and print button in each of those windows; tick one or several documents and download them as one PDF on A4 or 8.5 × 13", "Close buttons are red", "Android back gesture (and the browser Back button) now goes back inside the app: closes the open panel, returns to the previous step or window; the installed app asks once before closing"]], ["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
 (function(){
   const cur = (window.EST_RELEASE && window.EST_RELEASE.version) || PATCH_NOTES[0][0];
   const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
