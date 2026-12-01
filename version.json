@@ -1,10 +1,10 @@
 {
- "version": "2.10.0",
+ "version": "2.11.0",
  "date": "1 Dec 2026",
- "build": "2.10.0-f78d375f",
+ "build": "2.11.0-98d8701a",
  "whats_new": [
-  "Footings: bars the workbook way (your ftg sheet): bent up at both ends with 12db legs; cut length = 2a + 2b + c",
-  "Worked solution under the footing inputs: plan with both bar layers, the bar shape with a, b and c, Formula · Solution · Answer, weight and cutting from 6 to 15 m bars",
-  "Bars each way: the usual count, or your workbook's count (one more bar) under Defaults"
+  "New Bar bending schedule window (Outputs): every bar of every work by member, with its shape picture and dimensions, pieces, cut length and weight, like your workbook",
+  "Pick the market length to cut from (6 to 15 m) or let the app choose the one that buys the least steel per row; market bars to buy by diameter",
+  "Long bars are shown spliced with 40d laps, as the estimate counts them; the net weight matches the estimate. Preview and print on A4 or 8.5 × 13"
  ]
 }
