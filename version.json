@@ -1,10 +1,10 @@
 {
- "version": "2.14.0",
+ "version": "2.15.0",
  "date": "1 Dec 2026",
- "build": "2.14.0-4e4e39b7",
+ "build": "2.15.0-6e74298d",
  "whats_new": [
-  "New Quick sheets window (under Estimate): your workbook's quick calculators with a picture, the formula and the answers",
-  "Concrete, masonry (CHB, mortar, plaster, riprap), rebar (CHB bars, footing mat, wall footing, columns, beam, slabs), forms and scaffolding, earthworks",
-  "Each sheet prints with Preview and print; values stay with the project and do not change the estimate"
+  "Quick sheets, part 2: Paint, Tile, Ceiling (metal furring and boards), Roof (rafter, purlins, sheet combination with end-lap check, sheets, tek screws, ridge roll)",
+  "Walls by runs: type the wall lengths and openings as sums; CHB, mortar, plaster and the wall footing",
+  "Summary: general requirements, permit fees and taxes, soil poisoning, site clearing and connections with your own prices"
  ]
 }
