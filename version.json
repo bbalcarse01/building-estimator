@@ -1,10 +1,11 @@
 {
- "version": "2.12.0",
+ "version": "2.13.0",
  "date": "1 Dec 2026",
- "build": "2.12.0-f3cacd0f",
+ "build": "2.13.0-4cebe3df",
  "whats_new": [
-  "Your own tie and stirrup zones per column and beam, typed like 2@50, 3@100, rest@150",
-  "Drawings beside the inputs that redraw as you type (left column on a computer; above the inputs on a phone, with Pin while typing)",
-  "The worked solution shows every zone you typed"
+  "Lap splice schedule from your workbook (by bar size and f'c) for every spliced bar, in Project setup → General",
+  "Continuous slabs over a grid (your slb sheet): bottom bars over the whole grid and top bars at every grid line, with the plan drawing",
+  "Continuous beam lines (your FTB / 2f bm / 3f bm sheets): continuous bars, extra top bars over the supports and extra bottom bars at midspan, with the line drawing",
+  "Fix: two open tabs no longer recalculate each other without end"
  ]
 }
