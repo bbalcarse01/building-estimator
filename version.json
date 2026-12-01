@@ -1,10 +1,11 @@
 {
- "version": "2.5.0",
+ "version": "2.6.0",
  "date": "30 Nov 2026",
- "build": "2.5.0-91eb32ec",
+ "build": "2.6.0-0c7f351e",
  "whats_new": [
-  "Quantity calculator for any material you add: pieces to cover an area (decorative blocks, tiles, boards, with joint size), pieces along a length (moldings, pipes), coverage over an area (paint, sealer, adhesive, with coats), fill a volume (mortar, grout, gravel) or per item",
-  "Type the area or length as a number or a formula such as 12 x 3 - 2.1; set waste %, the sold unit (box, gallon, bundle) and how much one holds; the app rounds up to whole sold units",
-  "Save to my materials: keep a new material with its unit, price and sizes on this device and add it to any project"
+  "New Computations window (under Pricing): every material, labor and equipment line of every work, per pay unit like a DPWH DUPA",
+  "Edit any preset: material and equipment quantity per pay unit, crew (foreman, skilled, laborers) and output per day; quantities, costs and schedule follow; the reset button goes back to the preset",
+  "My standard: keep your own factors on this device for every project, or change them for this project only; works not in the project show their presets on the sample house",
+  "Computations prints with Preview and print on A4 or 8.5 x 13"
  ]
 }
