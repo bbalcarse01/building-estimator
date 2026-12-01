@@ -1,10 +1,10 @@
 {
- "version": "2.9.0",
+ "version": "2.10.0",
  "date": "1 Dec 2026",
- "build": "2.9.0-9ba0f44d",
+ "build": "2.10.0-f78d375f",
  "whats_new": [
-  "Beams: stirrups the workbook way (your bm str): 4 @ 50 and 6 @ 100 from each column face for suspended beams, 1 @ 50 and 8 @ 100 for tie beams, the rest at the stirrup spacing",
-  "Worked solution under the beam inputs: elevation with L, L2 and the zones, the section, Formula · Solution · Answer and the cutting from 6 to 15 m bars",
-  "Short beams whose end zones do not fit are filled from both faces to midspan instead of going negative"
+  "Footings: bars the workbook way (your ftg sheet): bent up at both ends with 12db legs; cut length = 2a + 2b + c",
+  "Worked solution under the footing inputs: plan with both bar layers, the bar shape with a, b and c, Formula · Solution · Answer, weight and cutting from 6 to 15 m bars",
+  "Bars each way: the usual count, or your workbook's count (one more bar) under Defaults"
  ]
 }
