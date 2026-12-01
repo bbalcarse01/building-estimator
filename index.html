@@ -46,7 +46,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.6.1", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "1 Dec 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
+<script>window.EST_RELEASE = {"name": "Building Estimator", "version": "2.7.0", "prices": {"basic": {"month": "49", "semester": "199", "year": "299"}, "pro": {"month": "149", "year": "999"}, "promax": {"month": "299", "year": "2499"}, "group": "Groups (Pro or Pro Max): 3 to 9 members 15% off each, 10 or more 25% off. Class bundle (Basic, 30 or more students): ₱199 a year each, and the teacher gets Pro free", "note": "Monthly: 1 month. Semester: 5 months. Annual: 12 months with all updates included. No lifetime plans. Beta testers get 50% off their first year. When a license ends the app returns to Free and your projects are kept; renew anytime."}, "pay": {"gcashName": "Dean Brendan P. Balcarse", "gcashNumber": "0915 273 9116", "contact": "", "contacts": {"messenger": "deanbalcarse", "telegram": "DeanBalcarse", "whatsapp": "0915 273 9116", "viber": "0915 273 9116", "email": "bbalcarse01@gmail.com"}, "contactUrl": "", "turnaround": "within 24 hours"}, "feedbackUrl": "https://docs.google.com/forms/d/e/1FAIpQLScSjiNyJYcnfSYeRRb9vX_3eOJXvnRduZ-60hl7ae077TKUvw/viewform?usp=pp_url&entry.858010935={version}&entry.1922358217={tier}", "beta": {"until": "2027-01-31"}, "date": "1 Dec 2026", "pub": {"kty": "EC", "crv": "P-256", "x": "_Vv9_bmQFlkIyM2GxW-4jXOcZc3xOMPF_5k34Ni8aXw", "y": "UgfMfAmjc2KCt1eQpN_Bj8dW4fRUUbqdQH4k-3PUobM"}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -219,6 +219,81 @@ tr.ovr td{background:var(--sel)}
 #compBody{display:grid;gap:inherit}
 .compw td .src{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:420px}
 .compw td:first-child{min-width:150px}
+#compBody[data-show="mat"] .csec:not(.cm),#compBody[data-show="lab"] .csec:not(.cl),#compBody[data-show="eq"] .csec:not(.ce){display:none}
+.comptabs{margin-top:10px}
+.pert td input.cin{width:70px}
+.pert tr.crit td:first-child{font-weight:700}
+.uconv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.uconv .panel{margin:0}
+.uconv .row2{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.uconv .row2 label{flex:1;min-width:90px}
+.uconv output{display:block;font:700 16px var(--mono, monospace);margin-top:6px}
+/* mini calculator */
+#mcBtn{position:fixed;right:16px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent,#f2b632);color:#111;box-shadow:0 8px 22px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer}
+#mcBtn svg{width:24px;height:24px;stroke:#111;fill:none;stroke-width:2}
+#botBar ~ #mcBtn{}
+@media (max-width:760px){body:has(#botBar [data-calc]) #mcBtn{display:none}.botbar:has([data-calc]){grid-template-columns:repeat(5,1fr)!important}}
+#mcPop{position:fixed;right:16px;bottom:80px;z-index:71;width:290px;max-width:calc(100vw - 24px);background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.4);padding:12px}
+@media (max-width:760px){#mcPop{bottom:calc(72px + env(safe-area-inset-bottom));right:8px;left:8px;width:auto;max-width:none}}
+#mcPop[hidden]{display:none}
+#mcPop .mchead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
+#mcPop input.mcexp{width:100%;font:600 18px var(--mono, monospace);text-align:right;padding:8px}
+#mcPop .mcres{text-align:right;font:700 22px var(--mono, monospace);min-height:30px;margin:4px 2px}
+#mcPop .mckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#mcPop .mckeys button{padding:10px 0;border-radius:8px;border:1px solid var(--rule);background:var(--input,transparent);color:var(--ink);font:600 16px var(--body,system-ui);cursor:pointer}
+#mcPop .mckeys button.op{background:color-mix(in srgb, var(--accent,#f2b632) 22%, transparent)}
+#mcPop .mckeys button.eq{background:var(--accent,#f2b632);color:#111;border-color:transparent}
+#mcPop .mcfoot{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#mcPop .mchist{font-size:12px;color:var(--muted);max-height:70px;overflow:auto;margin-top:6px}
+#mcPop .mchist div{cursor:pointer}
+/* r32 builder mode */
+.wincontent > *,.bld > *{min-width:0}
+#win-build .bgridwrap{max-width:100%}
+.bld{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:900px){.bld{grid-template-columns:1fr}}
+.bpal{display:grid;gap:8px;max-height:72vh;overflow:auto}
+@media (max-width:900px){.bpal{max-height:none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:4px}.bpal h4{display:none}}
+.bpal h4{margin:6px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.btool{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--input,transparent);color:var(--ink);cursor:grab;font:600 13px var(--body,system-ui);text-align:left;white-space:nowrap}
+.btool .bi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:13px;color:#111;font-weight:800;flex:0 0 26px}
+.btool[aria-pressed="true"]{outline:2px solid var(--accent,#f2b632);background:color-mix(in srgb, var(--accent,#f2b632) 16%, transparent)}
+.bgridwrap{overflow:auto;border:1px solid var(--rule);border-radius:10px;background:color-mix(in srgb, var(--ink) 4%, transparent);max-height:72vh}
+.bgrid{display:grid;gap:1px;padding:1px;touch-action:none;user-select:none;width:max-content;background:var(--rule)}
+.bcell{width:var(--bc,30px);height:var(--bc,30px);background:var(--sheet);position:relative;font:800 10px/1 var(--body,system-ui);color:#111;display:grid;place-items:center;overflow:hidden}
+.bcell .ar{position:absolute;inset:0;opacity:.38}
+.bcell .ln{position:absolute;inset:3px;border-radius:2px}
+.bcell .pt{position:relative;z-index:2;display:inline-grid;place-items:center;width:78%;height:78%;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.bcell .more{position:absolute;right:1px;bottom:1px;z-index:3;font-size:8px;color:var(--ink)}
+.bcell.drop{outline:2px dashed var(--accent,#f2b632);outline-offset:-2px}
+.bsum td.n,.bsum th.n{text-align:right}
+.bbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-bottom:10px}
+.bbar label{min-width:110px}
+.bbig{font:800 24px var(--mono,monospace)}
+/* r32 welcome / sign-in */
+#welcome{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;overflow:auto;
+  background:radial-gradient(1200px 600px at 10% 0%, color-mix(in srgb, var(--accent,#f2b632) 28%, transparent), transparent 60%),radial-gradient(900px 500px at 100% 100%, color-mix(in srgb, #3b82f6 22%, transparent), transparent 60%),var(--paper, #11151a)}
+#welcome[hidden]{display:none}
+#welcome .wl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:980px;width:100%}
+@media (max-width:820px){#welcome .wl{grid-template-columns:1fr;gap:18px}}
+#welcome .wbrand h1{font:800 clamp(30px,5vw,52px)/1.05 var(--display, var(--body,system-ui));margin:14px 0 10px;letter-spacing:-.02em;color:var(--ink)}
+#welcome .wbrand p{font-size:clamp(15px,2vw,19px);color:var(--muted);margin:0;max-width:30ch}
+#welcome .logo{width:64px;height:64px;border-radius:18px;background:var(--accent,#f2b632);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#welcome .logo svg{width:38px;height:38px;stroke:#111;fill:none;stroke-width:2;stroke-linejoin:round}
+#welcome .card{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#welcome .card h2{margin:0 0 4px;font-size:20px}
+#welcome .profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:14px 0}
+#welcome .prof{display:grid;justify-items:center;gap:8px;padding:14px 8px;border-radius:14px;border:1px solid var(--rule);background:var(--input,transparent);color:var(--ink);cursor:pointer;position:relative;font:600 14px var(--body,system-ui)}
+#welcome .prof:hover,#welcome .prof:focus-visible{border-color:var(--accent,#f2b632);transform:translateY(-2px)}
+#welcome .prof small{font-weight:400;color:var(--muted);font-size:12px}
+#welcome .prof .x{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px}
+.avat{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--body,system-ui);color:#111;background-size:cover;background-position:center;box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--accent,#f2b632)}
+.avat.sm{width:30px;height:30px;font-size:12px;box-shadow:0 0 0 2px var(--accent,#f2b632)}
+#welcome .add .avat{background:transparent;border:2px dashed var(--rule);box-shadow:none;color:var(--muted)}
+#welcome form{display:grid;gap:10px;margin-top:10px}
+#welcome .wfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center}
+#welcome .wfoot .hint{margin:0}
+#profChip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px}
+#profChip[hidden]{display:none}
 .compbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:8px 0 4px}
 .compbar label{min-width:200px}
 .compw h3{margin:0 0 4px}
@@ -229,6 +304,21 @@ tr.ovr td{background:var(--sel)}
 .compkey{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px}
 .compw .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .compw details.cq ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+/* r32: smooth transitions (off when the device asks for reduced motion) */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .win:not([hidden]){animation:r32win .24s cubic-bezier(.2,.8,.2,1)}
+  [role="dialog"]:not([hidden]),[role="alertdialog"]:not([hidden]),.projpop:not([hidden]){animation:r32pop .22s cubic-bezier(.2,.8,.2,1)}
+  #wizBody{animation:r32step .22s ease-out}
+  details[open] > :not(summary){animation:r32fade .2s ease-out}
+  .btn,button,.tile,.pick,input,select{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .12s ease}
+  .btn:active,button:active{transform:scale(.97)}
+  .flag,.histtoast,.backtoast{animation:r32fade .25s ease-out}
+}
+@keyframes r32win{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes r32pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes r32step{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes r32fade{from{opacity:0}to{opacity:1}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mymat{margin-top:10px}
 .mymat ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
@@ -681,7 +771,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
 <header class="top">
   <div class="brand">
     <h1>Building Estimator</h1>
-    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.6.1 (1 Dec 2026)</b></p>
+    <p>Estimate a building step by step: quantities, unit costs, bill of quantities, schedule and Excel / PDF reports. Prices are public references; check them against your supplier's quotes. · <b>Version 2.7.0 (1 Dec 2026)</b></p>
   </div>
   <div class="hdrtools">
     <div class="srch"><input id="q" type="search" placeholder="Search: work, item, material, setting…" aria-label="Search the app" autocomplete="off" aria-controls="qRes"><div class="qres" id="qRes" role="listbox" hidden></div></div>
@@ -780,6 +870,7 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     <button type="button" role="tab" id="tab-scope" data-tab="scope" data-hide="1" style="display:none" aria-selected="true" title="Scope of works"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><path d="M17 15l2 2 3-4"/></svg><span class="lbl">Scope of works</span></button>
     <button type="button" role="tab" id="tab-setup" data-tab="setup" aria-selected="false" title="Project setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Project setup (all settings)</span></button>
     <button type="button" role="tab" id="tab-dupa" data-tab="dupa" data-hide="1" style="display:none" aria-selected="false" title="Unit cost breakdown (DUPA): materials, labor and equipment for one unit of work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span class="lbl">Unit cost breakdown</span></button>
+    <button type="button" role="tab" id="tab-build" data-tab="build" aria-selected="false" title="Builder mode: drag and drop building parts on a grid for a ballpark cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="lbl">Builder mode</span></button>
     <p class="navgrp">Pricing</p>
     <button type="button" role="tab" id="tab-rates" data-tab="rates" aria-selected="false" title="Rates and comparison"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="lbl">Rates and comparison</span> <span class="tag">Basic</span></button>
     <button type="button" role="tab" id="tab-comp" data-tab="comp" aria-selected="false" title="Computations: how each material, labor and equipment quantity is worked out per unit of work; edit the factors and presets"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M15.5 16h1"/></svg><span class="lbl">Computations</span></button>
@@ -1057,6 +1148,30 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
     </div>
     </section>
   </div>
+  <div class="win" id="win-build" data-win="build" role="tabpanel" aria-labelledby="tab-build" hidden>
+    <section class="stack wincontent" aria-label="Builder mode">
+    <div class="panel">
+      <h2>Builder mode <span class="tag">ballpark</span></h2>
+      <p class="hint">Build like a game: pick a part, then tap or drag on the grid (on a computer you can also drag a part onto the grid). Each square is one grid unit. The ballpark uses <b>your own prices on the sample house</b>: the cost per m³, m², metre or piece of each work as this app calculates it. For a quick figure only; use the full estimate for bidding.</p>
+      <div class="bbar">
+        <label for="bFloor">Floor<select id="bFloor"></select></label>
+        <button type="button" class="btn small" id="bAddFl">Add floor</button>
+        <button type="button" class="btn small" id="bCopyFl">Copy the floor below</button>
+        <label for="bCell">Square size<select id="bCell"><option value="0.5">0.5 m</option><option value="1">1 m</option><option value="2">2 m</option></select></label>
+        <label for="bHt">Floor height (m)<input id="bHt" type="number" min="2" step="0.1"></label>
+        <label for="bW">Grid width<input id="bW" type="number" min="8" max="60" step="1"></label>
+        <label for="bH">Grid length<input id="bH" type="number" min="8" max="60" step="1"></label>
+        <button type="button" class="btn small" id="bClear">Clear this floor</button>
+      </div>
+      <div class="bld">
+        <div class="bpal" id="bPal" aria-label="Parts"></div>
+        <div><div class="bgridwrap"><div class="bgrid" id="bGrid" role="grid" aria-label="Building grid"></div></div>
+          <p class="hint" id="bHint" style="margin-top:6px"></p></div>
+      </div>
+    </div>
+    <div class="panel"><h3>Ballpark cost</h3><div id="bSum"></div></div>
+    </section>
+  </div>
   <div class="win" id="win-comp" data-win="comp" data-need="basic" role="tabpanel" aria-labelledby="tab-comp" hidden>
     <div class="winlock panel">Computations (factors per unit of work, crews and outputs, your own standard presets) are in Basic.</div><section class="stack wincontent" aria-label="Computations">
     <div class="panel">
@@ -1072,6 +1187,15 @@ details.defs>summary{cursor:pointer;font:600 13px var(--body);padding:4px 0}
         <button type="button" class="btn small" id="compStdClr" hidden>Clear my standard</button>
         <span class="actions printbar" style="margin:0"><button type="button" class="btn small" data-print="comp">Preview and print</button></span>
       </div>
+    </div>
+    <div class="subtabs comptabs panel" role="tablist" aria-label="Computation sheets" id="compTabs" style="padding:8px">
+      <button type="button" data-ct="all" aria-selected="true">All</button>
+      <button type="button" data-ct="mat" aria-selected="false">Materials</button>
+      <button type="button" data-ct="lab" aria-selected="false">Labor</button>
+      <button type="button" data-ct="eq" aria-selected="false">Equipment</button>
+      <button type="button" data-ct="uc" aria-selected="false">Unit costs</button>
+      <button type="button" data-ct="pert" aria-selected="false">Schedule (3-point)</button>
+      <button type="button" data-ct="units" aria-selected="false">Units and conversions</button>
     </div>
     <div id="compBody"></div>
     <div style="display:none"><table id="compTable"></table></div>
@@ -6896,7 +7020,7 @@ if(ui.start) startOpen();
 </script>
 <script>
 /* r26.1: patch notes for every version (embedded, works offline) */
-const PATCH_NOTES = [["2.6.1", "1 Dec 2026", ["Fix: the app could open to an empty screen on some phones after updating. Damaged saved data is repaired when the app opens, a work with a problem is skipped with a warning, and if the app still cannot start it shows a recovery screen (backup, fresh project, reset)", "The update message now waits for the new version before reloading"]], ["2.6.0", "1 Dec 2026", ["New Computations window (under Pricing): every material, labor and equipment line of every work, shown per unit of work like a DPWH DUPA", "Edit any preset: material and equipment quantity per unit of work, crew (foreman, skilled, laborers) and output per day; quantities, costs and the schedule follow. ↺ goes back to the preset", "My standard: keep your own factors on this device for every project, or change them for this project only; works not in the project show their presets on the sample house", "Computations prints with Preview and print on A4 or 8.5 × 13"]], ["2.5.0", "1 Dec 2026", ["Quantity calculator for any material you add: pieces to cover an area (decorative blocks, tiles, boards with joint size), pieces along a length (moldings, pipes), coverage over an area (paint, sealer, adhesive with coats), fill a volume (mortar, grout, gravel) or per item", "Type the area or length as a number or a formula such as 12 × 3 − 2.1; set waste %, the sold unit (box, gallon, bundle) and how much one holds, and the app rounds up to whole sold units", "Save to my materials: keep a new material with its unit, price and sizes on this device and add it to any project"]], ["2.4.0", "30 Nov 2026", ["Print and preview every document: Summary, Bill of quantities, Bill of materials (with rebar cut list), DPWH pay items, Labor and equipment, Bar chart schedule (Gantt), S-curve and cash flow, Progress report, Progress billing and Material request", "Preview and print button in each of those windows; tick one or several documents and download them as one PDF on A4 or 8.5 × 13", "Close buttons are red", "Android back gesture (and the browser Back button) now goes back inside the app: closes the open panel, returns to the previous step or window; the installed app asks once before closing"]], ["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
+const PATCH_NOTES = [["2.7.0", "1 Dec 2026", ["Computations window now has sheets: All, Materials, Labor, Equipment, Unit costs (per pay item with markups), Schedule (3-point) and Units and conversions", "Schedule by three-point estimate (PERT): optimistic, most likely and pessimistic days per activity, expected Te = (O + 4M + P) ÷ 6 and σ = (P − O) ÷ 6, with 50%, 84% or 98% days; tick Use to put them into the schedule", "Mini calculator on every screen (bottom bar on phones): type or tap, then Insert into field puts the result into the box you used last", "Builder mode: drag and drop footings, columns, beams, walls, rooms, doors, windows and MEPFS points on a grid, floor by floor, for a ballpark cost priced from your own rates", "Welcome screen with profiles on this device (name, role, school or firm, photo): it greets you and fills Prepared by and the letterhead; no password", "Smoother transitions for windows, pop-ups, steps and scrolling"]], ["2.6.1", "1 Dec 2026", ["Fix: the app could open to an empty screen on some phones after updating. Damaged saved data is repaired when the app opens, a work with a problem is skipped with a warning, and if the app still cannot start it shows a recovery screen (backup, fresh project, reset)", "The update message now waits for the new version before reloading"]], ["2.6.0", "1 Dec 2026", ["New Computations window (under Pricing): every material, labor and equipment line of every work, shown per unit of work like a DPWH DUPA", "Edit any preset: material and equipment quantity per unit of work, crew (foreman, skilled, laborers) and output per day; quantities, costs and the schedule follow. ↺ goes back to the preset", "My standard: keep your own factors on this device for every project, or change them for this project only; works not in the project show their presets on the sample house", "Computations prints with Preview and print on A4 or 8.5 × 13"]], ["2.5.0", "1 Dec 2026", ["Quantity calculator for any material you add: pieces to cover an area (decorative blocks, tiles, boards with joint size), pieces along a length (moldings, pipes), coverage over an area (paint, sealer, adhesive with coats), fill a volume (mortar, grout, gravel) or per item", "Type the area or length as a number or a formula such as 12 × 3 − 2.1; set waste %, the sold unit (box, gallon, bundle) and how much one holds, and the app rounds up to whole sold units", "Save to my materials: keep a new material with its unit, price and sizes on this device and add it to any project"]], ["2.4.0", "30 Nov 2026", ["Print and preview every document: Summary, Bill of quantities, Bill of materials (with rebar cut list), DPWH pay items, Labor and equipment, Bar chart schedule (Gantt), S-curve and cash flow, Progress report, Progress billing and Material request", "Preview and print button in each of those windows; tick one or several documents and download them as one PDF on A4 or 8.5 × 13", "Close buttons are red", "Android back gesture (and the browser Back button) now goes back inside the app: closes the open panel, returns to the previous step or window; the installed app asks once before closing"]], ["2.3.0", "30 Nov 2026", ["Preview button before export: see every page of the PDF exactly as it will print, then download the PDF or Excel from the preview", "Paper size for all exports: A4 (210 × 297 mm) or 8.5 × 13 in (Folio); tables, margins, fonts and signatures fit the paper you choose, and Excel sheets print on the same paper fitted to the page width", "Your paper choice is remembered on this device"]], ["2.2.0", "30 Nov 2026", ["One screen: step by step and expert view are merged. The sidebar lists every step by phase; each work shows its picture, its inputs and a folded cost breakdown", "Settings button in the header; Project setup keeps all settings", "Locked plans show a blurred preview of the real window with See plans", "New prices: Basic ₱49 a month, ₱199 a semester, ₱299 a year; Pro ₱149 a month, ₱999 a year; Pro Max ₱299 a month, ₱2,499 a year; group discounts. No lifetime plans", "Editable unit prices move to Basic; Extract from photo moves to Pro; Free saves up to 2 projects and marks its PDF Free version"]], ["2.1.1", "30 Nov 2026", ["Patch notes button beside Check for updates: every version's changes in one list, newest first"]], ["2.1.0", "30 Nov 2026", ["Extract from photo, per scope: footings, wall footings, columns, beams, slabs and doors/windows read their schedule from a camera photo or a screenshot (paste works too)", "You review every value beside the picture before Apply (replace or add rows); Undo works. Read on your device; the reader downloads once (needs internet the first time)"]], ["2.0.0", "30 Nov 2026", ["Track awarded projects: set each project's status (Estimate, Awarded, Ongoing, Completed); the Projects list shows % complete, planned % and SPI", "Site update forms (Pro Max): send a form file to your site engineer or foreman; they fill in % complete and comments in their own app (no license needed) and send back an update you preview and merge (Undo works)", "Site updates log in the progress tracker"]], ["1.9.0", "30 Nov 2026", ["Schedule and progress in one window: the progress tracker now sits under the bar chart and S-curve", "Interactive bar chart: click a bar for dates, duration, owner, status, % complete and comments; on a computer drag a bar to move it or drag its end to change the duration (Undo works)", "Critical path, saved baseline, today line and status colours (not started, in progress, delayed, done)", "S-curve: click a week or month to add a note or a status date"]], ["1.8.0", "30 Nov 2026", ["New plan, Pro Max: Team cowork, the progress tracker and progress billing move up from Pro (everything stays unlocked during the free beta)", "Group licenses for teams and firms: one named key per member, shown with the group name and seat"]], ["1.7.5", "30 Nov 2026", ["MEPFS done properly: list the rooms once (Project setup or the Rooms step) and each MEPFS work suggests its counts: lights, outlets, circuits, fixtures, aircon sizes, detectors, cameras, septic and drains", "Electrical: circuits, connected and demand load (PEC), main breaker and feeder size, dedicated outlets, grounding and service entrance", "Plumbing: fixture units and pipe sizes (NPC), optional pipe runs from fixtures and risers", "Fire protection: sprinklers from floor area by hazard; storm drainage: downspouts from roof area", "Testing and commissioning labor and MEPFS equipment days (PPR fusion machine, threader, vacuum pump, megger, test pump)"]], ["1.7.0", "30 Nov 2026", ["Step by step now runs in six phases: Project, Structure, Architectural, MEPFS, Pricing, Outputs (new Pricing step for overhead, profit and VAT)", "Sidebar grouped the same way: Estimate, Pricing, Outputs, After award", "Yellow now marks only the values you changed; each work's assumptions are folded under Defaults", "Autosave for saved projects (Settings → Autosave) and a reminder to download a backup file", "Install app button in the header and on the start screen"]], ["1.6.2", "30 Nov 2026", ["Updates now always download the newest files"]], ["1.6.1", "30 Nov 2026", ["Settings → Install as an app: run Building Estimator in its own window on your desktop or phone, offline"]], ["1.6.0", "30 Nov 2026", ["Team cowork: send each discipline their part as a file; they fill in their works and send it back; you preview and merge (undo works)", "Team list with disciplines (architectural, structural, electrical, mechanical, plumbing) that pre-ticks their works", "Settings → Credits and thanks, honoring Arch. Vicheecko Ortega as top beta tester"]], ["1.5.0", "30 Nov 2026", ["Undo and redo buttons in the header for every change (Ctrl+Z, Ctrl+Y)", "Typing in one field counts as one step; up to 80 steps back", "History starts fresh when you open or start another project"]], ["1.4.0", "30 Nov 2026", ["Breakdown: edit one row at a time with ✎, then ✓ to keep or ✕ to cancel (beside + and −)", "Status boxes: click any box to choose what it shows (direct cost, cost per m², duration, labor, VAT, items to price, cement, CHB and more)", "Contract price box opens the Summary breakdown", "Building picture: railings on stairs, stairwells and roof deck; no truss lines on a roof deck; partial roof sized by % in Project details"]], ["1.3.1", "30 Nov 2026", ["Roof option in Project details: pitched roof, concrete roof deck, or roof deck with a roofed stair; the building picture follows it", "The building picture fades parts of work that are not in your project", "Hints say what to tick so the estimate matches the roof you chose"]], ["1.3.0", "30 Nov 2026", ["The total shows “Incomplete” until every line has a price; Excel and PDF are marked DRAFT until then", "Step by step: progress counts only fully priced parts; Remove moved off the bottom bar, with Undo", "Phones: one-bar header, bottom tabs in expert view, one-column inputs, totals pinned above Back / Next, number keypad", "First visit is labeled “Sample house (demo)”"]], ["1.2.1", "29 Nov 2026", ["Settings: Check for updates button"]], ["1.2.0", "29 Nov 2026", ["Professional fee proposal for architects and engineers (Pro)", "Firm logo on PDF and Excel letterheads"]], ["1.1.1", "29 Nov 2026", ["The building picture shows every floor; number of floors in Project details", "Compact phone layout for step by step"]], ["1.1.0", "29 Nov 2026", ["Start screen and step-by-step mode with diagrams and progress", "Plain-language labels, tooltips, highlighted missing inputs, search and specialty works", "Free beta until 31 Jan 2027: all features unlocked; Give feedback button in Settings"]], ["1.0.0", "27 Nov 2026", ["First standalone release: installable, works offline, offline-checked license keys", "Estimate with breakdown, bill of quantities, bill of materials, schedule, and Excel / PDF reports", "Monthly and annual Basic and Pro plans, paid by GCash"]]];
 (function(){
   const cur = (window.EST_RELEASE && window.EST_RELEASE.version) || PATCH_NOTES[0][0];
   const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -7126,9 +7250,9 @@ body.navmini .navsteps ol,body.navmini .navsteps .nsc{display:none}
       ${lockTxt ? `<p class="hint">${lockTxt}.</p>` : ""}
       ${Object.keys(S.pay||{}).length ? `<p class="hint" style="margin:2px 0 6px">Pay items: ${Object.entries(S.pay).map(([t,q]) => `${esc(PAYU[t] ? PAYU[t].no + " " + PAYU[t].d : t)} <b>${fx(q)} ${esc(PU(t))}</b>`).join(" · ")}</p>` : `<p class="hint">This work has no pay item quantity, so materials and equipment are shown as totals. Labor crews and outputs can still be edited.</p>`}
       ${q.length ? `<details class="cq"><summary class="hint" style="margin:0">Quantities from your inputs (${q.length})</summary><ul>${q.map(r => `<li>${esc(r[0])}: <b>${fx(r[1], r[3])}</b> ${esc(r[2]||"")}</li>`).join("")}</ul></details>` : ""}
-      ${S.mat.length ? `<h4>Materials</h4><div class="tablewrap"><table><thead><tr><th>Material</th><th class="n">Per pay unit (incl. waste)</th><th class="n">Quantity</th><th>Unit</th><th class="n">Unit cost (₱)</th><th class="n">Amount (₱)</th><th></th></tr></thead><tbody>${S.mat.map(mrow).join("")}</tbody></table></div>` : ""}
-      ${S.act.length ? `<h4>Labor</h4><div class="tablewrap"><table><thead><tr><th>Activity</th><th class="n">Quantity</th><th class="n">Foreman</th><th class="n">Skilled</th><th class="n">Laborers</th><th class="n">Output per day</th><th class="n">Man-hours per unit</th><th class="n">Days</th><th class="n">Amount (₱)</th><th></th></tr></thead><tbody>${S.act.map(lrow).join("")}</tbody></table></div>` : ""}
-      ${S.eq.length ? `<h4>Equipment</h4><div class="tablewrap"><table><thead><tr><th>Equipment</th><th class="n">Per pay unit</th><th class="n">Quantity</th><th>Unit</th><th class="n">Rate (₱)</th><th class="n">Amount (₱)</th><th></th></tr></thead><tbody>${S.eq.map(erow).join("")}</tbody></table></div>` : ""}
+      ${S.mat.length ? `<div class="csec cm"><h4>Materials</h4><div class="tablewrap"><table><thead><tr><th>Material</th><th class="n">Per pay unit (incl. waste)</th><th class="n">Quantity</th><th>Unit</th><th class="n">Unit cost (₱)</th><th class="n">Amount (₱)</th><th></th></tr></thead><tbody>${S.mat.map(mrow).join("")}</tbody></table></div></div>` : ""}
+      ${S.act.length ? `<div class="csec cl"><h4>Labor</h4><div class="tablewrap"><table><thead><tr><th>Activity</th><th class="n">Quantity</th><th class="n">Foreman</th><th class="n">Skilled</th><th class="n">Laborers</th><th class="n">Output per day</th><th class="n">Man-hours per unit</th><th class="n">Days</th><th class="n">Amount (₱)</th><th></th></tr></thead><tbody>${S.act.map(lrow).join("")}</tbody></table></div></div>` : ""}
+      ${S.eq.length ? `<div class="csec ce"><h4>Equipment</h4><div class="tablewrap"><table><thead><tr><th>Equipment</th><th class="n">Per pay unit</th><th class="n">Quantity</th><th>Unit</th><th class="n">Rate (₱)</th><th class="n">Amount (₱)</th><th></th></tr></thead><tbody>${S.eq.map(erow).join("")}</tbody></table></div></div>` : ""}
       ${cu ? "" : `<div class="acts">${sample ? "" : `<button type="button" class="btn small" data-csave="${sid}" title="Copy this work's project changes into My standard">Save this work's changes as my standard</button>`}<button type="button" class="btn small" data-cresetall="${sid}"${sample?' data-smp="1"':""}>Reset this work to the presets</button></div>`}
     </div>`;
   }
@@ -7156,8 +7280,115 @@ body.navmini .navsteps ol,body.navmini .navsteps .nsc{display:none}
     let list = [], sample = false;
     if(sel.value==="all") list = on;
     else { const S = on.find(x => x.id===sel.value); if(S) list = [S]; else { sample = true; const R = sampleR(); list = R ? R.scopes.filter(x => x.id===sel.value) : []; } }
+    const tab = state.compTab || "all";
+    document.querySelectorAll("#compTabs [data-ct]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.ct===tab)));
+    sel.closest("label").hidden = (tab==="pert" || tab==="units" || tab==="uc");
+    body.dataset.show = tab;
+    if(tab==="uc"){ body.innerHTML = unitCosts(last.r); return; }
+    if(tab==="pert"){ body.innerHTML = pertHTML(last.r); return; }
+    if(tab==="units"){ body.innerHTML = unitsHTML(); unitsCalc(); return; }
     body.innerHTML = list.length ? list.map(S => work(S, sample)).join("") : `<div class="panel"><p class="hint">No works in this project yet. Pick one under “Not in this project” to see its presets.</p></div>`;
   }
+  /* ---- Unit costs: per pay item, direct cost split and unit price with markups (Annex C style) ---- */
+  function unitCosts(r){
+    const split = {};
+    for(const S of r.scopes){
+      const add = (t,k,a) => { const o = split[t] = split[t] || {m:0,l:0,e:0}; o[k] += a||0; };
+      S.mat.forEach(x => add(x.tag,"m",x.a)); S.act.forEach(x => add(x.tag,"l",x.a)); S.eq.forEach(x => add(x.tag==="MINOR" ? (Object.keys(S.pay)[0]||x.tag) : x.tag,"e",x.a));
+      S.quo.forEach(x => { add(x.tag,"m",x.a*(1-x.ls/100)); add(x.tag,"l",x.a*x.ls/100); });
+    }
+    const f = r.factor || 1, rows = (r.payRows||[]).filter(p => p.tag!=="GR" && p.tag!=="MOB" && p.a>0);
+    const tr = p => { const o = split[p.tag] || {m:0,l:0,e:0}, q = p.q || 0, dc = o.m + o.l + o.e || p.a;
+      return `<tr><td>${esc(p.no)}</td><td>${esc(p.d)}</td><td class="n">${fx(q)}</td><td>${esc(p.u)}</td><td class="n">${fx(o.m)}</td><td class="n">${fx(o.l)}</td><td class="n">${fx(o.e)}</td><td class="n">${fx(dc)}</td><td class="n">${q>0?fx(dc/q):"—"}</td><td class="n">${q>0?fx(dc*f/q):"—"}</td><td class="n">${fx(dc*f)}</td></tr>`; };
+    return `<div class="panel compw"><h3>Unit costs per pay item</h3>
+      <p class="hint">Direct cost = materials + labor + equipment (from the works). Unit price = direct cost per unit × ${fx(f,4)} (overhead ${fx(r.ocmP,1)}%, profit ${fx(r.cpP,1)}%, VAT ${fx(r.vatP,0)}%; change them in the Pricing step or Project setup).</p>
+      <div class="tablewrap"><table><thead><tr><th>Item</th><th>Description</th><th class="n">Quantity</th><th>Unit</th><th class="n">Materials (₱)</th><th class="n">Labor (₱)</th><th class="n">Equipment (₱)</th><th class="n">Direct cost (₱)</th><th class="n">Direct cost per unit (₱)</th><th class="n">Unit price (₱)</th><th class="n">Amount (₱)</th></tr></thead>
+      <tbody>${rows.map(tr).join("")}</tbody></table></div></div>`;
+  }
+  /* ---- Schedule, 3-point (PERT): expected = (O + 4M + P) / 6, standard deviation = (P − O) / 6 ---- */
+  const Z = {"50":0, "84":1, "98":2};
+  function pertOf(id){ return ((state.sched||{}).pert||{})[id] || {}; }
+  function pertHTML(r){
+    const s = r.sched; if(!s) return `<div class="panel"><p class="hint">The schedule is in Pro.</p></div>`;
+    const tasks = s.tasks.filter(t => !["mob","demob","gr"].includes(t.id) && t.dur>0), conf = (state.sched && state.sched.pconf) || "50", z = Z[conf] || 0;
+    let sumTe = 0, sumVar = 0;
+    const row = t => { const p = pertOf(t.id), o = +p.o||0, m = +p.m||0, pe = +p.p||0, ok = o>0 && m>0 && pe>0 && o<=m && m<=pe;
+      const te = ok ? (o + 4*m + pe)/6 : null, sd = ok ? (pe - o)/6 : null, use = ok ? Math.max(1, Math.ceil(te + z*sd - 1e-9)) : null;
+      if(t.crit){ sumTe += ok ? te : t.dur; sumVar += ok ? sd*sd : 0; }
+      const ni = (k,v,ph) => `<input type="number" min="0" step="0.5" class="cin" data-pert="${esc(t.id)}" data-pk="${k}" value="${v||""}" placeholder="${ph}" aria-label="${esc(t.name)}, ${k==="o"?"optimistic":k==="m"?"most likely":"pessimistic"} days">`;
+      const bad = (o||m||pe) && !ok ? `<span class="src" style="color:var(--warn)">Need O ≤ M ≤ P, all above 0</span>` : "";
+      const applied = p.on && ok;
+      return `<tr class="${t.crit?"crit":""}"><td>${esc(t.name)}${t.crit?' <span class="tag">critical</span>':""}${bad}</td><td class="n">${t.dur}${t.manual?" ✎":""}</td>
+        <td class="n">${ni("o",p.o,Math.max(1,Math.round(t.dur*0.8)))}</td><td class="n">${ni("m",p.m,t.dur)}</td><td class="n">${ni("p",p.p,Math.round(t.dur*1.5))}</td>
+        <td class="n">${te!=null?fx(te,2):"—"}</td><td class="n">${sd!=null?fx(sd,2):"—"}</td><td class="n">${use!=null?use:"—"}</td>
+        <td><label class="qchk" style="display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" data-puse="${esc(t.id)}"${applied?" checked":""}${ok?"":" disabled"}> Use</label></td></tr>`; };
+    const body = tasks.map(row).join(""), sdP = Math.sqrt(sumVar);
+    return `<div class="panel compw pert"><h3>Schedule by three-point estimate (PERT)</h3>
+      <p class="hint">For each activity type the <b>optimistic</b> (O), <b>most likely</b> (M) and <b>pessimistic</b> (P) work days. Expected duration <b>Te = (O + 4M + P) ÷ 6</b>; standard deviation <b>σ = (P − O) ÷ 6</b>. Tick <b>Use</b> to put the days into the schedule (as a by-hand duration; the bar chart shows ✎). Placeholders suggest 0.8×, 1× and 1.5× the calculated days.</p>
+      <div class="compbar"><label for="pConf">Days to use<select id="pConf"><option value="50"${conf==="50"?" selected":""}>Expected, Te (50% chance to finish within)</option><option value="84"${conf==="84"?" selected":""}>Te + 1σ (about 84%)</option><option value="98"${conf==="98"?" selected":""}>Te + 2σ (about 98%)</option></select></label>
+        <button type="button" class="btn small" id="pFill">Fill empty rows from the calculated days</button><button type="button" class="btn small" id="pClear">Clear all</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Activity</th><th class="n">Days now</th><th class="n">Optimistic O</th><th class="n">Most likely M</th><th class="n">Pessimistic P</th><th class="n">Expected Te</th><th class="n">σ</th><th class="n">Days to use</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
+      <p class="hint" style="margin-top:8px">Critical path: about <b>${fx(sumTe,1)}</b> work days expected${sdP>0?`, σ ≈ <b>${fx(sdP,1)}</b> days; about 84% chance within ${fx(sumTe+sdP,1)} and 98% within ${fx(sumTe+2*sdP,1)} work days`:""}. The schedule now runs <b>${s.workDays}</b> work days (${s.calDays} calendar days).</p></div>`;
+  }
+  function pertApply(){
+    const sm = state.sched = state.sched || {}, P = sm.pert || {}, z = Z[sm.pconf||"50"] || 0; sm.man = sm.man || {};
+    for(const [id,p] of Object.entries(P)){ const o = +p.o||0, m = +p.m||0, pe = +p.p||0, ok = o>0 && m>0 && pe>0 && o<=m && m<=pe;
+      if(p.on && ok){ sm.man[id] = {...(sm.man[id]||{}), dur:Math.max(1, Math.ceil((o+4*m+pe)/6 + z*(pe-o)/6 - 1e-9)), pert:1}; }
+      else if(sm.man[id] && sm.man[id].pert){ delete sm.man[id].dur; delete sm.man[id].pert; if(!Object.keys(sm.man[id]).length) delete sm.man[id]; } }
+  }
+  /* ---- Units and conversions ---- */
+  const UNITS = {
+    Length:{m:1, mm:0.001, cm:0.01, km:1000, in:0.0254, ft:0.3048, yd:0.9144},
+    Area:{"m²":1, "cm²":1e-4, "ft²":0.09290304, "in²":0.00064516, "yd²":0.83612736, ha:10000},
+    Volume:{"m³":1, L:0.001, "ft³":0.0283168466, "yd³":0.764554858, gal:0.003785411784, "bd ft":0.002359737},
+    Weight:{kg:1, g:0.001, t:1000, lb:0.45359237}};
+  function unitsHTML(){
+    const sel = (id,g,v) => `<select id="${id}">${Object.keys(UNITS[g]).map(u => `<option${u===v?" selected":""}>${u}</option>`).join("")}</select>`;
+    const conv = (g,a,b) => `<div class="panel"><h4 style="margin:0 0 6px">${g}</h4><div class="row2"><label>Value<input type="text" inputmode="decimal" id="uv_${g}" value="1"></label><label>From${sel("uf_"+g,g,a)}</label><label>To${sel("ut_"+g,g,b)}</label></div><output id="uo_${g}"></output></div>`;
+    return `<div class="panel"><h3>Units and conversions</h3><p class="hint">Quick conversions and the rules of thumb the app uses. Values accept formulas like 12 × 3. The calculator button (bottom right) works on every screen.</p></div>
+    <div class="uconv">${conv("Length","ft","m")}${conv("Area","ft²","m²")}${conv("Volume","bd ft","m³")}${conv("Weight","lb","kg")}
+      <div class="panel"><h4 style="margin:0 0 6px">Rebar weight</h4><div class="row2"><label>Diameter (mm)<input type="text" inputmode="decimal" id="ur_d" value="12"></label><label>Length (m)<input type="text" inputmode="decimal" id="ur_l" value="6"></label><label>Pieces<input type="text" inputmode="decimal" id="ur_n" value="1"></label></div><output id="ur_o"></output><p class="hint" style="margin:4px 0 0">kg per m = d² ÷ 162 (steel at 7,850 kg/m³)</p></div>
+      <div class="panel"><h4 style="margin:0 0 6px">Lumber, board feet</h4><div class="row2"><label>Thickness (in)<input type="text" inputmode="decimal" id="ub_t" value="2"></label><label>Width (in)<input type="text" inputmode="decimal" id="ub_w" value="4"></label><label>Length (ft)<input type="text" inputmode="decimal" id="ub_l" value="10"></label><label>Pieces<input type="text" inputmode="decimal" id="ub_n" value="1"></label></div><output id="ub_o"></output><p class="hint" style="margin:4px 0 0">bd ft = T × W × L ÷ 12</p></div>
+      <div class="panel"><h4 style="margin:0 0 6px">Concrete mix (per m³)</h4><div class="row2"><label>Volume (m³)<input type="text" inputmode="decimal" id="uc_v" value="1"></label><label>Class<select id="uc_c">${Object.entries(MIX).map(([k,m]) => `<option value="${k}"${k==="A"?" selected":""}>${esc(m.label)}</option>`).join("")}</select></label></div><output id="uc_o"></output><p class="hint" style="margin:4px 0 0">40 kg cement bags, sand and gravel in m³, before waste</p></div>
+      <div class="panel"><h4 style="margin:0 0 6px">Pieces over an area</h4><div class="row2"><label>Area (m²)<input type="text" inputmode="decimal" id="up_a" value="10"></label><label>Piece L (m)<input type="text" inputmode="decimal" id="up_l" value="0.40"></label><label>Piece W (m)<input type="text" inputmode="decimal" id="up_w" value="0.20"></label><label>Joint (mm)<input type="text" inputmode="decimal" id="up_j" value="10"></label></div><output id="up_o"></output><p class="hint" style="margin:4px 0 0">pcs = area ÷ ((L + joint) × (W + joint)); CHB 400 × 200 with 10 mm joint ≈ 11.3 pcs/m², 12.5 to 13 with breakage</p></div>
+    </div>
+    <div class="panel"><h4 style="margin:0 0 6px">Recommended units</h4><div class="tablewrap"><table><thead><tr><th>Material type</th><th>Estimate in</th><th>Buy in</th><th>How to get it</th></tr></thead><tbody>
+      <tr><td>Blocks, tiles, boards, panels</td><td>m² of surface</td><td>pc, box</td><td>Pieces to cover an area (+ joint, + 5% waste)</td></tr>
+      <tr><td>Paint, sealer, primer, adhesive</td><td>m² × coats</td><td>L, gal (4 L), pail (16 L)</td><td>Coverage over an area (label: m² per L)</td></tr>
+      <tr><td>Cement, sand, gravel</td><td>m³ of concrete or mortar</td><td>bag (40 kg), m³</td><td>Fill a volume (bags per m³ by mix)</td></tr>
+      <tr><td>Rebar, steel sections</td><td>kg or m</td><td>pc (6 m, 7.5 m, 9 m, 12 m)</td><td>Pieces along a length (+ lap)</td></tr>
+      <tr><td>Lumber</td><td>bd ft</td><td>pc</td><td>Board feet formula, per piece</td></tr>
+      <tr><td>Pipes, conduits, wires, moldings</td><td>m of run</td><td>pc (3 m), roll (150 m)</td><td>Pieces along a length</td></tr>
+      <tr><td>Fixtures, devices, hardware</td><td>pc, set</td><td>pc, set</td><td>Per item (count × quantity each)</td></tr>
+    </tbody></table></div></div>`;
+  }
+  function unitsCalc(){
+    const v = id => { const el = $(id); const n = el ? qexpr(el.value) : 0; return isNaN(n) ? 0 : n; }, out = (id,t) => { const o = $(id); if(o) o.textContent = t; };
+    for(const g of Object.keys(UNITS)){ const a = $("uf_"+g), b = $("ut_"+g); if(!a) continue; const x = v("uv_"+g) * UNITS[g][a.value] / UNITS[g][b.value]; out("uo_"+g, `= ${fqc(x,6)} ${b.value}`); }
+    const d = v("ur_d"), kgm = d*d/162; out("ur_o", `${fqc(kgm,3)} kg/m × ${fqc(v("ur_l"))} m × ${fqc(v("ur_n"))} = ${fqc(kgm*v("ur_l")*v("ur_n"),2)} kg`);
+    const bf = v("ub_t")*v("ub_w")*v("ub_l")/12; out("ub_o", `${fqc(bf,2)} bd ft each · ${fqc(bf*v("ub_n"),2)} bd ft total`);
+    const m = MIX[($("uc_c")||{}).value] || MIX.A, cv = v("uc_v"); out("uc_o", `${fqc(cv*m.c,2)} bags cement · ${fqc(cv*m.s,3)} m³ sand · ${fqc(cv*m.g,3)} m³ gravel`);
+    const j = v("up_j")/1000, pa = (v("up_l")+j)*(v("up_w")+j); out("up_o", pa>0 ? `${fqc(1/pa,2)} pcs/m² · ${fqc(v("up_a")/pa,1)} pcs (${Math.ceil(v("up_a")/pa*1.05 - 1e-9)} with 5% waste)` : "—");
+  }
+  $("compTabs").addEventListener("click", e => { const b = e.target.closest("[data-ct]"); if(!b) return; state.compTab = b.dataset.ct; render(); save(); });
+  $("compBody").addEventListener("input", e => { if(state.compTab==="units") unitsCalc(); });
+  $("compBody").addEventListener("change", e => {
+    const el = e.target;
+    if(el.dataset && el.dataset.pert){ const sm = state.sched = state.sched || {}, P = sm.pert = sm.pert || {}, x = P[el.dataset.pert] = P[el.dataset.pert] || {};
+      if(el.value==="") delete x[el.dataset.pk]; else x[el.dataset.pk] = Math.max(0, +el.value || 0);
+      if(!Object.keys(x).filter(k => k!=="on").length) delete P[el.dataset.pert];
+      pertApply(); calc(); render(); const f = document.querySelector(`[data-pert="${CSS.escape(el.dataset.pert)}"][data-pk="${el.dataset.pk}"]`); if(f) f.focus(); return; }
+    if(el.dataset && el.dataset.puse){ const sm = state.sched = state.sched || {}, P = sm.pert = sm.pert || {}; (P[el.dataset.puse] = P[el.dataset.puse] || {}).on = el.checked; pertApply(); calc(); render(); histMsg(el.checked ? "Schedule uses the 3-point days · Ctrl+Z to undo" : "Back to the calculated days"); return; }
+    if(el.id==="pConf"){ state.sched = state.sched || {}; state.sched.pconf = el.value; pertApply(); calc(); render(); return; }
+  });
+  $("compBody").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.id==="pFill"){ const sm = state.sched = state.sched || {}, P = sm.pert = sm.pert || {};
+      for(const t of (last.r.sched ? last.r.sched.tasks : [])){ if(["mob","demob","gr"].includes(t.id) || !(t.dur>0)) continue; const x = P[t.id] = P[t.id] || {};
+        if(!x.m){ x.m = t.dur; x.o = x.o || Math.max(1, Math.round(t.dur*0.8)); x.p = x.p || Math.max(x.m, Math.round(t.dur*1.5)); } }
+      pertApply(); calc(); render(); histMsg("Filled from the calculated days; edit O, M and P, then tick Use"); return; }
+    if(b.id==="pClear"){ if(!confirm("Clear all three-point values and go back to the calculated days?")) return; const sm = state.sched || {}; sm.pert = {}; pertApply(); calc(); render(); return; }
+  });
   window.compRender = render;
   window.compOnCalc = r => { const t = $("compTable"); if(t) t.innerHTML = printTable(r.scopes);
     let f = $("brokenFlag"); const b = r.broken || [];
@@ -7199,6 +7430,296 @@ body.navmini .navsteps ol,body.navmini .navsteps .nsc{display:none}
   { const _sw = showWin; showWin = function(w){ _sw(w); if(state.win==="comp") render(); }; }
   if(state.win==="comp") render();
   if(last) compOnCalc(last.r);
+})();
+</script>
+<script>
+/* ======================= r32: MINI CALCULATOR =======================
+   Floating button on every screen. Type or tap an expression; Insert puts the result into the number box you used last. */
+(function(){
+  const b = document.createElement("button"); b.type = "button"; b.id = "mcBtn"; b.title = "Calculator"; b.setAttribute("aria-label","Open the calculator"); b.setAttribute("aria-expanded","false");
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M15.5 16h1"/></svg>';
+  const p = document.createElement("div"); p.id = "mcPop"; p.hidden = true; p.setAttribute("role","dialog"); p.setAttribute("aria-label","Calculator");
+  const K = ["C","(",")","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","⌫","="];
+  p.innerHTML = `<div class="mchead"><span>Calculator</span><button type="button" class="btn small closebtn" id="mcClose" aria-label="Close the calculator">Close</button></div>
+    <input class="mcexp" id="mcExp" inputmode="decimal" autocomplete="off" aria-label="Expression" placeholder="e.g. 12 × 3 − 2.1">
+    <div class="mcres" id="mcRes" aria-live="polite"></div>
+    <div class="mckeys">${K.map(k => `<button type="button" data-k="${k}" class="${"÷×−+()".includes(k)?"op":k==="="?"eq":""}">${k}</button>`).join("")}</div>
+    <div class="mcfoot"><button type="button" class="btn small" data-k="%">%</button><button type="button" class="btn small" data-k="x²">x²</button><button type="button" class="btn small" data-k="√">√</button>
+      <button type="button" class="btn small" id="mcIns" title="Put the result into the box you used last">Insert into field</button><button type="button" class="btn small" id="mcCopy">Copy</button></div>
+    <div class="mchist" id="mcHist"></div>`;
+  document.body.appendChild(b); document.body.appendChild(p);
+  let lastField = null, hist = [];
+  document.addEventListener("focusin", e => { const t = e.target; if(t && t.tagName==="INPUT" && !p.contains(t) && (t.type==="number" || t.inputMode==="decimal" || /^(text|)$/.test(t.type))) lastField = t; });
+  const ex = $("mcExp"), res = $("mcRes");
+  const evalx = () => { let t = ex.value.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)"); t = t.replace(/√\s*\(?([\d.]+)\)?/g, "Math.sqrt($1)");
+    if(/Math\.sqrt/.test(t)){ const safe = t.replace(/Math\.sqrt/g,""); if(!/^[0-9+\-*/().\s×x÷−,]*$/.test(safe)) return NaN;
+      try { const n = Function('"use strict";return (' + t.replace(/,/g,"").replace(/[×xX]/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-") + ')')(); return isFinite(n) ? n : NaN; } catch(e){ return NaN; } }
+    return qexpr(t); };
+  const show = () => { const n = evalx(); res.textContent = ex.value.trim()==="" ? "" : isNaN(n) ? "…" : "= " + (+n.toFixed(10)).toLocaleString("en-PH",{maximumFractionDigits:6}); return n; };
+  const open = v => { p.hidden = !v; b.setAttribute("aria-expanded", String(v)); if(v) setTimeout(() => ex.focus({preventScroll:true}), 30); };
+  b.addEventListener("click", () => open(p.hidden));
+  const bar = $("botBar"); if(bar){ const cb = document.createElement("button"); cb.type = "button"; cb.dataset.calc = "1"; cb.setAttribute("aria-label","Open the calculator");
+    cb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M15.5 16h1"/></svg><span>Calculator</span>';
+    cb.addEventListener("click", () => open(p.hidden)); bar.insertBefore(cb, bar.lastElementChild); }
+  $("mcClose").addEventListener("click", () => open(false));
+  document.addEventListener("keydown", e => { if(e.key==="Escape" && !p.hidden){ open(false); b.focus(); } });
+  ex.addEventListener("input", show);
+  ex.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); done(); } });
+  const done = () => { const n = show(); if(isNaN(n) || ex.value.trim()==="") return; hist.unshift(`${ex.value} = ${+n.toFixed(10)}`); hist = hist.slice(0,6);
+    $("mcHist").innerHTML = hist.map(h => `<div title="Use again">${esc(h)}</div>`).join(""); ex.value = String(+n.toFixed(10)); show(); };
+  p.addEventListener("click", e => { const k = e.target.closest("[data-k]"); const hd = e.target.closest("#mcHist div");
+    if(hd){ ex.value = hd.textContent.split(" = ")[1]; show(); return; }
+    if(!k) return; const v = k.dataset.k;
+    if(v==="C") ex.value = ""; else if(v==="⌫") ex.value = ex.value.slice(0,-1); else if(v==="=") return done();
+    else if(v==="x²"){ const n = show(); if(!isNaN(n)) ex.value = String(+(n*n).toFixed(10)); }
+    else if(v==="√") ex.value += "√("; else ex.value += v;
+    show(); });
+  $("mcCopy").addEventListener("click", async () => { const n = show(); if(isNaN(n)) return; try { await navigator.clipboard.writeText(String(+n.toFixed(10))); histMsg("Copied"); } catch(e){ histMsg("Copy is blocked here"); } });
+  $("mcIns").addEventListener("click", () => { const n = show(); if(isNaN(n)) return;
+    if(!lastField || !document.body.contains(lastField)){ histMsg("Tap a number box first, then Insert"); return; }
+    lastField.value = String(+n.toFixed(6)); lastField.dispatchEvent(new Event("input",{bubbles:true})); lastField.dispatchEvent(new Event("change",{bubbles:true}));
+    histMsg("Inserted " + lastField.value); });
+})();
+</script>
+<script>
+/* ======================= r32: BUILDER MODE (ballpark) =======================
+   state.build = {cell, w, h, ht, fl, floors:[{c:{"x,y":[codes]}}]}. Each part maps to a work and a quantity in that
+   work's unit; the rate is that work's cost per unit (direct cost × markup ÷ pay quantity) on the sample house with
+   this project's own prices, so no price is invented. MEPFS works priced per point / fixture / unit from the sample. */
+(function(){
+  const PARTS = [
+    {g:"Structure", k:"ftg", n:"Footing", i:"F", c:"#9e9e9e", t:"pt", sc:"ftg", hint:"pad 1.2 × 1.2 × 0.30 m", q:B => 1.2*1.2*0.3},
+    {g:"Structure", k:"col", n:"Column", i:"C", c:"#616161", t:"pt", sc:"col", hint:"0.30 × 0.30 m × floor height", q:B => 0.3*0.3*B.ht},
+    {g:"Structure", k:"beam", n:"Beam", i:"B", c:"#8d6e63", t:"ln", sc:"beam", hint:"0.25 × 0.40 m per square length", q:B => 0.25*0.4*B.cell},
+    {g:"Structure", k:"wftg", n:"Wall footing", i:"W", c:"#a1887f", t:"ln", sc:"wftg", hint:"0.60 × 0.25 m per square length (ground floor)", q:B => 0.6*0.25*B.cell},
+    {g:"Structure", k:"slab", n:"Floor slab", i:"S", c:"#90a4ae", t:"ar", sc:"__slab", hint:"slab on grade on the ground floor, 125 mm suspended slab above", q:B => B.cell*B.cell},
+    {g:"Structure", k:"stair", n:"Stair flight", i:"⇗", c:"#78909c", t:"pt", sc:"stair", hint:"one flight, as in the sample house", q:B => null},
+    {g:"Architectural", k:"wall", n:"Wall, finished", i:"▮", c:"#ef6c00", t:"ln", sc:"__wall", hint:"CHB × floor height, plastered and painted both faces", q:B => B.cell*B.ht},
+    {g:"Architectural", k:"dry", n:"Drywall partition", i:"▯", c:"#ffb74d", t:"ln", sc:"dry", hint:"per square length × floor height", q:B => B.cell*B.ht},
+    {g:"Architectural", k:"door", n:"Door", i:"D", c:"#6d4c41", t:"pt", sc:"dw", hint:"0.90 × 2.10 m", q:B => 0.9*2.1},
+    {g:"Architectural", k:"win", n:"Window", i:"▢", c:"#4fc3f7", t:"pt", sc:"dw", hint:"1.20 × 1.20 m", q:B => 1.44},
+    {g:"Architectural", k:"room", n:"Finished room", i:"R", c:"#aed581", t:"ar", sc:"__room", hint:"slab + floor finish + ceiling", q:B => B.cell*B.cell},
+    {g:"Architectural", k:"flr", n:"Floor finish", i:"▦", c:"#c5e1a5", t:"ar", sc:"flr", hint:"tiles and others", q:B => B.cell*B.cell},
+    {g:"Architectural", k:"ceil", n:"Ceiling", i:"⌒", c:"#e1bee7", t:"ar", sc:"ceil", hint:"per square", q:B => B.cell*B.cell},
+    {g:"Architectural", k:"roof", n:"Roof", i:"⌂", c:"#ef9a9a", t:"ar", sc:"roof", hint:"per square of plan area", q:B => B.cell*B.cell},
+    {g:"Architectural", k:"wp", n:"Waterproofing", i:"≈", c:"#80deea", t:"ar", sc:"wp", hint:"toilets, roof deck", q:B => B.cell*B.cell},
+    {g:"Architectural", k:"cab", n:"Cabinet", i:"▤", c:"#bcaaa4", t:"ln", sc:"cab", hint:"built-in, per square length", q:B => B.cell},
+    {g:"MEPFS", k:"light", n:"Light", i:"✶", c:"#fff176", t:"pt", sc:"elec", per:"pt", hint:"per point, wiring included"},
+    {g:"MEPFS", k:"outlet", n:"Outlet or switch", i:"⏚", c:"#ffe082", t:"pt", sc:"elec", per:"pt", hint:"per point, wiring included"},
+    {g:"MEPFS", k:"wc", n:"Toilet (WC)", i:"T", c:"#b3e5fc", t:"pt", sc:"plmb", per:"fx", hint:"per fixture, piping included"},
+    {g:"MEPFS", k:"lav", n:"Lavatory or sink", i:"L", c:"#81d4fa", t:"pt", sc:"plmb", per:"fx", hint:"per fixture, piping included"},
+    {g:"MEPFS", k:"ac", n:"Aircon unit", i:"A", c:"#80cbc4", t:"pt", sc:"mech", per:"ac", hint:"per unit, as in the sample"},
+    {g:"MEPFS", k:"fire", n:"Sprinkler or detector", i:"✱", c:"#ff8a65", t:"pt", sc:"fpro", per:"fp", hint:"per device"},
+    {g:"MEPFS", k:"cctv", n:"CCTV or data point", i:"◉", c:"#ce93d8", t:"pt", sc:"elv", per:"lv", hint:"per point"},
+    {g:"MEPFS", k:"septic", n:"Septic tank and drainage", i:"▣", c:"#a5d6a7", t:"pt", sc:"sdr", hint:"one set, as in the sample", q:B => null}
+  ];
+  const PBY = Object.fromEntries(PARTS.map(p => [p.k, p]));
+  const PTS = {pt:/^(lt|pin|ufo|sw\d|co\d|gfci|acu)/, fx:/^(wc|ur|lav|ksink|shw|bid|fd)/, ac:/^ac[WS]/, fp:/^(sprk|smk|heat|pull|bell)/, lv:/^(cam|dout|spk)/};
+  let tool = "wall", rates = null, rkey = "";
+  const B0 = () => ({cell:1, w:20, h:14, ht:3, fl:0, floors:[{c:{}}]});
+  const BS = () => { const b = state.build = state.build || B0(); if(!Array.isArray(b.floors) || !b.floors.length) b.floors = [{c:{}}]; b.fl = Math.min(Math.max(0, b.fl|0), b.floors.length-1); return b; };
+  /* cost per unit of each work on the sample house with this project's prices */
+  function getRates(){
+    const key = JSON.stringify([state.rates, state.rateEd, state.g, state.userRates, state.rateOff, state.useStd]);
+    if(rates && rkey===key) return rates;
+    const s = defaultState(); for(const d of SCOPES) s.scopes[d.id].on = true;
+    ["rates","rateEd","g","userRates","rateOff","useStd","eqEd"].forEach(k => { if(state[k]!==undefined) s[k] = JSON.parse(JSON.stringify(state[k])); });
+    let r = null; try { r = compute(s); } catch(e){ console.error(e); } finally { syncUserRates(last && last.st ? last.st : state); }
+    const out = {}, f = r ? r.factor : 1;
+    if(r) for(const S of r.scopes){
+      const nc = [...S.mat, ...S.eq].some(x => x.nc), tot = S.edc*f;
+      out[S.id] = {u:S.unit, per:S.payQty>0 ? tot/S.payQty : 0, tot, nc, name:S.name};
+      for(const [k,re] of Object.entries(PTS)){ const n = S.mat.filter(x => re.test(x.key||"")).reduce((a,x) => a + (x.u==="lot"?0:x.q), 0); if(n>0) out[S.id]["n_"+k] = n; }
+    }
+    rates = out; rkey = key; return out;
+  }
+  /* rate (₱ per part) and how it was worked out */
+  function partRate(p, B){
+    const R = getRates(), fl = B.fl;
+    const one = (sc, q) => { const x = R[sc]; return x ? {a:x.per*q, nc:x.nc, how:`${fqc(q,3)} ${x.u} × ₱${fx(x.per)} per ${x.u} (${x.name})`} : {a:0, nc:true, how:"not available"}; };
+    if(p.sc==="__wall"){ const q = p.q(B), a = one("chb",q), b = one("pl",2*q), c = one("paint",2*q); return {a:a.a+b.a+c.a, nc:a.nc||b.nc||c.nc, how:`CHB ${fqc(q,2)} m² + plaster and paint ${fqc(2*q,2)} m² each`}; }
+    if(p.sc==="__slab"){ const a2 = p.q(B); return fl===0 ? one("sog", a2) : one("slab", a2*0.125); }
+    if(p.sc==="__room"){ const a2 = p.q(B), s1 = fl===0 ? one("sog", a2) : one("slab", a2*0.125), s2 = one("flr", a2), s3 = one("ceil", a2); return {a:s1.a+s2.a+s3.a, nc:s1.nc||s2.nc||s3.nc, how:`slab + floor finish + ceiling, ${fqc(a2,2)} m² each`}; }
+    if(p.per){ const x = R[p.sc], n = x && x["n_"+p.per]; return x && n ? {a:x.tot/n, nc:x.nc, how:`${x.name} on the sample ₱${fx(x.tot)} ÷ ${fqc(n,0)} ${p.per==="pt"?"points":p.per==="fx"?"fixtures":p.per==="ac"?"units":"devices"}`} : {a:0, nc:true, how:"not in the sample"}; }
+    if(p.q(B)==null){ const x = R[p.sc]; return x ? {a:x.tot, nc:x.nc, how:`${x.name} as in the sample house`} : {a:0, nc:true, how:"not available"}; }
+    return one(p.sc, p.q(B));
+  }
+  function palette(){
+    let g0 = "", h = "";
+    for(const p of PARTS){ if(p.g!==g0){ h += `<h4>${p.g}</h4>`; g0 = p.g; }
+      h += `<button type="button" class="btool" draggable="true" data-bt="${p.k}" aria-pressed="${tool===p.k}" title="${esc(p.hint)}"><span class="bi" style="background:${p.c}">${p.i}</span>${esc(p.n)}</button>`; }
+    h += `<h4>Tools</h4><button type="button" class="btool" data-bt="erase" aria-pressed="${tool==="erase"}" title="Remove the parts in a square"><span class="bi" style="background:#eee">⌫</span>Eraser</button>`;
+    $("bPal").innerHTML = h;
+  }
+  function cellHTML(codes){
+    if(!codes || !codes.length) return "";
+    const ps = codes.map(k => PBY[k]).filter(Boolean), ar = ps.filter(p => p.t==="ar"), ln = ps.filter(p => p.t==="ln"), pt = ps.filter(p => p.t==="pt");
+    let h = ar.length ? `<span class="ar" style="background:${ar[ar.length-1].c}"></span>` : "";
+    if(ln.length) h += `<span class="ln" style="background:${ln[ln.length-1].c}"></span>`;
+    if(pt.length) h += `<span class="pt" style="background:${pt[pt.length-1].c}">${pt[pt.length-1].i}</span>`;
+    else if(ln.length) h += `<span style="position:relative;z-index:2;color:#fff">${ln[ln.length-1].i}</span>`;
+    if(ps.length > 1) h += `<span class="more">${ps.length}</span>`;
+    return h;
+  }
+  function grid(){
+    const B = BS(), F = B.floors[B.fl], g = $("bGrid"), px = Math.max(22, Math.min(40, Math.floor(36 / Math.sqrt(B.cell))));
+    g.style.gridTemplateColumns = `repeat(${B.w}, var(--bc))`; g.style.setProperty("--bc", px + "px");
+    let h = ""; for(let y=0; y<B.h; y++) for(let x=0; x<B.w; x++){ const c = F.c[x+","+y]; h += `<div class="bcell" role="gridcell" data-x="${x}" data-y="${y}" aria-label="Square ${x+1}, ${y+1}${c&&c.length?": "+c.map(k=>PBY[k]?PBY[k].n:k).join(", "):""}">${cellHTML(c)}</div>`; }
+    g.innerHTML = h;
+  }
+  function summary(){
+    const B = BS(), rows = {}; let total = 0, nc = false, area = 0;
+    B.floors.forEach((F, fi) => { const B2 = {...B, fl:fi};
+      for(const [xy, codes] of Object.entries(F.c)) for(const k of codes){ const p = PBY[k]; if(!p) continue;
+        const key = k + (p.sc==="__slab"||p.sc==="__room" ? (fi===0?"0":"u") : ""), o = rows[key] = rows[key] || {p, n:0, a:0, nc:false, how:"", fi};
+        const pr = partRate(p, B2); o.n++; o.a += pr.a; o.nc = o.nc || pr.nc; o.how = pr.how; total += pr.a; nc = nc || pr.nc; }
+      area += Object.values(F.c).filter(c => c.some(k => k==="slab"||k==="room")).length * B.cell*B.cell; });
+    const unitOf = p => p.t==="ar" ? "m²" : p.t==="ln" ? "m" : "pc", qtyOf = o => o.p.t==="pt" ? o.n : o.n*B.cell*(o.p.t==="ar"?B.cell:1);
+    const list = Object.values(rows).sort((a,b) => b.a - a.a);
+    $("bSum").innerHTML = list.length ? `<div class="tiles" style="margin-bottom:10px"><div class="tile main"><div class="k">Ballpark total${nc?' <span class="tag need">some prices missing</span>':""}</div><div class="v bbig">${peso(total)}</div><div class="s">incl. overhead, profit and VAT as set in this project</div></div>
+      <div class="tile"><div class="k">Floor area</div><div class="v">${fx(area)} m²</div><div class="s">squares with a slab or finished room</div></div>
+      <div class="tile"><div class="k">Cost per m²</div><div class="v">${area>0?peso(total/area):"—"}</div><div class="s">ballpark</div></div></div>
+      <div class="tablewrap"><table class="bsum"><thead><tr><th>Part</th><th class="n">Quantity</th><th>Unit</th><th class="n">Amount (₱)</th><th>How it is priced (per part)</th></tr></thead><tbody>
+      ${list.map(o => `<tr><td><span class="bi" style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:${o.p.c};color:#111;font-size:10px;margin-right:6px">${o.p.i}</span>${esc(o.p.n)}${o.p.sc==="__slab"||o.p.sc==="__room" ? (o.fi===0?" (ground)":" (upper floors)") : ""}${o.nc?' <span class="tag need">price missing</span>':""}</td><td class="n">${fx(qtyOf(o), o.p.t==="pt"?0:2)}</td><td>${unitOf(o.p)}</td><td class="n">${fx(o.a)}</td><td><span class="src" style="display:inline">${esc(o.how)}</span></td></tr>`).join("")}
+      <tr class="total"><td colspan="3">Ballpark total</td><td class="n">${fx(total)}</td><td></td></tr></tbody></table></div>
+      <p class="hint">Rates follow your prices: change unit costs in Rates or factors in Computations and the ballpark follows. Lines marked “price missing” have items the sample still needs a canvass for.</p>`
+      : `<p class="hint">Nothing placed yet. Start with a Finished room or Floor slab, then walls, columns, doors and fixtures.</p>`;
+  }
+  function render(){
+    const B = BS();
+    $("bFloor").innerHTML = B.floors.map((F,i) => `<option value="${i}"${i===B.fl?" selected":""}>${i===0?"Ground floor":`Floor ${i+1}`}</option>`).join("");
+    $("bCell").value = String(B.cell); $("bHt").value = B.ht; $("bW").value = B.w; $("bH").value = B.h; $("bCopyFl").disabled = B.fl===0;
+    palette(); grid(); summary(); hint();
+  }
+  function hint(){ const p = PBY[tool]; $("bHint").textContent = tool==="erase" ? "Eraser: tap or drag over squares to clear them." : p ? `${p.n}: ${p.hint}. ${p.t==="pt" ? "Tap a square to place one." : p.t==="ln" ? "Drag along squares to draw it." : "Drag over squares to fill the area."}` : ""; }
+  function apply(x, y, k){
+    const B = BS(), F = B.floors[B.fl], id = x+","+y, cur = F.c[id] || [];
+    if(k==="erase"){ if(!cur.length) return false; delete F.c[id]; return true; }
+    if(cur.includes(k)){ if(PBY[k].t!=="pt") return false; F.c[id] = cur.filter(c => c!==k); if(!F.c[id].length) delete F.c[id]; return true; } // tapping a placed piece removes it
+    F.c[id] = [...cur, k]; return true;
+  }
+  const cellOf = el => el && el.closest ? el.closest(".bcell") : null;
+  let painting = false, touched = new Set(), lastXY = null;
+  function paintAt(el){ const c = cellOf(el); if(!c) return; const id = c.dataset.x+","+c.dataset.y; if(touched.has(id)) return; touched.add(id);
+    const p = PBY[tool]; if(p && p.t==="pt" && touched.size > 1) return;  // pieces: one per tap
+    if(apply(+c.dataset.x, +c.dataset.y, tool)) c.innerHTML = cellHTML(BS().floors[BS().fl].c[id]); }
+  $("bGrid").addEventListener("pointerdown", e => { const c = cellOf(e.target); if(!c) return; e.preventDefault(); painting = true; touched = new Set(); lastXY = [+c.dataset.x, +c.dataset.y]; paintAt(c); try { $("bGrid").setPointerCapture(e.pointerId); } catch(x){} });
+  $("bGrid").addEventListener("pointermove", e => { if(!painting) return; const c = cellOf(document.elementFromPoint(e.clientX, e.clientY)); if(!c) return;
+    const x1 = +c.dataset.x, y1 = +c.dataset.y, [x0, y0] = lastXY || [x1, y1], n = Math.max(Math.abs(x1-x0), Math.abs(y1-y0));
+    for(let i=1; i<=n; i++){ const x = Math.round(x0 + (x1-x0)*i/n), y = Math.round(y0 + (y1-y0)*i/n); paintAt(document.querySelector(`#bGrid .bcell[data-x="${x}"][data-y="${y}"]`)); }
+    if(!n) paintAt(c); lastXY = [x1, y1]; });
+  const end = () => { if(!painting) return; painting = false; if(touched.size){ save(); summary(); } touched = new Set(); };
+  $("bGrid").addEventListener("pointerup", end); $("bGrid").addEventListener("pointercancel", end);
+  // drag a part from the palette onto the grid (computer)
+  $("bPal").addEventListener("dragstart", e => { const b = e.target.closest("[data-bt]"); if(!b) return; e.dataTransfer.setData("text/plain", b.dataset.bt); e.dataTransfer.effectAllowed = "copy"; });
+  $("bGrid").addEventListener("dragover", e => { const c = cellOf(e.target); if(!c) return; e.preventDefault(); document.querySelectorAll(".bcell.drop").forEach(x => x.classList.remove("drop")); c.classList.add("drop"); });
+  $("bGrid").addEventListener("dragleave", e => { const c = cellOf(e.target); if(c) c.classList.remove("drop"); });
+  $("bGrid").addEventListener("drop", e => { const c = cellOf(e.target); if(!c) return; e.preventDefault(); c.classList.remove("drop"); const k = e.dataTransfer.getData("text/plain"); if(!PBY[k]) return;
+    tool = k; palette(); hint(); if(apply(+c.dataset.x, +c.dataset.y, k)){ c.innerHTML = cellHTML(BS().floors[BS().fl].c[c.dataset.x+","+c.dataset.y]); save(); summary(); } });
+  $("bPal").addEventListener("click", e => { const b = e.target.closest("[data-bt]"); if(!b) return; tool = b.dataset.bt; palette(); hint(); });
+  $("bFloor").addEventListener("change", e => { BS().fl = +e.target.value; render(); save(); });
+  $("bAddFl").addEventListener("click", () => { const B = BS(); B.floors.push({c:{}}); B.fl = B.floors.length-1; render(); save(); });
+  $("bCopyFl").addEventListener("click", () => { const B = BS(); if(B.fl===0) return; const below = B.floors[B.fl-1].c, c = {};
+    for(const [xy, codes] of Object.entries(below)){ const k = codes.filter(x => !["ftg","wftg","septic","roof"].includes(x)); if(k.length) c[xy] = k; }
+    B.floors[B.fl].c = c; render(); save(); histMsg("Copied the floor below (without footings, wall footings, septic tank and roof) · Ctrl+Z to undo"); });
+  $("bClear").addEventListener("click", () => { if(!confirm("Clear everything on this floor?")) return; const B = BS(); B.floors[B.fl].c = {}; render(); save(); });
+  const num = (id, k, lo, hi) => $(id).addEventListener("change", e => { const B = BS(), v = Math.min(hi, Math.max(lo, +e.target.value || lo)); B[k] = k==="w"||k==="h" ? Math.round(v) : v;
+    if(k==="w"||k==="h") B.floors.forEach(F => { for(const xy of Object.keys(F.c)){ const [x,y] = xy.split(",").map(Number); if(x>=B.w || y>=B.h) delete F.c[xy]; } });
+    render(); save(); });
+  num("bHt","ht",2,6); num("bW","w",8,60); num("bH","h",8,60);
+  $("bCell").addEventListener("change", e => { BS().cell = +e.target.value; render(); save(); });
+  window.bldRender = render;
+  { const _sw = showWin; showWin = function(w){ _sw(w); if(state.win==="build") render(); }; }
+  if(state.win==="build") render();
+})();
+</script>
+<script>
+/* ======================= r32: WELCOME / SIGN-IN (profiles on this device) =======================
+   No account and no password: profiles (name, role, school or firm, photo) are kept only on this device.
+   Choosing one greets you, fills "Prepared by" and the letterhead in empty projects, and shows your picture in the header. */
+(function(){
+  const PK = "est_profiles_v1", ROLES = ["Student","Architect","Civil engineer","Contractor","Estimator / QS","Interior designer","Other"];
+  const get = () => { try { const o = JSON.parse(localStorage.getItem(PK)) || {}; o.list = Array.isArray(o.list) ? o.list : []; return o; } catch(e){ return {list:[]}; } };
+  const put = o => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch(e){} };
+  const COLORS = ["#f2b632","#81d4fa","#a5d6a7","#ffab91","#ce93d8","#80cbc4","#fff176"];
+  const initials = n => (n||"?").trim().split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase() || "?";
+  const avat = (p, sm) => `<span class="avat${sm?" sm":""}" style="${p.photo ? `background-image:url('${p.photo}')` : `background:${COLORS[(p.c||0)%COLORS.length]}`}" aria-hidden="true">${p.photo ? "" : esc(initials(p.name))}</span>`;
+  const greet = () => { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; };
+  const w = document.createElement("div"); w.id = "welcome"; w.setAttribute("role","dialog"); w.setAttribute("aria-modal","true"); w.setAttribute("aria-labelledby","wlTitle"); w.hidden = true;
+  document.body.appendChild(w);
+  let mode = "pick", editId = null, photo = null;
+  function render(){
+    const P = get(), list = P.list;
+    const brand = `<div class="wbrand"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+      <h1 id="wlTitle">Building Estimator</h1><p>Quantities, costs, schedule and billing for a building, step by step. Made in the Philippines.</p></div>`;
+    let card = "";
+    if(mode==="pick" && list.length){
+      card = `<div class="card"><h2>${greet()}! Who's estimating?</h2><p class="hint" style="margin:0">Profiles stay on this device. No password needed.</p>
+        <div class="profs">${list.map(p => `<div class="prof" role="button" tabindex="0" data-pid="${esc(p.id)}" aria-label="Continue as ${esc(p.name)}">${avat(p)}<span>${esc(p.name)}</span><small>${esc(p.role||"")}</small><button type="button" class="x" data-pedit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit">✎</button></div>`).join("")}
+          <div class="prof add" role="button" tabindex="0" data-padd="1" aria-label="Add a profile"><span class="avat">+</span><span>Add profile</span><small>&nbsp;</small></div></div>
+        <div class="wfoot"><button type="button" class="btn small" data-pguest="1">Continue without a profile</button><label class="hint"><input type="checkbox" id="wlShow"${P.off?"":" checked"}> Show this screen when the app opens</label></div></div>`;
+    } else {
+      const p = editId ? (list.find(x => x.id===editId) || {}) : {}; photo = p.photo || null;
+      card = `<div class="card"><h2>${editId ? "Edit profile" : list.length ? "Add a profile" : "Welcome! Let's set you up"}</h2><p class="hint" style="margin:0">Only your name is needed. It fills “Prepared by” and your letterhead on new estimates. Saved on this device only.</p>
+        <form id="wlForm" autocomplete="off">
+          <div style="display:flex;gap:14px;align-items:center"><span id="wlAv">${avat({...p, photo, name:p.name||"?"})}</span><label class="btn small" style="cursor:pointer">Add a photo<input type="file" id="wlPhoto" accept="image/*" hidden></label>${photo?'<button type="button" class="btn small" id="wlNoPh">Remove photo</button>':""}</div>
+          <label for="wlName">Your name<input id="wlName" required maxlength="60" value="${esc(p.name||"")}" placeholder="e.g. Juan Dela Cruz"></label>
+          <label for="wlRole">You are a<select id="wlRole">${ROLES.map(r => `<option${(p.role||"Student")===r?" selected":""}>${r}</option>`).join("")}</select></label>
+          <label for="wlOrg">School or firm (optional)<input id="wlOrg" maxlength="80" value="${esc(p.org||"")}" placeholder="e.g. ABC Construction"></label>
+          <div class="wfoot"><span>${list.length ? '<button type="button" class="btn small" data-pback="1">Back</button>' : '<button type="button" class="btn small" data-pguest="1">Skip for now</button>'}${editId ? ' <button type="button" class="btn small closebtn" data-pdel="1">Delete profile</button>' : ""}</span>
+            <button type="submit" class="btn primary">${editId ? "Save" : "Continue"}</button></div>
+        </form></div>`;
+    }
+    w.innerHTML = `<div class="wl">${brand}${card}</div>`;
+    const f = w.querySelector("#wlName"); if(f) setTimeout(() => f.focus({preventScroll:true}), 60);
+  }
+  function chip(){
+    let c = $("profChip"); const P = get(), p = P.list.find(x => x.id===P.cur);
+    if(!c){ c = document.createElement("button"); c.type = "button"; c.id = "profChip"; c.className = "btn"; c.addEventListener("click", () => open()); const hb = $("homeBtn"); if(hb) hb.insertAdjacentElement("beforebegin", c); }
+    c.hidden = !p; if(p){ c.innerHTML = `${avat(p, true)}<span class="lg">${esc(p.name.split(/\s+/)[0])}</span>`; c.title = `Signed in as ${p.name} (switch profile)`; c.setAttribute("aria-label", c.title); }
+  }
+  function choose(id){
+    const P = get(), p = P.list.find(x => x.id===id); P.cur = p ? id : null; put(P); try { sessionStorage.setItem("est_signed","1"); } catch(e){}
+    if(p){ state.info = state.info || {}; let ch = false;
+      if(!state.info.prep){ state.info.prep = p.name; ch = true; } if(!state.info.prepT && p.role){ state.info.prepT = p.role; ch = true; }
+      if(p.org && !state.info.firm){ state.info.firm = p.org; ch = true; if(!lhGet().firm) lhPut({firm:p.org}); }
+      if(ch && typeof syncInfo==="function"){ syncInfo(); calc(); } }
+    close(); chip(); if(p) histMsg(`${greet()}, ${p.name.split(/\s+/)[0]}!`);
+  }
+  function open(){ mode = "pick"; editId = null; render(); w.hidden = false; }
+  function close(){ w.hidden = true; }
+  window.welcomeOpen = open;
+  w.addEventListener("click", e => {
+    const t = e.target, ed = t.closest("[data-pedit]");
+    if(ed){ e.stopPropagation(); mode = "edit"; editId = ed.dataset.pedit; render(); return; }
+    const pr = t.closest("[data-pid]"); if(pr){ choose(pr.dataset.pid); return; }
+    if(t.closest("[data-padd]")){ mode = "edit"; editId = null; render(); return; }
+    if(t.closest("[data-pguest]")){ const P = get(); P.cur = null; put(P); try { sessionStorage.setItem("est_signed","1"); } catch(x){} close(); chip(); return; }
+    if(t.closest("[data-pback]")){ mode = "pick"; editId = null; render(); return; }
+    if(t.closest("[data-pdel]")){ if(!confirm("Delete this profile from this device? Your projects stay.")) return; const P = get(); P.list = P.list.filter(x => x.id!==editId); if(P.cur===editId) P.cur = null; put(P); mode = "pick"; editId = null; render(); chip(); return; }
+    if(t.id==="wlNoPh"){ photo = null; w.querySelector("#wlAv").innerHTML = avat({name:(w.querySelector("#wlName")||{}).value||"?"}); t.remove(); return; }
+  });
+  w.addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.matches(".prof")){ e.preventDefault(); e.target.click(); } });
+  w.addEventListener("change", e => {
+    if(e.target.id==="wlShow"){ const P = get(); P.off = !e.target.checked; put(P); return; }
+    if(e.target.id==="wlPhoto"){ const f = e.target.files && e.target.files[0]; if(!f) return; const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => { const c = document.createElement("canvas"), k = 160, m = Math.min(img.width, img.height); c.width = c.height = k;
+        c.getContext("2d").drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, k, k); photo = c.toDataURL("image/jpeg", 0.82); URL.revokeObjectURL(url);
+        w.querySelector("#wlAv").innerHTML = avat({photo, name:"?"}); }; img.src = url; }
+  });
+  w.addEventListener("input", e => { if(e.target.id==="wlName" && !photo){ const P = get(); w.querySelector("#wlAv").innerHTML = avat({name:e.target.value||"?", c:P.list.length}); } });
+  w.addEventListener("submit", e => { e.preventDefault(); const name = (w.querySelector("#wlName").value||"").trim(); if(!name) return;
+    const P = get(), o = {name, role:w.querySelector("#wlRole").value, org:(w.querySelector("#wlOrg").value||"").trim(), photo};
+    let id = editId; if(id){ const i = P.list.findIndex(x => x.id===id); if(i>=0) P.list[i] = {...P.list[i], ...o}; }
+    else { id = "p" + Date.now().toString(36); P.list.push({id, c:P.list.length, ...o}); }
+    put(P); if(editId){ mode = "pick"; editId = null; render(); chip(); } else choose(id); });
+  document.addEventListener("keydown", e => { if(e.key==="Escape" && !w.hidden && get().list.length){ const P = get(); if(P.cur){ close(); } } });
+  chip();
+  { const sp = $("setPv"); if(sp){ const sb = document.createElement("button"); sb.type = "button"; sb.className = sp.className || "btn small"; sb.id = "setProf"; sb.textContent = "Profiles and sign-in screen"; sb.addEventListener("click", open); sp.insertAdjacentElement("afterend", sb); } }
+  // show on open: once per app session, unless turned off
+  let seen = false; try { seen = sessionStorage.getItem("est_signed")==="1"; } catch(e){}
+  const P0 = get();
+  if(!seen && !P0.off && !window.__bootErrs?.length && !(state.cowork && state.cowork.contrib)) open();
 })();
 </script>
 <script>
