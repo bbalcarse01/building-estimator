@@ -1,10 +1,10 @@
 {
- "version": "2.8.0",
+ "version": "2.9.0",
  "date": "1 Dec 2026",
- "build": "2.8.0-24ceb57f",
+ "build": "2.9.0-9ba0f44d",
  "whats_new": [
-  "Columns: ties the workbook way (Col Strps Sol): 4 @ 50 and 4 @ 100 at each end, the rest at the tie spacing, starter and joint-confinement ties, inner diamond ties; hook = the higher of 3db + 75 and 9db",
-  "Worked solution under the column inputs: elevation with H, H1, H2 and tie zones, the section with ties, Formula / Solution / Answer and cutting from 6 to 15 m bars",
-  "New column inputs: beam depth and inner ties; new projects use the zoned layout, saved projects keep even spacing until you switch"
+  "Beams: stirrups the workbook way (your bm str): 4 @ 50 and 6 @ 100 from each column face for suspended beams, 1 @ 50 and 8 @ 100 for tie beams, the rest at the stirrup spacing",
+  "Worked solution under the beam inputs: elevation with L, L2 and the zones, the section, Formula · Solution · Answer and the cutting from 6 to 15 m bars",
+  "Short beams whose end zones do not fit are filled from both faces to midspan instead of going negative"
  ]
 }
