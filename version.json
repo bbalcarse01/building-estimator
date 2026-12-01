@@ -1,13 +1,10 @@
 {
- "version": "2.7.0",
+ "version": "2.8.0",
  "date": "1 Dec 2026",
- "build": "2.7.0-4c9c3451",
+ "build": "2.8.0-24ceb57f",
  "whats_new": [
-  "Computations window: sheets for Materials, Labor, Equipment, Unit costs (per pay item with markups), Schedule (3-point) and Units and conversions",
-  "Schedule by three-point estimate (PERT): optimistic, most likely and pessimistic days; Te = (O + 4M + P) / 6, sigma = (P - O) / 6; tick Use to put the days into the schedule",
-  "Mini calculator on every screen (bottom bar on phones); Insert into field puts the result into the box you used last",
-  "Builder mode: drag and drop building parts on a grid, floor by floor, for a ballpark cost from your own rates",
-  "Welcome screen with profiles on this device (name, role, school or firm, photo); no password",
-  "Smoother transitions for windows, pop-ups, steps and scrolling"
+  "Columns: ties the workbook way (Col Strps Sol): 4 @ 50 and 4 @ 100 at each end, the rest at the tie spacing, starter and joint-confinement ties, inner diamond ties; hook = the higher of 3db + 75 and 9db",
+  "Worked solution under the column inputs: elevation with H, H1, H2 and tie zones, the section with ties, Formula / Solution / Answer and cutting from 6 to 15 m bars",
+  "New column inputs: beam depth and inner ties; new projects use the zoned layout, saved projects keep even spacing until you switch"
  ]
 }
