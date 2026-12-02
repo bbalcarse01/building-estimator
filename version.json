@@ -1,10 +1,10 @@
 {
- "version": "2.20.0",
+ "version": "2.21.0",
  "date": "2 Dec 2026",
- "build": "2.20.0-8fc167ff",
+ "build": "2.21.0-3b0e007e",
  "whats_new": [
-  "Add a work not in the list, with your own materials, labor and equipment",
-  "Simple words with site terms (palitada, porma, bakal) for foremen and workers",
-  "Remove and Delete always ask first"
+  "Design specs in Project setup: change the rebar rules to the designer's notes (Pro); the code-based preset stays the standard",
+  "Save your numbers as My standard for other projects",
+  "Worked solutions and the bar bending schedule follow the specs"
  ]
 }
