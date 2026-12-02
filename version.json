@@ -1,9 +1,8 @@
 {
- "version": "2.31.0",
+ "version": "2.31.1",
  "date": "3 Dec 2026",
- "build": "2.31.0-801e89a3",
+ "build": "2.31.1-2f9675cf",
  "whats_new": [
-  "Quick sheets merged into the estimate (Quick entry in each work)",
-  "DPWH 2026 basis: DPWH DUPA factors for CHB, plaster and formwork; rounded once in the Materials list"
+  "Concrete: DPWH DUPA 9.1 bags per m³ on the DPWH basis"
  ]
 }
