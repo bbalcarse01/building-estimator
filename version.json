@@ -1,10 +1,10 @@
 {
- "version": "2.26.0",
+ "version": "2.27.0",
  "date": "2 Dec 2026",
- "build": "2.26.0-12dbc84d",
+ "build": "2.27.0-9ff8957f",
  "whats_new": [
-  "Steel bought in the least-waste market length per bar size, from the lengths you can buy",
-  "Column bars: lap at the top when the column continues up",
-  "Visible handling allowance on steel; the check shows lengths and counts"
+  "Quantities to buy and cost per unit inside every work",
+  "Building picture no longer pinned while scrolling; Back and Next together",
+  "Settings is a smaller window"
  ]
 }
