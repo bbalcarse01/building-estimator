@@ -1,8 +1,10 @@
 {
- "version": "2.18.1",
+ "version": "2.19.0",
  "date": "2 Dec 2026",
- "build": "2.18.1-a1853c8e",
+ "build": "2.19.0-92a4147c",
  "whats_new": [
-  "Rates: the Labor, Equipment, Escalation and Sources tabs open again"
+  "A notice appears by itself when a new version is out",
+  "Profile button always on screen (switch profile); Foreman and Skilled worker roles",
+  "Sidebar groups slide; drawing can show This part or Whole building"
  ]
 }
