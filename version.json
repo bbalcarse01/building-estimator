@@ -1,9 +1,8 @@
 {
- "version": "2.25.0",
+ "version": "2.25.1",
  "date": "2 Dec 2026",
- "build": "2.25.0-298b6b6d",
+ "build": "2.25.1-e8931560",
  "whats_new": [
-  "Drawings beside the inputs for every work, not only columns, beams and footings",
-  "Click a box in another row to draw that row"
+  "Fixed: empty text boxes showed the word undefined"
  ]
 }
