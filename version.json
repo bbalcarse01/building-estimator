@@ -1,10 +1,10 @@
 {
- "version": "2.35.0",
+ "version": "2.36.0",
  "date": "3 Dec 2026",
- "build": "2.35.0-5587a2a5",
+ "build": "2.36.0-8a5a9871",
  "whats_new": [
-  "New projects start with every box empty",
-  "Project setup examples in the ⓘ tips",
-  "Use the example values for Project setup"
+  "Grey e.g. example inside every empty box",
+  "Design specs start empty in new projects",
+  "Use the preset in the empty boxes"
  ]
 }
