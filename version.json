@@ -1,10 +1,10 @@
 {
- "version": "2.46.0",
+ "version": "2.47.0",
  "date": "4 Dec 2026",
- "build": "2.46.0-cf04b21a",
+ "build": "2.47.0-ec944fa9",
  "whats_new": [
-  "NSCP 2015 limits on columns, beams, slabs, stairs and footings",
-  "Ties and stirrups tightened to NSCP spacing; Sample house now ₱4,258,742.85",
-  "Pick Ordinary frame or Warn only in Setup to keep the old numbers"
+  "Choose job-mix or ready-mix concrete in Setup",
+  "Ready-mix drops cement, sand, gravel and the mixer; its price needs canvass",
+  "Optional curing compound for slab and stair tops"
  ]
 }
