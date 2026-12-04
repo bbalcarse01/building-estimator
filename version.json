@@ -1,10 +1,10 @@
 {
- "version": "2.53.0",
+ "version": "2.54.0",
  "date": "4 Dec 2026",
- "build": "2.53.0-5a97043a",
+ "build": "2.54.0-493a27d6",
  "whats_new": [
-  "Concrete pump line with ready-mix",
-  "Top-bar factor on footing and thick-slab top bars",
-  "2026 prices for ready-mix, curing, borrow and poisoning"
+  "Red box on the cause of each NSCP warning, with a recommended value",
+  "Not-recommended options shown in red",
+  "Kept warnings footnoted in the Summary and BOQ"
  ]
 }
