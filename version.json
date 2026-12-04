@@ -1,7 +1,7 @@
 {
- "version": "2.37.0",
+ "version": "2.38.0",
  "date": "4 Dec 2026",
- "build": "2.37.0-1d9777d4",
+ "build": "2.38.0-6c91cdb4",
  "whats_new": [
   "Grey e.g. example inside every empty box",
   "Design specs start empty in new projects",
