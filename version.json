@@ -1,10 +1,10 @@
 {
- "version": "2.45.0",
+ "version": "2.46.0",
  "date": "4 Dec 2026",
- "build": "2.45.0-986a6b1b",
+ "build": "2.46.0-cf04b21a",
  "whats_new": [
-  "Builder mode has a 3D view of the parts you placed",
-  "Turn, move and zoom; Top view and Save picture",
-  "Ballpark picture only; prices do not change"
+  "NSCP 2015 limits on columns, beams, slabs, stairs and footings",
+  "Ties and stirrups tightened to NSCP spacing; Sample house now ₱4,258,742.85",
+  "Pick Ordinary frame or Warn only in Setup to keep the old numbers"
  ]
 }
