@@ -1,10 +1,10 @@
 {
- "version": "2.56.0",
+ "version": "2.57.0",
  "date": "4 Dec 2026",
- "build": "2.56.0-8b0609d4",
+ "build": "2.57.0-d1f7dddd",
  "whats_new": [
-  "Labor and equipment lines priced from your Rates list",
-  "Linked from box on linked works",
-  "6 furniture prices with links"
+  "New: Solar works (grid-tied PV) under MEPFS",
+  "Panels, rails, clamps, cables and wiring counted",
+  "Inverter, installer and net metering as quotations"
  ]
 }
