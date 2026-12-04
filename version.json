@@ -1,10 +1,10 @@
 {
- "version": "2.57.0",
+ "version": "2.57.1",
  "date": "4 Dec 2026",
- "build": "2.57.0-d1f7dddd",
+ "build": "2.57.1-0ad67052",
  "whats_new": [
-  "New: Solar works (grid-tied PV) under MEPFS",
-  "Panels, rails, clamps, cables and wiring counted",
-  "Inverter, installer and net metering as quotations"
+  "Solar works: 9 more parts priced, with links",
+  "Inverter, rails, clamps, PV cable, MC4, combiner box",
+  "Installer and net metering still need canvass"
  ]
 }
