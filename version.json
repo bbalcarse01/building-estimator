@@ -1,10 +1,10 @@
 {
- "version": "2.50.0",
+ "version": "2.51.0",
  "date": "4 Dec 2026",
- "build": "2.50.0-6ffa49e9",
+ "build": "2.51.0-6034fd93",
  "whats_new": [
-  "Beam top-bar laps take the NSCP top-bar factor (1.3)",
-  "Applies when more than 300 mm of concrete is below the bars",
+  "Auto column ties now hold every corner and alternate bar (NSCP)",
+  "Crossties or an inner tie are added only where needed",
   "Sample house unchanged at ₱4,260,640.26"
  ]
 }
