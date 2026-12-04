@@ -1,10 +1,10 @@
 {
- "version": "2.57.1",
+ "version": "2.57.2",
  "date": "4 Dec 2026",
- "build": "2.57.1-0ad67052",
+ "build": "2.57.2-1d8a0391",
  "whats_new": [
-  "Solar works: 9 more parts priced, with links",
-  "Inverter, rails, clamps, PV cable, MC4, combiner box",
-  "Installer and net metering still need canvass"
+  "7 more prices from dated canvasses and a quotation",
+  "Solar installer and AC protection box now priced",
+  "FDAS cable, flagpole, louver, connector, steel door"
  ]
 }
