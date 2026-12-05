@@ -1,10 +1,10 @@
 {
- "version": "2.59.0",
+ "version": "2.59.1",
  "date": "5 Dec 2026",
- "build": "2.59.0-a74ca5f5",
+ "build": "2.59.1-7ce1ddd6",
  "whats_new": [
-  "CHB walls: openings listed per wall",
-  "Door and window sizes link by mark",
-  "Wall drawing places each opening"
+  "A sketch beside every work's rows",
+  "New: Earthworks and Solar sketches",
+  "Building picture kept, smaller"
  ]
 }
