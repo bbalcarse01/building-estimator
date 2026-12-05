@@ -1,10 +1,10 @@
 {
- "version": "2.59.8",
+ "version": "2.59.9",
  "date": "5 Dec 2026",
- "build": "2.59.8-e3430d4b",
+ "build": "2.59.9-dbef0d0c",
  "whats_new": [
-  "Beta tester key works with any email",
-  "Personal keys still match their email",
+  "Show me the box takes you to an empty box",
+  "The empty box is ringed until filled",
   "No calculation change"
  ]
 }
