@@ -1,10 +1,10 @@
 {
- "version": "2.58.0",
- "date": "4 Dec 2026",
- "build": "2.58.0-9b61f1b1",
+ "version": "2.59.0",
+ "date": "5 Dec 2026",
+ "build": "2.59.0-a74ca5f5",
  "whats_new": [
-  "Waterproofing: 9 systems to choose from",
-  "Cementitious, crystalline, acrylic, PU, bitumen, torch-on",
-  "Store prices with links; coverage from data sheets"
+  "CHB walls: openings listed per wall",
+  "Door and window sizes link by mark",
+  "Wall drawing places each opening"
  ]
 }
