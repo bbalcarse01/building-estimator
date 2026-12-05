@@ -1,10 +1,10 @@
 {
- "version": "2.59.4",
+ "version": "2.59.5",
  "date": "5 Dec 2026",
- "build": "2.59.4-aeef10fd",
+ "build": "2.59.5-1e3971c3",
  "whats_new": [
-  "Builder parts use estimate rows by mark",
-  "Part sizes boxes removed: one source",
-  "Old sizes link or wait for review"
+  "3D check: what is not yet estimated",
+  "Placed vs estimate checklist per mark",
+  "Tap a part to open its estimate row"
  ]
 }
