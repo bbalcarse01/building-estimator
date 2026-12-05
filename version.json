@@ -1,10 +1,10 @@
 {
- "version": "2.59.1",
+ "version": "2.59.2",
  "date": "5 Dec 2026",
- "build": "2.59.1-7ce1ddd6",
+ "build": "2.59.2-1502f5b3",
  "whats_new": [
-  "A sketch beside every work's rows",
-  "New: Earthworks and Solar sketches",
-  "Building picture kept, smaller"
+  "Full view: type sizes on the drawing",
+  "Large drawing beside the form on PC",
+  "Phone: tap a dimension to go to its box"
  ]
 }
